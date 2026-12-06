@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption[Xác suất tất cả UE đạt QoS khi ngưỡng $R_{\min}$ thay đổi]{Xác suất tất cả UE đạt QoS khi ngưỡng $R_{\min}$ thay đổi, tính lại từ các điểm lưu đã huấn luyện với $R_{\min} = 0,5$ (không huấn luyện lại), trung bình năm hạt giống trên $1.000$ kịch bản kiểm thử}
+\label{tab:ch4-qos-nguong}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{6}{c@{}}{\textbf{Ngưỡng $R_{\min}$ (bit/s/Hz)}} \\
+\cmidrule(l){3-8}
+$N$ & \textbf{Phương pháp} & 0,30 & 0,45 & 0,49 & \textbf{0,50} & 0,60 & 0,80 \\
+\midrule
+$32$ & TD3 & 0,9946 & 0,9914 & 0,9900 & 0,9898 & 0,9806 & 0,9348 \\
+ & DDPG & 0,9976 & 0,9960 & 0,9940 & 0,9930 & 0,9802 & 0,9040 \\
+ & PPO & 0,9984 & 0,9942 & 0,9918 & 0,9916 & 0,9628 & 0,7708 \\
+ & AnalyticalRIS & 1,0000 & 1,0000 & 1,0000 & 0,0000 & 0,0000 & 0,0000 \\
+\addlinespace
+$128$ & TD3 & 0,9998 & 0,9996 & 0,9996 & 0,9996 & 0,9988 & 0,9982 \\
+ & DDPG & 1,0000 & 1,0000 & 1,0000 & 1,0000 & 1,0000 & 0,9998 \\
+ & PPO & 1,0000 & 0,9996 & 0,9994 & 0,9994 & 0,9992 & 0,9958 \\
+ & AnalyticalRIS & 1,0000 & 1,0000 & 1,0000 & 0,0000 & 0,0000 & 0,0000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\linewidth}{\scriptsize Ghi chú: cột $0,50$ trùng Bảng~\ref{tab:ch4-qos}. AO--SCA và AO--Grid không có trong bảng vì dữ liệu thô của hai bộ giải không lưu tốc độ từng UE và việc chạy lại ở ngưỡng khác đòi hỏi giải lại toàn bộ. Đủ năm giá trị $N$ và chín ngưỡng nằm trong \texttt{TABLE\_V6\_QOS\_THRESHOLD\_SENSITIVITY.csv}.}
+\tablesource{Tác giả tính lại từ các điểm lưu đã phát hành (2026)}
+\end{table}

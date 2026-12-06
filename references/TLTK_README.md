@@ -46,11 +46,28 @@ Thư mục `references/pdfs/` chứa PDF của các tài liệu trong `thesis_la
 | [35] | Wilson1927 | Wilson 1927 – Wilson interval | **chưa có PDF** |
 | [36] | Martins2016Sparsemax | Martins & Astudillo 2016 – Sparsemax | `38_martins_2016_sparsemax.pdf` |
 
+## Tài liệu bổ sung tháng 12/2026 (mục 1.6 và 1.7 viết lại)
+
+Số [n] của các tài liệu này do biblatex đánh lại khi biên dịch; bảng chỉ đối chiếu khóa BibTeX với file.
+
+| Khóa BibTeX | Tài liệu | File trong `references/pdfs/` |
+|---|---|---|
+| Achiam2017CPO | Achiam, Held, Tamar, Abbeel 2017 – Constrained Policy Optimization (ICML, PMLR 70) | `43_achiam_2017_cpo.pdf` (bản PMLR) |
+| Huang2020RISDRL | Huang, Mo, Yuen 2020 – RIS-assisted multiuser MISO with DRL (IEEE JSAC) | `44_huang_2020_ris_drl_jsac.pdf` (arXiv 2002.10072) |
+| Feng2020IRSDRL | Feng, Wang, Li, Wen 2020 – DRL-based IRS optimization for MISO (IEEE WCL) | **không có bản mở** (DOI 10.1109/LWC.2020.2969167) |
+| Guo2023STARNOMADRL | Guo, Fang, Cai, Ding 2023 – NOMA-assisted STAR-RIS with DRL (IEEE TVT) | `46_guo_2023_star_noma_drl.pdf` (arXiv 2111.15464) |
+| Hieu2023RSMADRL | Hieu, Hoang, Niyato, Nguyen, Kim, Jamalipour 2023 – RSMA power/rate control with DRL (IEEE TCOM) | `47_hieu_2023_rsma_drl.pdf` (arXiv 2203.16807) |
+| Dalal2018SafetyLayer | Dalal et al. 2018 – Safe exploration in continuous action spaces (arXiv) | `48_dalal_2018_safety_layer.pdf` |
+| Donti2021DC3 | Donti, Rolnick, Kolter 2021 – DC3 (ICLR) | `49_donti_2021_dc3.pdf` (arXiv 2104.12225) |
+| Kanervisto2020ActionShaping | Kanervisto, Scheller, Hautamäki 2020 – Action space shaping in DRL (IEEE CoG) | `50_kanervisto_2020_action_shaping.pdf` (arXiv 2004.00980) |
+
+Cùng đợt này, các tài liệu đã có PDF nhưng trước đây chưa trích (`04_`, `09_`, `10_`, `12_`, `23_`, `26_`) được đưa vào mục 1.6; chỉ còn `29_lowe_2017_maddpg.pdf` và `34_tabassum_2016_noma_uplink_downlink.pdf` chưa trích.
+
 ## Tài liệu có trong `.bib` nhưng không được trích
 
 | Khóa BibTeX | Tài liệu | File |
 |---|---|---|
 | Tabassum2016NOMAULDL | Tabassum et al. 2016 – NOMA uplink/downlink | `34_tabassum_2016_noma_uplink_downlink.pdf` |
 
-Các file `04_`, `09_`, `10_`, `12_`, `23_`, `26_`, `29_` cũng không được trích trong luận văn.
+File `29_lowe_2017_maddpg.pdf` cũng không được trích trong luận văn.
 Phần lớn PDF là bản arXiv hoặc bản tác giả; số trang, số hình và số công thức có thể khác bản chính thức.

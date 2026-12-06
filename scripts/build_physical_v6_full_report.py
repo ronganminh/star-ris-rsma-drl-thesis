@@ -634,6 +634,8 @@ def write_review(
     pivot = performance.pivot(index="n_ris", columns="method", values="sum_rate_mean")
     td3_rows = checkpoints[checkpoints.method == "td3"]
     zero_td3 = int((td3_rows.learning_gain_best_minus_initial <= 1e-9).sum())
+    ppo_rows = audit[audit.method == "ppo"]
+    zero_ppo = int((ppo_rows.learning_gain_best_minus_initial <= 1e-9).sum())
     zero_ddpg = int((checkpoints[checkpoints.method == "ddpg"].learning_gain_best_minus_initial <= 1e-9).sum())
     total_gpu_hours = float(checkpoints.training_seconds.sum() / 3600.0)
     lines = [
@@ -660,7 +662,7 @@ def write_review(
         "",
         f"- TD3 selected a trained checkpoint in {25 - zero_td3}/25 jobs; {zero_td3}/25 selected initialization (both at N=16).",
         f"- DDPG selected initialization in {zero_ddpg}/25 jobs and is unstable across N; it should remain a comparator, not support the main claim.",
-        "- PPO learned in all 25 jobs, but its final quality remains far below TD3.",
+        "- PPO selected a trained checkpoint in {}/25 jobs; compare its per-N means in the table above rather than assuming a fixed ranking.".format(25 - zero_ppo),
         "- At N=128, TD3 reaches {:.4f}, trailing corrected AO-SCA by {:.4f} and corrected AO-Grid by {:.4f} bit/s/Hz.".format(
             pivot.loc[128, "td3"], pivot.loc[128, "ao_sca"] - pivot.loc[128, "td3"], pivot.loc[128, "ao_grid"] - pivot.loc[128, "td3"]
         ),

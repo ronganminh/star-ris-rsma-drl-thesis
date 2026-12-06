@@ -78,6 +78,9 @@ python scripts/benchmark_latency_v2.py --method td3 \
 
 # 5. Sinh Bảng 4.3 của luận văn từ CSV đã khóa (không cần huấn luyện)
 python scripts/make_thesis_table_sum_rate.py
+
+# 6. Độ nhạy QoS theo ngưỡng R_min, tính lại từ 75 điểm lưu đã phát hành (CPU, vài phút)
+python scripts/qos_threshold_sensitivity.py --assets artifacts/v6_evidence --output results/physical_v6_full_r2/tables
 ```
 
 Lần chạy gốc dùng Kaggle (`scripts/orchestrate_kaggle_v6_full.py`) và được tổng hợp bằng `scripts/build_physical_v6_full_report.py`.

@@ -621,7 +621,9 @@ Mục~\ref{sec:han-che}.
 
 \textbf{Ý nghĩa thực tiễn:} Bộ giải mã đưa sẵn tri thức vật lý vào tác tử, giúp hành động sinh ra luôn khả thi miền. Cơ chế lọc điểm lưu theo tiêu chí QoS hạn chế việc chọn mô hình đạt tổng tốc độ cao bằng cách hy sinh người dùng
 kênh yếu, dù QoS vẫn là ràng buộc mềm nên không có bảo đảm cứng. Trong thực nghiệm, quy tắc dự phòng chỉ được dùng
-cho ba hạt giống của PPO tại $N = 16$.
+cho ba hạt giống của PPO tại $N = 16$. Lần chạy nào chọn điểm lưu ở bước $0$ (mạng khởi tạo) bị loại và nộp lại tối đa
+một lần cùng hạt giống, chỉ dựa trên tập xác thực (Phụ lục~\ref{sec:khai-bao}); mọi điểm lưu công bố đều ở bước
+$60.000$ trở lên.
 
 
 \subsection{Nguyên tắc đánh giá kiểm thử ghép cặp}
@@ -637,8 +639,6 @@ phép áp dụng các phép kiểm định thống kê ghép cặp (kiểm đị
 \section{Kết luận chương}
 \label{sec:ket-luan-ch3}
 
-Chương~\ref{chap:phuong-phap} đã xây dựng giải pháp DRL cho mạng SISO STAR--RIS hỗ trợ RSMA với trọng tâm là
-bộ giải mã hành động có cấu trúc vật lý dùng chung cho DDPG, TD3 và PPO, bảo đảm mọi hành động đều khả thi miền.
-Chương cũng trình bày hàm phần thưởng có hệ số phạt QoS thích nghi, ba phương pháp đối chiếu AnalyticalRIS,
-AO--SCA, AO--Grid và giao thức huấn luyện, xác thực, kiểm thử ghép cặp trên các ngân hàng kịch bản kênh đã khóa.
-Chương~\ref{chap:ket-qua} trình bày kết quả mô phỏng theo giao thức này.
+Chương~\ref{chap:phuong-phap} đã xây dựng giải pháp DRL cho mạng SISO STAR--RIS hỗ trợ RSMA: bộ giải mã hành
+động có cấu trúc vật lý dùng chung cho DDPG, TD3 và PPO, phần thưởng có phạt QoS thích nghi, ba phương pháp đối
+chiếu và giao thức đánh giá ghép cặp trên ngân hàng kịch bản đã khóa. Chương~\ref{chap:ket-qua} trình bày kết quả.

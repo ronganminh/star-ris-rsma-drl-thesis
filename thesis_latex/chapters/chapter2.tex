@@ -68,6 +68,11 @@ nguyên, luận văn xác lập bốn giả định nền tảng:
   thể điều chỉnh độc lập trong mô hình lý thuyết hệ thống nhằm khai thác tối đa bậc tự do của bề mặt. Đây là
   một giả định lý tưởng hóa: với STAR--RIS thụ động không tổn hao, pha truyền và pha phản xạ của cùng một
   phần tử bị ràng buộc ghép~\cite{Liu2021STARCoupledPhase, Wang2022STAROptimization}.
+\item \textbf{Mô hình kênh tổng hợp:} Mọi hệ số kênh là biến Gaussian phức độc lập với phương sai cố định
+  (Mục~\ref{ssec:sinh-mau-kenh}); không có suy hao theo khoảng cách, không có thành phần tầm nhìn thẳng, và phía
+  truyền hay phản xạ của mỗi UE được gán trước. Mô hình này giữ cho bài toán tập trung vào phân bổ tài nguyên,
+  nhưng độ lợi tuyệt đối của STAR--RIS phụ thuộc mạnh vào mô hình suy hao~\cite{Bjornson2020RISMyths}, nên các
+  con số ở Chương~\ref{chap:ket-qua} chỉ có giá trị so sánh tương đối giữa các phương pháp trên cùng mô hình.
 \end{enumerate}
 
 \section{Mô hình kênh và kênh hiệu dụng}
@@ -132,8 +137,6 @@ Trong đó:
   định luật bảo toàn năng lượng thụ động $\beta^T_n + \beta^R_n = 1$.
 \item $\theta^T_n \in [-\pi, \pi)$: Góc dịch pha cài đặt cho sóng truyền qua tại phần tử $n$, dùng để định hướng búp sóng truyền về phía người dùng mục tiêu.
 \item $\theta^R_n \in [-\pi, \pi)$: Góc dịch pha cài đặt cho sóng phản xạ tại phần tử $n$, làm nhiệm vụ xoay pha của sóng phản xạ nhằm tạo ra hiện tượng giao thoa cộng tăng cường tại phía người dùng phản xạ.
-\item $j$: Đơn vị ảo trong tập số phức, thỏa mãn $j^2 = -1$.
-\item $e^{j\theta} = \cos\theta + j\sin\theta$: Toán tử quay pha Euler.
 \end{itemize}
 Gom hệ số của $N$ phần tử thành hai ma trận đường chéo để dùng trong biểu thức kênh hiệu dụng:
 \begin{equation}
@@ -147,8 +150,6 @@ Trong đó:
   số truyền qua lên đường chéo chính.
 \item $\boldsymbol{\Phi}_R \in \mathbb{C}^{N \times N}$: Ma trận phản xạ của STAR--RIS, xếp toàn bộ $N$ hệ số
   phản xạ lên đường chéo chính.
-\item $\mathrm{diag}(\cdot)$: Toán tử chuyển một véc-tơ gồm $N$ phần tử thành một ma trận đường chéo vuông
-  kích thước $N \times N$.
 \end{itemize}
 
 
@@ -165,17 +166,11 @@ h^{\mathrm{eff}}_k = h_{d,k} + \mathbf{h}_{r,k}^H \boldsymbol{\Phi}_{s_k} \mathb
 Trong đó:
 \begin{itemize}
 \item $h^{\mathrm{eff}}_k \in \mathbb{C}$: Hệ số kênh truyền hiệu dụng vô hướng tại thiết bị người dùng UE$_k$.
-\item $h_{d,k}$: Hệ số kênh truyền trực tiếp từ trạm gốc đến UE$_k$.
-\item $\mathbf{h}_{r,k}^H$: Véc-tơ chuyển vị liên hợp phức của véc-tơ kênh
-  $\mathbf{h}_{r,k}$.
-\item $h^{*}_{r,k,n}$: Số phức liên hợp của hệ số kênh $h_{r,k,n}$.
 \item $s_k \in \{T, R\}$: Chỉ số định danh khu vực hình học của người dùng $k$: $s_k = R$ nếu UE$_k$ nằm ở
   phía phản xạ (UE1, UE3); $s_k = T$ nếu UE$_k$ nằm ở phía truyền qua (UE2, UE4).
 \item $\boldsymbol{\Phi}_{s_k}$: Ma trận đường chéo hệ số STAR--RIS tương ứng với khu vực của UE$_k$
   ($\boldsymbol{\Phi}_R$ hoặc $\boldsymbol{\Phi}_T$).
 \item $\phi^{s_k}_n$: Hệ số phức của phần tử thứ $n$ tương ứng với khu vực $s_k$ ($\phi^R_n$ hoặc $\phi^T_n$).
-\item $g_n$: Hệ số kênh truyền từ trạm gốc đến phần tử STAR--RIS thứ $n$.
-\item $\sum_{n=1}^{N}$: Phép cộng đóng góp của cả $N$ phần tử STAR--RIS.
 \end{itemize}
 Độ lợi công suất của kênh hiệu dụng được định nghĩa là:
 \begin{equation}
@@ -298,9 +293,7 @@ Trong đó:
   riêng trong hệ thống.
 \item $\sigma^2$: Công suất tạp âm nhiệt tại máy thu.
 \item $R_{c,k}$: Tốc độ giải mã luồng chung cực đại mà liên kết của UE$_k$ có thể hỗ trợ (bit/s/Hz).
-\item $\log_2(\cdot)$: Hàm logarit cơ số 2.
 \item $R_c$: Tốc độ truyền dẫn thực tế của luồng chung trên toàn mạng (bit/s/Hz).
-\item $\min_k(\cdot)$: Toán tử lấy giá trị nhỏ nhất trong tập hợp $K$ người dùng.
 \item $\eta_k$: Tỷ lệ phần trăm quỹ tốc độ chung được phân bổ cho người dùng UE$_k$ (nằm trên đơn hình xác
   suất).
 \item $C_k$: Tốc độ dữ liệu thực tế trích từ luồng chung cấp cho người dùng UE$_k$ (bit/s/Hz).
@@ -338,7 +331,6 @@ Trong đó:
 \begin{itemize}
 \item $\gamma_{p,k}$: Tỷ số SINR khi người dùng UE$_k$ giải mã luồng riêng $s_k$ của mình sau khi đã loại bỏ
   luồng chung.
-\item $p_k$: Công suất phát cấp cho luồng riêng của UE$_k$.
 \item $\sum_{j \neq k} p_j = P_{\mathrm{priv}} - p_k$: Tổng công suất của các luồng riêng còn lại gây can nhiễu
   lên luồng riêng của UE$_k$.
 \item $R_{p,k}$: Tốc độ dữ liệu thu được từ luồng riêng của người dùng UE$_k$ (bit/s/Hz).
@@ -363,10 +355,10 @@ Trong đó:
   Nếu người dùng đã đạt hoặc vượt ngưỡng ($R_k \ge R_{\min}$) thì $d_k = 0$ (không vi phạm); ngược lại nếu
   $R_k < R_{\min}$ thì $d_k > 0$, cho biết người dùng này còn thiếu bao nhiêu tốc độ so với ngưỡng.
 \item $R_{\min} = 0,5$ bit/s/Hz: Ngưỡng tốc độ tối thiểu do luận văn đặt ra cho mô phỏng, là mức sàn tốc độ
-  bắt buộc cho mọi thiết bị trong mạng.
+  bắt buộc cho mọi thiết bị trong mạng. Giá trị này được cố định trong tệp cấu hình từ phiên bản đầu của mã
+  nguồn và không điều chỉnh sau khi có kết quả; độ nhạy của kết luận QoS theo ngưỡng được khảo sát ở
+  Mục~\ref{sec:danh-gia-qos}.
 \item $R_k$: Tổng tốc độ thực tế mà người dùng UE$_k$ nhận được từ cả luồng chung và luồng riêng.
-\item $\max(a, b)$: Phép toán lấy giá trị lớn hơn giữa hai số $a$ và $b$, có tác dụng chặn dưới bằng 0 để
-  không ghi nhận giá trị âm khi người dùng đã vượt ngưỡng.
 \end{itemize}
 Để phục vụ cho việc xây dựng hàm phạt và hàm phần thưởng trong thuật toán DRL, mức độ
 vi phạm QoS của toàn mạng được tổng hợp qua hai đại lượng:
@@ -411,7 +403,6 @@ d_a = 1 + K + K + N + N + N = 2K + 1 + 3N .
 Trong đó:
 \begin{itemize}
 \item $d_a$: Tổng số biến số liên tục độc lập mà bộ điều khiển mạng phải tìm kiếm nghiệm tại mỗi thời điểm.
-\item $K = 4$: Số lượng người dùng trong mạng.
 \item $N$: Số lượng phần tử của bề mặt STAR--RIS (trong các kịch bản mô phỏng thay đổi từ $N = 16$ đến
   $N = 128$).
 \end{itemize}
@@ -517,7 +508,6 @@ Trong đó:
 \item $M$: Số luồng riêng đang hoạt động ($M \le K$).
 \item $P_{\mathrm{priv}}/M$: Công suất của mỗi luồng riêng khi chia đều.
 \item $\frac{M-1}{M} P_{\mathrm{priv}}$: Tổng công suất của $M - 1$ luồng riêng còn lại, đóng vai trò nhiễu.
-\item $\gg$: Lớn hơn rất nhiều; $\approx$: Xấp xỉ, không phải đẳng thức chính xác.
 \item $\log_2\!\left(\frac{M}{M-1}\right)$: Trần tốc độ của mỗi luồng riêng, chỉ phụ thuộc $M$ và không phụ
   thuộc kênh.
 \end{itemize}
@@ -678,12 +668,12 @@ hoạt với mức nhiễu liên người dùng tức thời.
 
 Sự kết hợp giữa tri thức vật lý giải tích và khả năng học thích nghi của DRL là cơ sở cho thiết kế bộ giải mã hành động có cấu trúc được trình bày chi tiết ở Chương~\ref{chap:phuong-phap}.
 
+% Kéo phần kết luận lên cùng trang với đoạn trước (tránh trang chỉ vài dòng)
+\enlargethispage{3\baselineskip}
 \section{Kết luận chương}
 \label{sec:ch2-ket-luan}
 
-Chương~\ref{chap:mo-hinh-he-thong} đã xây dựng mô hình kênh, mô hình STAR--RIS ở chế độ ES và mô hình RSMA
-một lớp nhất quán với mã nguồn, rồi phát biểu bài toán tối ưu tổng tốc độ có ràng buộc QoS. Phân tích cấu trúc
-cho thấy trong hệ SISO, nhiễu giữa nhiều luồng riêng tạo ra trần tốc độ gần như không phụ thuộc kênh; luồng
-chung là công cụ phân phối dịch vụ có điều kiện; còn căn pha STAR--RIS có thể tăng độ lợi kênh nhưng phải dung
-hòa giữa nhiều UE. Các hàm ý này là cơ sở để thiết kế bộ giải mã hành động có cấu trúc vật lý ở
-Chương~\ref{chap:phuong-phap}.
+Chương~\ref{chap:mo-hinh-he-thong} đã xây dựng mô hình kênh, STAR--RIS ở chế độ ES và RSMA một lớp nhất quán
+với mã nguồn, phát biểu bài toán tối ưu tổng tốc độ có ràng buộc QoS, và rút ra ba hàm ý cấu trúc của hệ SISO:
+trần tốc độ do nhiễu luồng riêng, vai trò phân phối dịch vụ của luồng chung, và giới hạn của căn pha khi phải
+dung hòa nhiều UE. Đây là cơ sở để thiết kế bộ giải mã hành động ở Chương~\ref{chap:phuong-phap}.

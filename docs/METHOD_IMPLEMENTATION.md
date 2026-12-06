@@ -5,7 +5,7 @@
 - TD3 is the primary DRL method.
 - DDPG and PPO are DRL baselines.
 - All learned methods use the same observation, action decoder, reward, locked ScenarioBank protocol and deterministic test evaluation.
-- Best checkpoints are selected only by mean validation reward. The test bank is never used for checkpoint selection.
+- Best checkpoints are selected on the validation bank only, with a feasibility-first rule: among validation evaluations that meet the QoS gate (qos_fraction >= 0.99, all_qos >= 0.95, mean violation <= 0.02) the one with the highest mean sum-rate wins; if no evaluation meets the gate, the fallback picks the smallest normalised distance to the gate. The test bank is never used for checkpoint selection.
 
 ## AO-SCA
 

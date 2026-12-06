@@ -226,6 +226,28 @@ Các hậu tố trong một số tên tệp là ký hiệu kỹ thuật nội b�
 ký hiệu này không biểu thị các phương pháp khoa học khác nhau trong nội dung luận văn.
 Luận văn chỉ mô tả phương pháp cuối cùng tương ứng với cấu hình và kết quả đã khóa.
 
+\section{Ba điểm cần khai báo khi đọc bộ kết quả}
+\label{sec:khai-bao}
+
+Thứ nhất, bộ điều phối huấn luyện trên Kaggle loại những lần chạy mà quy tắc chọn điểm lưu chưa bao giờ rời
+khỏi bước $0$ và nộp lại tối đa một lần với cùng hạt giống; kiểm tra này chỉ đọc \texttt{best\_validation.json}
+của tập xác thực (mã nguồn: \texttt{scripts/orchestrate\_kaggle\_v6\_full.py}). Số lần nộp lại của đợt r2 không
+được ghi trong tệp kê khai, nên chỉ có thể khẳng định rằng $75$ điểm lưu công bố đều được chọn ở bước $60.000$ trở
+lên (Bảng \texttt{TABLE\_V6\_CHECKPOINT\_AUDIT.csv}).
+
+Thứ hai, ba bộ giải không học được chạy bằng các tệp cấu hình
+\texttt{configs/v3/}\allowbreak\texttt{constrained\_}\allowbreak\texttt{action\_n*.yaml} ở commit \texttt{c779fa5}, khác commit
+huấn luyện DRL. Các tệp này đồng nhất về vật lý với
+\texttt{pilot\_v6\_soft\_anchor\_n*.yaml} (cùng $K$, $N$, công suất, tạp âm, $R_{\min}$, hệ số kênh và ngân
+hàng kịch bản), chỉ khác trường \texttt{action\_parameterization}, vốn không được bộ giải không học sử dụng; mã
+kiểm tra ngân hàng kiểm thử trong dữ liệu thô của hai nhóm trùng nhau.
+
+Thứ ba, một thử nghiệm phụ về siêu tham số TD3 (tắt co giãn nhiễu thăm dò theo số chiều, năm hạt giống ở
+$N = 32$ và $N = 128$) cho thấy cấu hình TD3 công bố chưa phải tối ưu: chênh lệch $+0,28$ bit/s/Hz ở $N = 32$
+($p = 0,10$) và $+0,01$ ở $N = 128$ ($p = 0,94$). Kết quả nằm tại
+\texttt{results/physical\_v6\_full\_r2/ablations/} và được nêu ở Mục~\ref{sec:han-che}; luận văn giữ nguyên
+cấu hình đã công bố để không chọn siêu tham số theo kết quả kiểm thử.
+
 \section{Nguồn gốc thử nghiệm loại bỏ bộ giải mã}
 \label{sec:nguon-goc-ablation}
 

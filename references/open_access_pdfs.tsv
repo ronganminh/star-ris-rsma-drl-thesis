@@ -38,3 +38,10 @@ Duchi2008Projection	39_duchi_2008_simplex_projection.pdf		https://dl.acm.org/doi
 Ba2016LayerNorm	40_ba_2016_layer_normalization.pdf	https://arxiv.org/pdf/1607.06450v1	https://arxiv.org/abs/1607.06450	arXiv v1; added 2026-11-17
 Schulman2016GAE	41_schulman_2016_gae.pdf	https://arxiv.org/pdf/1506.02438v6	https://arxiv.org/abs/1506.02438	arXiv v6 (ICLR 2016); added 2026-11-17
 Islam2017PowerDomainNOMA	42_islam_2017_power_domain_noma.pdf	https://arxiv.org/pdf/1609.06261v1	https://arxiv.org/abs/1609.06261	arXiv v1 (IEEE COMST 2017); added 2026-11-17
+Huang2020RISDRL	44_huang_2020_ris_drl_jsac.pdf	https://arxiv.org/pdf/2002.10072	https://arxiv.org/abs/2002.10072	arXiv open preprint
+Guo2023STARNOMADRL	46_guo_2023_star_noma_drl.pdf	https://arxiv.org/pdf/2111.15464	https://arxiv.org/abs/2111.15464	arXiv open preprint
+Hieu2023RSMADRL	47_hieu_2023_rsma_drl.pdf	https://arxiv.org/pdf/2203.16807	https://arxiv.org/abs/2203.16807	arXiv open preprint
+Dalal2018SafetyLayer	48_dalal_2018_safety_layer.pdf	https://arxiv.org/pdf/1801.08757	https://arxiv.org/abs/1801.08757	arXiv open preprint
+Donti2021DC3	49_donti_2021_dc3.pdf	https://arxiv.org/pdf/2104.12225	https://arxiv.org/abs/2104.12225	arXiv open preprint
+Kanervisto2020ActionShaping	50_kanervisto_2020_action_shaping.pdf	https://arxiv.org/pdf/2004.00980	https://arxiv.org/abs/2004.00980	arXiv open preprint
+Achiam2017CPO	43_achiam_2017_cpo.pdf	https://proceedings.mlr.press/v70/achiam17a/achiam17a.pdf	https://proceedings.mlr.press/v70/achiam17a.html	PMLR open access

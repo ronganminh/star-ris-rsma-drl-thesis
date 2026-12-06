@@ -1,7 +1,7 @@
 {
   "inventory": "references/open_access_pdfs.tsv",
-  "reference_count": 30,
-  "downloaded_count": 27,
+  "reference_count": 52,
+  "downloaded_count": 43,
   "metadata_only_count": 3,
   "failed_count": 0,
   "failures": [],

@@ -221,6 +221,21 @@ nằm trong khoảng từ $0,9962$ đến $1,0$. Điều này cho thấy khi đ�
 tìm kiếm rộng, thuật toán tối ưu số có thể tìm ra cấu hình tài nguyên thỏa mãn mọi ràng buộc kỹ thuật trên toàn bộ
 tập kiểm thử.
 
+Vì tốc độ mỗi UE của AnalyticalRIS ($0,4955$ bit/s/Hz trung bình trên tập kiểm thử) chỉ thấp hơn ngưỡng $0,50$ một
+lượng nhỏ, cần kiểm tra kết luận QoS có phụ thuộc vào cách chọn ngưỡng hay không. Ngưỡng $R_{\min} = 0,5$ được
+cố định trong tệp cấu hình từ phiên bản đầu của mã nguồn (Mục~\ref{sec:qos}), và
+Bảng~\ref{tab:ch4-qos-nguong} tính lại xác suất đạt QoS của chính các điểm lưu đã công bố khi ngưỡng thay đổi từ
+$0,30$ đến $0,80$ mà không huấn luyện lại. Hai điều rút ra. Thứ nhất, kết quả của AnalyticalRIS là một hàm bậc
+thang: đạt QoS cho mọi kịch bản khi $R_{\min} \le 0,49$ và bằng không khi $R_{\min} \ge 0,50$, nên nếu ngưỡng
+được đặt thấp hơn thì AnalyticalRIS đạt QoS nhưng tổng tốc độ $1,98$ bit/s/Hz vẫn thấp hơn nhóm DRL từ $8$ đến
+$10$ lần; khoảng cách ở Bảng~\ref{tab:ch4-tong-toc-do} không phụ thuộc ngưỡng. Thứ hai, các chính sách DRL huấn
+luyện ở $0,50$ suy giảm từ từ khi ngưỡng tăng: ở $N = 32$, TD3 và DDPG vẫn giữ trên $0,98$ tại $R_{\min} = 0,60$
+và trên $0,90$ tại $0,80$, trong khi PPO giảm nhanh hơn ($0,77$ tại $0,80$); ở $N = 128$ cả ba đều trên $0,995$
+tại mọi ngưỡng tới $0,80$. Như vậy cơ chế phạt thích nghi tạo ra biên an toàn khoảng $0,1$ bit/s/Hz trên ngưỡng
+huấn luyện chứ không chỉ vừa chạm ngưỡng.
+
+\input{figures/bang_ch4_qos_nguong}
+
 \section{Độ trễ ra quyết định tính toán trực tuyến}
 \label{sec:do-tre}
 
@@ -370,7 +385,10 @@ Về phương pháp và đánh giá, luận văn còn các giới hạn sau: th�
 mã, chưa tách riêng từng khối; khối $\boldsymbol{\eta}$ do Actor học chưa được đối chiếu với phép chia giải tích;
 QoS chỉ được xử lý như phạt mềm nên không có bảo đảm cứng cho mọi kênh; hệ số $\lambda_t$ thay đổi làm mục tiêu
 học trong bộ nhớ phát lại không dừng; mỗi bước là một kênh độc lập nên bài toán tương đương bandit theo ngữ cảnh,
-nhưng luận văn vẫn giữ $\gamma = 0{,}99$ theo cấu hình chuẩn thay vì $\gamma = 0$; cấu hình TD3 được tinh chỉnh nhiều hơn DDPG và PPO; năm hạt giống chưa đủ để khẳng định thứ hạng phổ
+nhưng luận văn vẫn giữ $\gamma = 0{,}99$ theo cấu hình chuẩn thay vì $\gamma = 0$; cấu hình TD3 được tinh chỉnh nhiều hơn DDPG và PPO nhưng cũng chưa tối ưu, vì một thử nghiệm phụ tắt cơ chế co
+giãn nhiễu thăm dò theo số chiều của TD3 (năm hạt giống, cùng giao thức) cho tổng tốc độ cao hơn $0,28$ bit/s/Hz ở
+$N = 32$ và không đổi ở $N = 128$, cả hai đều chưa có ý nghĩa thống kê ($p = 0,10$ và $0,94$; dữ liệu tại
+\texttt{results/physical\_v6\_full\_r2/ablations/}); năm hạt giống chưa đủ để khẳng định thứ hạng phổ
 quát; độ trễ mới được báo cáo bằng trung vị trên CPU, chưa đo đuôi độ trễ và độ trễ đầu cuối trên phần cứng đích;
 AO--SCA không có bảo đảm hội tụ về điểm KKT; và nhóm DRL với nhóm AO không tìm kiếm trên cùng một miền hành động,
 nên khoảng cách tổng tốc độ không chỉ do thuật toán học kém hơn.
