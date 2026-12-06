@@ -3,7 +3,7 @@
 
 Chương này trình bày thực nghiệm mô phỏng số nhằm đánh giá phương pháp DRL với bộ giải mã hành động có cấu trúc
 vật lý đã xây dựng ở Chương~\ref{chap:phuong-phap}. Trọng tâm của chương là làm rõ sự đánh đổi giữa ba yếu tố:
-tổng tốc độ truyền dẫn toàn mạng, xác suất bảo đảm QoS cho từng người dùng và độ trễ tính toán trực tuyến khi ra
+tổng tốc độ truyền dẫn toàn mạng, xác suất đáp ứng QoS cho từng người dùng và độ trễ tính toán trực tuyến khi ra
 quyết định.
 
 \section{Mục tiêu và nguyên tắc đánh giá thực nghiệm}
@@ -19,8 +19,8 @@ vai trò làm mốc tham chiếu với độ trễ cực thấp.
 
 Toàn bộ quy trình so sánh được xây dựng dựa trên nguyên tắc đánh giá kiểm thử ghép cặp nghiêm ngặt. Theo đó, tại
 mỗi kích thước mảng phần tử, toàn bộ một nghìn kịch bản kênh truyền trong ngân hàng kiểm thử được khóa cố định và
-dùng chung cho cả sáu phương pháp. Cách tiếp cận này loại bỏ sự may rủi do khác biệt kênh giữa các phương pháp
-khỏi phép so sánh, để chênh lệch hiệu năng không đến từ việc một phương pháp gặp kênh dễ hơn. Đồng thời, nghiên cứu
+dùng chung cho cả sáu phương pháp. Cách tiếp cận này kiểm soát ảnh hưởng của sự khác biệt giữa các kịch bản kênh lên
+phép so sánh, để chênh lệch hiệu năng không đến từ việc một phương pháp gặp kênh dễ hơn. Đồng thời, nghiên cứu
 phân định rõ ràng giữa hai nguồn bất định: độ biến thiên do quá trình khởi tạo ngẫu nhiên trong huấn luyện học máy
 được đo lường qua năm hạt giống độc lập, trong khi độ biến thiên của các phương pháp tối ưu xác định được thống kê
 trên toàn bộ một nghìn kịch bản kiểm thử.
@@ -68,7 +68,8 @@ quả sử dụng dữ liệu giữa ba thuật toán.
 
 \input{floats/fig-ch4-duong-cong}
 
-Thuật toán TD3 thể hiện tốc độ hội tụ nhanh nhất trong nghiên cứu. Đường cong học tập của TD3 tăng nhanh ngay từ năm nghìn bước đầu tiên và sớm đi vào vùng ổn định. Dải biến
+Đường tổng tốc độ xác thực của TD3 tăng nhanh ngay từ năm nghìn bước đầu tiên và sớm đạt vùng tương đối ổn định
+trong các cấu hình khảo sát. Dải biến
 thiên giữa năm hạt giống của TD3 duy trì ở mức rất hẹp trong hầu hết tiến trình huấn luyện. Ngoại lệ duy nhất diễn
 ra ở kích thước $N = 128$ tại mốc $95.000$ và $100.000$ bước, khi xuất hiện hiện tượng sụt giảm tốc độ ở hai hạt
 giống cá biệt (mỗi mốc một hạt giống, xuống khoảng $8,7$ bit/s/Hz), kéo đường trung bình tạm thời đi xuống. Kết quả
@@ -82,11 +83,13 @@ mươi nghìn đến tám mươi lăm nghìn bước, trước khi phục hồi 
 gian liên tục nhiều chiều~\cite{Fujimoto2018TD3}; luận văn chưa đo độ lệch của giá trị $Q$ nên đây chỉ là giả
 thuyết.
 
-Trái ngược với hai thuật toán trên, PPO đại diện cho nhóm học theo chính sách hiện hành nên không thể tái sử dụng
-dữ liệu cũ mà buộc phải loại bỏ bộ đệm sau mỗi đoạn thu thập $2.048$ bước. Đồng thời, cơ chế cắt tỷ số xác suất
-giữ cho các bước cập nhật diễn ra rất thận trọng. Do đó, đường cong học tập của PPO đi lên từ từ, bền bỉ và cần gần
-như toàn bộ ngân sách một trăm nghìn bước để tiệm cận vùng bão hòa. Ở các bước ban đầu, dải phân tán giữa các hạt
-giống của PPO mở rộng đáng kể trước khi co cụm ổn định ở giai đoạn cuối.
+Trái ngược với hai thuật toán trên, PPO đại diện cho nhóm học theo chính sách hiện hành: trong cấu hình khảo sát,
+PPO cập nhật nhiều vòng trên đoạn dữ liệu vừa thu thập $2.048$ bước rồi thu thập đoạn mới, thay vì dùng bộ nhớ
+phát lại dài hạn như TD3 và DDPG. Đồng thời, cơ chế cắt tỷ số xác suất
+giữ cho các bước cập nhật diễn ra rất thận trọng. Do đó, đường tổng tốc độ xác thực của PPO tăng dần trong phần lớn
+ngân sách một trăm nghìn bước; độ phân tán giữa các hạt giống của PPO thay đổi theo $N$ và theo giai đoạn huấn
+luyện (Hình~\ref{fig:ch4-duong-cong}), và Bảng~\ref{tab:ch4-do-lech} cho thấy độ phân tán của điểm lưu được chọn
+vẫn lớn ở $N = 16$ và $N = 32$.
 
 \section{Đánh giá độ ổn định của nhóm DRL qua các hạt giống huấn luyện}
 \label{sec:do-on-dinh}
@@ -99,15 +102,17 @@ toán.
 \input{figures/bang_ch4_do_lech_chuan}
 
 Số liệu từ Bảng~\ref{tab:ch4-do-lech} cho thấy ở các kích thước mảng nhỏ như $N = 16$ và $N = 32$, thuật toán PPO
-có độ phân tán rất lớn với độ lệch chuẩn lần lượt là $3,6307$ và $2,3044$ bit/s/Hz. Nguyên nhân chính là tại
+có độ phân tán rất lớn với độ lệch chuẩn lần lượt là $3,6307$ và $2,3044$ bit/s/Hz. Đặc biệt tại
 $N = 16$, có tới ba trong số năm hạt giống của PPO không tìm được điểm lưu nào thỏa mãn đồng thời bộ ba tiêu chí
 cứng về chất lượng dịch vụ trên tập xác thực, buộc bộ chọn mô hình phải chuyển sang phương án dự phòng theo khoảng
-cách chuẩn hóa tối thiểu, dẫn đến chất lượng nghiệm giữa các hạt giống bị lệch nhau.
+cách chuẩn hóa tối thiểu, dẫn đến chất lượng nghiệm giữa các hạt giống bị lệch nhau; đây là hiện tượng đi kèm, chưa
+được tách như nguyên nhân duy nhất, và độ lệch chuẩn ở đây là của điểm lưu được chọn trên tập kiểm thử chứ không
+phải độ biến thiên ở mọi bước huấn luyện.
 
 Tuy nhiên, khi số lượng phần tử mảng tăng lên từ $N = 64$ trở lên, độ ổn định của cả ba thuật toán DRL đều cải
 thiện rõ rệt. Tại cấu hình cực đại $N = 128$, độ lệch chuẩn giữa các hạt giống của TD3 và DDPG giảm mạnh xuống chỉ
 còn xấp xỉ $0,075$ bit/s/Hz, tương đương mức biến thiên chưa tới $0,4\%$ tổng tốc độ. Kết quả này phù hợp với giả
-thuyết rằng bộ giải mã hành động có cấu trúc vật lý đã định hình một không gian tìm kiếm nghiệm an toàn và thuận
+thuyết rằng bộ giải mã hành động có cấu trúc vật lý đã định hình một không gian tìm kiếm trong đó mọi hành động thỏa các ràng buộc miền và thuận
 lợi, giúp các thuật toán DRL đạt được độ tin cậy và tính lặp lại cao khi giải quyết các bài toán có số chiều lớn.
 
 \section{Hiệu năng tổng tốc độ trên tập kiểm thử}
@@ -144,7 +149,7 @@ cả năm luồng tín hiệu với mức cố định $0,20$ cho mỗi luồng.
 các bậc tự do không gian để tạo búp sóng định hướng riêng biệt. Do đó, việc mảng STAR--RIS tăng số phần tử $N$ làm
 tăng độ lợi kênh hiệu dụng $|h^{\mathrm{eff}}_k|^2$, nhưng đại lượng này lại xuất hiện đồng thời ở cả tử số lẫn mẫu
 số trong các biểu thức tính tỷ số SINR của luồng chung và các luồng riêng. Ở miền tỷ số tín hiệu trên tạp âm cao
-với công suất tạp âm $10^{-3}$ rất nhỏ, độ lợi kênh tự triệt tiêu lẫn nhau và các tỷ số SINR tiến về các hằng số: luồng chung đạt SINR bằng $1/4$, trong khi mỗi luồng riêng chỉ đạt SINR bằng $1/3$. Tổng tốc độ toàn mạng
+với công suất tạp âm $10^{-3}$ rất nhỏ, độ lợi kênh được giản ước giữa tử số và mẫu số và các tỷ số SINR tiến về các hằng số: luồng chung đạt SINR bằng $1/4$, trong khi mỗi luồng riêng chỉ đạt SINR bằng $1/3$. Tổng tốc độ toàn mạng
 do đó tiệm cận giới hạn lý thuyết
 \[
 \log_2\tfrac{5}{4} + 4\log_2\tfrac{4}{3} = \log_2\tfrac{320}{81} \approx 1,9819 \text{ bit/s/Hz},
@@ -191,10 +196,10 @@ chạm tới. Thứ hai, nhóm tối ưu lặp được phép tìm kiếm trực
 quét hai chiều thuận nghịch giúp AO--Grid giảm sự phụ thuộc vào thứ tự sắp đặt phần tử của bề mặt STAR--RIS.
 AO--SCA và AO--Grid vẫn chỉ là các bộ giải cục bộ mạnh trong giao thức này, không phải nghiệm tối ưu toàn cục.
 
-\section{Đánh giá khả năng bảo đảm QoS}
+\section{Đánh giá khả năng đáp ứng QoS}
 \label{sec:danh-gia-qos}
 
-Bên cạnh mục tiêu gia tăng tổng tốc độ, tính công bằng dịch vụ là một chỉ tiêu bắt buộc đối với mạng thông tin di
+Bên cạnh mục tiêu gia tăng tổng tốc độ, khả năng đáp ứng tốc độ tối thiểu cho mọi người dùng là một chỉ tiêu bắt buộc đối với mạng thông tin di
 động. Bảng~\ref{tab:ch4-qos} thống kê xác suất để tất cả bốn thiết bị người dùng cùng đạt ngưỡng tốc độ tối thiểu
 $0,50$ bit/s/Hz trên một nghìn kịch bản kiểm thử độc lập; Hình~\ref{fig:ch4-qos} biểu diễn các phương pháp có chất
 lượng cạnh tranh.
@@ -205,19 +210,18 @@ lượng cạnh tranh.
 
 Kết quả từ Bảng~\ref{tab:ch4-qos} cho thấy sự phân cực rất rõ ràng về khả năng bảo đảm dịch vụ giữa các nhóm phương
 pháp. Phương pháp căn pha giải tích AnalyticalRIS có tỷ lệ đạt chuẩn bằng không ở tất cả các
-kích thước. Lý do là trần tốc độ do can nhiễu tự triệt tiêu giới hạn tốc độ của mỗi người dùng ở mức tối đa xấp
+kích thước. Lý do là trần tốc độ do can nhiễu liên luồng giới hạn tốc độ của mỗi người dùng ở mức tối đa xấp
 xỉ $\log_2\tfrac{4}{3} + \tfrac{1}{4}\log_2\tfrac{5}{4} \approx 0,496$ bit/s/Hz, luôn thiếu hụt một lượng nhỏ so
 với ngưỡng sàn $0,50$ bit/s/Hz, khiến không có bất kỳ kịch bản nào thỏa mãn chất lượng cho cả bốn người dùng.
 
-Ngược lại, nhóm DRL thể hiện năng lực bảo đảm chất lượng dịch vụ tốt. Từ kích thước
-$N = 32$ trở lên, cả ba thuật toán TD3, DDPG và PPO đều đạt xác suất thỏa mãn QoS toàn mạng trên $98,9\%$, và tiệm
-cận mức từ $99,94\%$ đến $100\%$ tại $N = 128$. Kết quả này cho thấy cơ chế phạt QoS thích nghi kết hợp với bộ giải
-mã hành động đã phát huy tác dụng trong việc bảo đảm tốc độ cho các người dùng có điều kiện kênh kém; đây là tỷ
-lệ quan sát trên tập kiểm thử của một ràng buộc mềm, không phải bảo đảm cứng cho mọi hiện thực kênh.
+Ngược lại, nhóm DRL đạt tỷ lệ đáp ứng QoS cao. Từ kích thước $N = 32$ trở lên, cả ba thuật toán TD3, DDPG và PPO
+đều đạt xác suất tất cả UE cùng thỏa mãn QoS trên $98,9\%$, và tiệm cận mức từ $99,94\%$ đến $100\%$ tại $N = 128$.
+Đây là kết quả của cấu hình dùng đồng thời bộ giải mã có cấu trúc, phạt QoS thích nghi và quy tắc chọn điểm lưu ưu
+tiên QoS; kết quả chưa tách riêng đóng góp của từng cơ chế. Đây cũng là tỷ lệ quan sát trên tập kiểm thử của một
+ràng buộc mềm, không phải bảo đảm cứng cho mọi hiện thực kênh.
 
 Về phía nhóm tối ưu lặp, AO--Grid đạt tỷ lệ thỏa mãn QoS $1.000$ trên $1.000$ kịch bản kiểm thử tại mọi kích thước
-mảng. Theo phương pháp ước lượng khoảng tin cậy Wilson $95\%$~\cite{Wilson1927}, xác suất đạt chuẩn của AO--Grid
-nằm trong khoảng từ $0,9962$ đến $1,0$. Điều này cho thấy khi được cung cấp đầy đủ thời gian tính toán và không gian
+mảng. Khoảng tin cậy Wilson $95\%$~\cite{Wilson1927} cho tỷ lệ này là $[0,9962;\ 1]$. Điều này cho thấy khi được cung cấp đầy đủ thời gian tính toán và không gian
 tìm kiếm rộng, thuật toán tối ưu số có thể tìm ra cấu hình tài nguyên thỏa mãn mọi ràng buộc kỹ thuật trên toàn bộ
 tập kiểm thử.
 
@@ -225,14 +229,15 @@ Vì tốc độ mỗi UE của AnalyticalRIS ($0,4955$ bit/s/Hz trung bình trê
 lượng nhỏ, cần kiểm tra kết luận QoS có phụ thuộc vào cách chọn ngưỡng hay không. Ngưỡng $R_{\min} = 0,5$ được
 cố định trong tệp cấu hình từ phiên bản đầu của mã nguồn (Mục~\ref{sec:qos}), và
 Bảng~\ref{tab:ch4-qos-nguong} tính lại xác suất đạt QoS của chính các điểm lưu đã công bố khi ngưỡng thay đổi từ
-$0,30$ đến $0,80$ mà không huấn luyện lại. Hai điều rút ra. Thứ nhất, kết quả của AnalyticalRIS là một hàm bậc
-thang: đạt QoS cho mọi kịch bản khi $R_{\min} \le 0,49$ và bằng không khi $R_{\min} \ge 0,50$, nên nếu ngưỡng
-được đặt thấp hơn thì AnalyticalRIS đạt QoS nhưng tổng tốc độ $1,98$ bit/s/Hz vẫn thấp hơn nhóm DRL từ $8$ đến
-$10$ lần; khoảng cách ở Bảng~\ref{tab:ch4-tong-toc-do} không phụ thuộc ngưỡng. Thứ hai, các chính sách DRL huấn
+$0,30$ đến $0,80$ mà không huấn luyện lại. Hai điều rút ra. Thứ nhất, trong các ngưỡng và cấu hình được khảo sát ở Bảng~\ref{tab:ch4-qos-nguong}, kết quả của
+AnalyticalRIS có dạng bậc thang: đạt QoS cho mọi kịch bản tại các ngưỡng từ $0,30$ đến $0,49$ và bằng không từ
+$0,50$ trở lên, nên nếu ngưỡng được đặt thấp hơn thì AnalyticalRIS đạt QoS nhưng tổng tốc độ $1,98$ bit/s/Hz vẫn
+thấp hơn nhóm DRL khoảng $7,8$ đến $10,6$ lần tại hai giá trị $N$ của bảng (từ $5,0$ đến $10,6$ lần trên cả năm
+$N$); khoảng cách ở Bảng~\ref{tab:ch4-tong-toc-do} không phụ thuộc ngưỡng. Thứ hai, các chính sách DRL huấn
 luyện ở $0,50$ suy giảm từ từ khi ngưỡng tăng: ở $N = 32$, TD3 và DDPG vẫn giữ trên $0,98$ tại $R_{\min} = 0,60$
 và trên $0,90$ tại $0,80$, trong khi PPO giảm nhanh hơn ($0,77$ tại $0,80$); ở $N = 128$ cả ba đều trên $0,995$
-tại mọi ngưỡng tới $0,80$. Như vậy cơ chế phạt thích nghi tạo ra biên an toàn khoảng $0,1$ bit/s/Hz trên ngưỡng
-huấn luyện chứ không chỉ vừa chạm ngưỡng.
+tại mọi ngưỡng tới $0,80$. Đây là khả năng đáp ứng quan sát được trên tập kiểm thử của các chính sách đã huấn luyện ở ngưỡng
+$0,50$, chưa thể quy riêng cho cơ chế phạt thích nghi.
 
 \input{figures/bang_ch4_qos_nguong}
 
@@ -253,10 +258,13 @@ Bảng~\ref{tab:ch4-do-tre} và Hình~\ref{fig:ch4-do-tre}.
 Các bộ giải AO được cài đặt bằng Python thuần với vòng lặp theo người dùng trong hàm tính tốc độ, nên tỷ số thời
 gian giữa hai nhóm phản ánh cả khác biệt cài đặt lẫn khác biệt thuật toán. Hai cột cuối của Bảng~\ref{tab:ch4-do-tre}
 bổ sung số lần đánh giá hàm mục tiêu, một thước đo không phụ thuộc cài đặt: AO--Grid cần từ $1.954$ đến $11.362$ lần
-và AO--SCA cần từ $8.108$ đến $29.042$ lần cho mỗi kịch bản, trong khi nhóm DRL chỉ cần một lượt suy luận; khoảng
-cách ba đến bốn bậc độ lớn vì vậy vẫn giữ nguyên dù có tối ưu lại cài đặt.
+và AO--SCA cần từ $8.108$ đến $29.042$ lần cho mỗi kịch bản, trong khi nhóm DRL tính hàm tốc độ một lần để kiểm tra, ngoài
+chi phí suy luận và giải mã. Với cùng thuật toán và quy trình đánh giá, số lần đánh giá hàm mục tiêu không đổi nếu
+chỉ tối ưu cách cài đặt mà không thay đổi trình tự tìm kiếm; tuy nhiên tỷ lệ chênh lệch thời gian thực thi có thể
+thay đổi khi các phương pháp được tối ưu trên nền tảng phần cứng hoặc phần mềm khác, và số lần đánh giá hàm không
+phải toàn bộ độ phức tạp tính toán.
 
-Bảng~\ref{tab:ch4-do-tre} làm bộc lộ khoảng cách chênh lệch lên tới vài bậc độ lớn về thời gian xử lý giữa nhóm DRL
+Bảng~\ref{tab:ch4-do-tre} cho thấy sự chênh lệch lên tới vài bậc độ lớn về thời gian xử lý giữa nhóm DRL
 và nhóm tối ưu lặp. Cả ba thuật toán DRL gồm TD3, DDPG và PPO đều đạt độ trễ trung vị nằm trong khoảng từ $0,34$ ms
 đến $0,73$ ms ở tất cả các kích thước mảng STAR--RIS, thấp hơn $1$ mili-giây; đây là trung vị trên CPU, không phải
 bảo đảm độ trễ cực đại hay độ trễ đầu cuối dưới $1$ ms. Lợi thế này đến từ bản chất của học tăng cường sâu: sau khi
@@ -281,21 +289,24 @@ bit/s/Hz và QoS bằng không.
 
 Nhóm DRL nằm ở vùng cân bằng giữa hai yếu tố này. So với giải pháp giải tích
 AnalyticalRIS, nhóm DRL đã nâng tổng tốc độ lên gấp hơn $10,5$ lần và đưa xác suất đạt QoS từ số không lên gần
-$100\%$, trong khi thời gian xử lý chỉ tăng một lượng không đáng kể khoảng $0,2$ mili-giây. Đồng thời, khi so sánh
-với bộ giải tối ưu AO--Grid, nhóm DRL chỉ chấp nhận hy sinh khoảng $1,47$ bit/s/Hz tổng tốc độ (tương đương
-$6,6\%$), nhưng đổi lại tốc độ phản ứng ra quyết định nhanh hơn tới $2.700$ lần so với AO--Grid và nhanh hơn $8.000$
-lần so với AO--SCA trên cùng cài đặt Python một luồng (xem điều kiện ở Mục~\ref{sec:do-tre}); tính theo số lần
+$100\%$, trong khi thời gian xử lý trung vị chỉ tăng khoảng $0,21$ đến $0,22$ ms với TD3 và DDPG và $0,49$ ms với PPO
+tại $N = 128$. Đồng thời, khi so sánh với bộ giải tham chiếu AO--Grid, nhóm DRL chấp nhận suy giảm từ $1,37$ đến
+$1,47$ bit/s/Hz tổng tốc độ (tương đương từ $6,1\%$ đến $6,6\%$, lớn nhất ở TD3), nhưng đổi lại độ trễ ra quyết
+định trung vị thấp hơn xấp xỉ $2.700$ lần so với AO--Grid và xấp xỉ $8.000$ lần so với AO--SCA (TD3 và DDPG; PPO
+xấp xỉ $1.700$ và $5.000$ lần) trên cùng cài đặt Python một luồng (xem điều kiện ở Mục~\ref{sec:do-tre}); tính theo số lần
 đánh giá hàm mục tiêu, khoảng cách tương ứng là bốn và hơn bốn bậc độ lớn. Đây là đánh đổi trực tuyến sau huấn
 luyện, chưa tính chi phí huấn luyện cho từng $N$.
 
 \section{Khả năng mở rộng theo số phần tử STAR--RIS}
 \label{sec:kha-nang-mo-rong}
 
-Do số chiều véc-tơ trạng thái và véc-tơ hành động tăng tuyến tính theo số phần tử $N$ (số chiều hành động từ $57$
-biến tại $N = 16$ lên $393$ biến tại $N = 128$), mỗi kích thước mảng được huấn luyện một mô hình DRL chuyên biệt từ
-đầu. Khảo sát thực nghiệm cho thấy quy trình huấn luyện có khả năng mở rộng quy mô tốt. Khi số phần tử tăng gấp tám
-lần, thời gian thực thi của mạng Actor chỉ tăng thêm khoảng $0,11$ ms do kích thước hai lớp ẩn $256$ nơ-ron được
-giữ cố định. Ngược lại, chi phí tính toán của nhóm AO tăng nhiều hơn về giá trị tuyệt đối: độ trễ trung vị của
+Do số chiều véc-tơ trạng thái và véc-tơ hành động tăng tuyến tính theo số phần tử $N$ (số thành phần hành động từ $57$
+tại $N = 16$ lên $393$ tại $N = 128$), mỗi kích thước mảng được huấn luyện một mô hình DRL chuyên biệt từ
+đầu. Trong phạm vi $N$ từ $16$ đến $128$, các mô hình được huấn luyện riêng cho mỗi $N$ vẫn đạt kết quả tốt và độ trễ ra
+quyết định thấp; chi phí huấn luyện theo $N$ và khả năng dùng chung một mô hình cho nhiều $N$ chưa được đánh giá. Khi số phần tử tăng gấp tám
+lần, độ trễ ra quyết định trung vị của các phương pháp DRL (gồm suy luận, giải mã hành động và một lần tính tốc độ
+kiểm tra) chỉ tăng khoảng $0,10$ đến $0,16$ ms trong điều kiện đo đã thiết lập; việc giữ cố định kích thước hai lớp
+ẩn $256$ nơ-ron có thể góp phần hạn chế mức tăng chi phí suy luận. Ngược lại, chi phí tính toán của nhóm AO tăng nhiều hơn về giá trị tuyệt đối: độ trễ trung vị của
 AO--SCA tăng khoảng $4,3$ lần (từ $830$ lên $3.606$ ms) và của AO--Grid khoảng $6,4$ lần (từ $189$ lên $1.205$ ms),
 khiến việc mở rộng lên các mảng rất lớn trở thành rào cản kỹ thuật. Hình~\ref{fig:ch4-danh-doi-3d} đặt đồng thời độ
 trễ, $N$ và tổng tốc độ: khi $N$ tăng, các đường DRL đi lên theo tổng tốc độ nhưng gần như đứng yên trên trục độ
@@ -315,24 +326,27 @@ diện cho khả năng lặp lại của thuật toán học máy với cỡ m�
 tại các kích thước lớn không đủ bằng chứng để khẳng định một thuật toán DRL nào luôn vượt trội hơn các thuật toán còn
 lại; ngoại lệ duy nhất là $N = 64$, nơi TD3 thấp hơn DDPG và PPO có ý nghĩa ở cả hai cấp.
 
-Đồng thời, việc AO--Grid đạt tổng tốc độ cao hơn nhóm DRL trên toàn bộ một nghìn kịch bản kiểm thử là một kết quả
-thống nhất ở cả hai cấp độ kiểm định đối với TD3, DDPG và PPO khi $N$ từ $64$ trở lên. Nghiên cứu ghi nhận rằng độ
+Đồng thời, đối chiếu dữ liệu thô cho thấy AO--Grid đạt tổng tốc độ cao hơn trung bình năm hạt giống của mỗi thuật
+toán DRL ở từng kịch bản trong cả $1.000$ kịch bản kiểm thử tại mọi $N$; ở cấp độ hạt giống, khác biệt này có ý nghĩa
+sau hiệu chỉnh Holm với TD3 và DDPG tại mọi $N$, và với PPO khi $N$ từ $64$ trở lên. Nghiên cứu ghi nhận rằng độ
 lệch chuẩn trong các bảng số liệu phản ánh mức độ phân tán dữ liệu chứ không phải khoảng tin cậy của giá trị trung
-bình; các tỷ lệ gần $0$ hoặc $1$ được báo cáo kèm khoảng Wilson.
+bình; với AO--Grid, tỷ lệ $1.000/1.000$ kịch bản đạt QoS được báo cáo kèm khoảng tin cậy Wilson $95\%$
+$[0,9962;\ 1]$ tại mỗi $N$ (Bảng~\ref{tab:ch4-qos}); khoảng Wilson không được áp dụng cho tỷ lệ của nhóm DRL vì năm
+hạt giống dùng chung cùng một tập kênh.
 
 \section{Vai trò của biểu diễn hành động có cấu trúc vật lý}
 \label{sec:vai-tro-bieu-dien}
 
-Hiện tượng cả ba thuật toán DRL cùng hội tụ về mức tổng tốc độ từ $20,92$ đến $21,02$ bit/s/Hz ở kích thước mảng
+Hiện tượng cả ba thuật toán DRL đạt mức tổng tốc độ trung bình gần nhau từ $20,92$ đến $21,02$ bit/s/Hz ở kích thước mảng
 lớn tương thích với nhận định rằng bộ giải mã hành động có cấu trúc đóng vai trò quan trọng;
-Mục~\ref{sec:ablation-bo-giai-ma} kiểm chứng trực tiếp nhận định này bằng thử nghiệm loại bỏ toàn bộ bộ giải mã.
+Mục~\ref{sec:ablation-bo-giai-ma} kiểm chứng trực tiếp nhận định này bằng thử nghiệm loại bỏ các thành phần cấu trúc V6 trong bộ giải mã.
 Bộ giải mã đảm nhận ba nhiệm vụ thay cho mạng nơ-ron: khoanh vùng tỷ lệ công suất chung từ $0,70$ đến $0,99$ để hỗ trợ QoS, sử dụng hàm
 Softmax độ sắc cao $\kappa = 10$ để tập trung công suất luồng riêng nhằm giảm can nhiễu giữa các luồng riêng, và cung cấp pha tham chiếu giải tích để các thành phần sóng cộng tăng cường.
 
 Tuy vậy, việc thu hẹp miền hành động là một sự đánh đổi có chủ đích: nó giúp mạng nơ-ron học nhanh và luôn khả thi miền, nhưng đồng thời loại bỏ khả năng tiếp cận một số nghiệm đặc
 thù trên biên vật lý rộng mà các bộ giải lặp như AO--Grid có thể khai thác.
 
-\section{Thử nghiệm loại bỏ bộ giải mã hành động}
+\section{Thử nghiệm loại bỏ cấu trúc V6 của bộ giải mã hành động}
 \label{sec:ablation-bo-giai-ma}
 
 Để đo trực tiếp đóng góp của bộ giải mã có cấu trúc, luận văn huấn luyện lại ba thuật toán DRL với toàn bộ
@@ -350,55 +364,63 @@ dữ liệu thô ghi ở Phụ lục~\ref{sec:nguon-goc-ablation}.
 \input{floats/fig-ch4-ablation}
 
 Bảng~\ref{tab:ch4-ablation} và Hình~\ref{fig:ch4-ablation} cho ba nhận xét. Thứ nhất, với hai thuật toán
-off-policy, bộ giải mã có cấu trúc đóng góp từ $4,7$ đến $8,0$ bit/s/Hz tổng tốc độ: thiếu bộ giải mã, TD3 giảm
-$28,8\%$ và DDPG giảm $34,3\%$ ở $N = 32$, còn TD3 ở $N = 128$ giảm $38,1\%$. Khoảng cách nới rộng khi $N$ tăng
-vì miền pha $[-\pi, \pi)^{N}$ không có pha tham chiếu càng lớn thì càng khó được khai thác bằng nhiễu thăm dò của
-mạng nơ-ron. Độ lệch chuẩn giữa hạt giống của TD3 và DDPG cũng tăng từ gần ba đến gần mười lần, cho thấy bộ giải
-mã còn làm quá trình huấn luyện ổn định hơn. Thứ hai, PPO gần như không học được nếu thiếu bộ giải mã: tổng tốc độ
-chỉ đạt $3,50 \pm 0,90$ bit/s/Hz, cao hơn điểm lưu khởi tạo (từ $2,0$ đến $2,8$ bit/s/Hz) khoảng $1$ bit/s/Hz, và
-xác suất tất cả UE đạt QoS chỉ còn $0,208$; với ngân sách $100.000$ bước, thuật toán on-policy không đủ mẫu để tự
-tìm ra cấu trúc nghiệm mà bộ giải mã cung cấp sẵn. Thứ ba, xác suất đạt QoS của TD3 và DDPG không có bộ giải mã
-vẫn ở mức từ $0,966$ đến $0,986$, chỉ giảm từ $1,4$ đến $2,7$ điểm phần trăm so với bản đầy đủ. Như vậy khả năng
-bảo đảm QoS đến từ cơ chế phạt thích nghi và quy tắc chọn điểm lưu ưu tiên QoS của giao thức huấn luyện
-(Mục~\ref{sec:giao-thuc-du-lieu}), còn bộ giải mã chủ yếu nâng tổng tốc độ. Thử nghiệm này mới loại bỏ toàn bộ bộ
-giải mã; đóng góp riêng của từng khối (cận công suất chung, Softmax độ sắc cao, pha tham chiếu) chưa được tách.
+off-policy, thay bộ giải mã có cấu trúc bằng ánh xạ thông thường làm tổng tốc độ trung bình giảm từ $4,7$ đến $8,0$
+bit/s/Hz: TD3 giảm $28,8\%$ và DDPG giảm $34,3\%$ ở $N = 32$, còn TD3 ở $N = 128$ giảm $38,1\%$. Ở TD3, mức suy giảm tăng từ $28,8\%$ tại $N = 32$
+lên $38,1\%$ tại $N = 128$; một cách giải thích có thể là không gian pha nhiều chiều khó thăm dò hơn khi không có pha
+tham chiếu, tuy nhiên thử nghiệm hiện tại chưa tách riêng ảnh hưởng của khối pha. Độ lệch chuẩn giữa các trung bình
+theo hạt giống tăng khoảng $2,7$ đến $9,5$ lần trong ba cấu hình off-policy được khảo sát, cho thấy chất lượng điểm
+lưu được chọn phân tán hơn khi không có cấu trúc V6. Thứ hai, PPO suy giảm mạnh nhất khi không có cấu trúc V6: tổng tốc độ
+chỉ đạt $3,50 \pm 0,90$ bit/s/Hz (giảm $77,3\%$), cao hơn điểm lưu khởi tạo (từ $2,0$ đến $2,8$ bit/s/Hz) khoảng
+$1$ bit/s/Hz, và xác suất tất cả UE đạt QoS chỉ còn $0,208$. Với ngân sách $100.000$ bước, PPO chưa đạt chất lượng
+nghiệm tương đương cấu hình có bộ giải mã; một nguyên nhân có thể là hiệu quả sử dụng mẫu của phương pháp
+on-policy trong không gian hành động có số chiều lớn, điều chưa được kiểm chứng bằng thí nghiệm thay đổi ngân sách.
+Thứ ba, xác suất tất cả UE đạt QoS của TD3 và DDPG không có cấu trúc V6 vẫn ở mức từ $0,966$ đến $0,986$, chỉ giảm
+từ $1,4$ đến $2,7$ điểm phần trăm so với bản đầy đủ. Kết quả này gợi ý rằng cơ chế phạt thích nghi và quy tắc chọn
+điểm lưu ưu tiên QoS của giao thức huấn luyện (Mục~\ref{sec:giao-thuc-du-lieu}) có thể đóng vai trò quan trọng
+trong việc duy trì QoS, còn tác dụng chính quan sát được của bộ giải mã là nâng tổng tốc độ; đóng góp riêng của hai
+cơ chế QoS chưa được tách bằng thử nghiệm loại bỏ. Thử nghiệm này mới thay đồng thời mọi thành phần
+cấu trúc V6 bằng ánh xạ thông thường (\texttt{physical\_v3}); đóng góp riêng của từng khối (cận công suất chung, Softmax độ sắc cao, pha tham chiếu) chưa được tách.
 
 \section{Khuyến nghị ứng dụng thực tiễn: Khi nào nên dùng DRL và khi nào nên dùng AO?}
 \label{sec:khi-nao-dung}
 
-Dựa trên các phân tích định lượng, luận văn đưa ra khuyến nghị thực tiễn cho việc triển khai mạng vô tuyến. DRL là ứng viên phù hợp trong các môi trường truyền thông di động biến đổi nhanh, nơi thời
-gian kết hợp kênh ngắn đòi hỏi phản ứng ra quyết định nhanh để tránh lỗi thời thông tin kênh truyền; trước khi khẳng
-định đáp ứng một hạn cứng $1$ mili-giây cần đo đuôi độ trễ và độ trễ đầu cuối trên phần cứng đích. Ngược lại, các
-phương pháp tối ưu lặp truyền thống như AO--Grid phù hợp hơn trong các kịch bản người dùng cố định, tốc độ biến thiên
-kênh rất chậm và trạm gốc được trang bị năng lực điện toán dồi dào nhằm khai thác tối đa dung lượng đường truyền.
+Từ các phân tích định lượng trên, luận văn đưa ra khuyến nghị thực tiễn sau. DRL là ứng viên phù hợp trong môi
+trường di động biến đổi nhanh, nơi thời gian kết hợp kênh ngắn đòi hỏi ra quyết định nhanh để tránh lỗi thời CSI;
+trước khi khẳng định đáp ứng giới hạn độ trễ nghiêm ngặt $1$ mili-giây cần báo cáo đầy đủ phân vị đuôi và đo độ
+trễ đầu cuối trên phần cứng đích. Ngược lại, các bộ giải lặp như AO--Grid phù hợp hơn khi người dùng cố định, kênh
+biến thiên rất chậm và trạm gốc có năng lực điện toán dồi dào, ưu tiên chất lượng nghiệm cao hơn trong các phương
+pháp khảo sát.
 
 \section{Các hạn chế của nghiên cứu}
 \label{sec:han-che}
 
-Luận văn có các giới hạn sau. Trước hết, mô hình kênh truyền sử
-dụng phân bố Gaussian phức tổng hợp với phương sai cố định chưa mô tả đầy đủ suy hao theo khoảng cách và hiện tượng
-che khuất thực tế; tăng $N$ đồng thời tăng diện tích hiệu dụng của bề mặt. Các giả định về CSI hoàn hảo, SIC lý tưởng và pha truyền phản xạ độc lập liên tục là những kịch bản đã được lý
-tưởng hóa so với phần cứng thực tế. Ngoài ra, nghiên cứu mới khảo sát cố định trên cấu hình bốn người dùng và các
-tham số thiết kế của bộ giải mã được chọn theo thực nghiệm chứ chưa có chứng minh giải tích tối ưu tổng quát.
+Luận văn có các giới hạn sau. Trước hết, mô hình kênh Gaussian phức tổng hợp với phương sai cố định chưa mô tả
+suy hao theo khoảng cách và che khuất thực tế; tăng $N$ đồng thời tăng diện tích hiệu dụng của bề mặt. Các giả định
+CSI hoàn hảo, SIC lý tưởng và pha truyền phản xạ độc lập liên tục là lý tưởng hóa so với phần cứng thực tế. Nghiên
+cứu mới khảo sát cố định cấu hình bốn người dùng, và các tham số thiết kế của bộ giải mã được chọn theo thực nghiệm
+chứ chưa có chứng minh giải tích tối ưu tổng quát.
 
-Về phương pháp và đánh giá, luận văn còn các giới hạn sau: thử nghiệm loại bỏ mới thực hiện ở mức toàn bộ bộ giải
-mã, chưa tách riêng từng khối; khối $\boldsymbol{\eta}$ do Actor học chưa được đối chiếu với phép chia giải tích;
+Về phương pháp và đánh giá, luận văn còn các giới hạn sau: thử nghiệm loại bỏ mới thay đồng thời mọi thành phần
+cấu trúc V6 của bộ giải mã, chưa tách riêng từng khối; khối $\boldsymbol{\eta}$ do Actor học chưa được đối chiếu với phép chia giải tích;
 QoS chỉ được xử lý như phạt mềm nên không có bảo đảm cứng cho mọi kênh; hệ số $\lambda_t$ thay đổi làm mục tiêu
 học trong bộ nhớ phát lại không dừng; mỗi bước là một kênh độc lập nên bài toán tương đương bandit theo ngữ cảnh,
-nhưng luận văn vẫn giữ $\gamma = 0{,}99$ theo cấu hình chuẩn thay vì $\gamma = 0$; cấu hình TD3 được tinh chỉnh nhiều hơn DDPG và PPO nhưng cũng chưa tối ưu, vì một thử nghiệm phụ tắt cơ chế co
-giãn nhiễu thăm dò theo số chiều của TD3 (năm hạt giống, cùng giao thức) cho tổng tốc độ cao hơn $0,28$ bit/s/Hz ở
-$N = 32$ và không đổi ở $N = 128$, cả hai đều chưa có ý nghĩa thống kê ($p = 0,10$ và $0,94$; dữ liệu tại
-\texttt{results/physical\_v6\_full\_r2/ablations/}); năm hạt giống chưa đủ để khẳng định thứ hạng phổ
-quát; độ trễ mới được báo cáo bằng trung vị trên CPU, chưa đo đuôi độ trễ và độ trễ đầu cuối trên phần cứng đích;
+nhưng luận văn vẫn giữ $\gamma = 0{,}99$ theo cấu hình chuẩn thay vì $\gamma = 0$; cấu hình TD3 được tinh chỉnh nhiều hơn DDPG và PPO nhưng chưa tối ưu: thử nghiệm phụ tắt co giãn nhiễu thăm dò
+theo số chiều (năm hạt giống, cùng giao thức) cho tổng tốc độ cao hơn $0,28$ bit/s/Hz ở $N = 32$ và không đổi ở
+$N = 128$, đều chưa có ý nghĩa thống kê ($p = 0,10$ và $0,94$; dữ liệu tại
+\texttt{results/physical\_v6\_full\_r2/ablations/}); năm hạt giống chưa đủ để khẳng định thứ hạng phổ quát; độ
+trễ mới được báo cáo bằng trung vị trên CPU (phân vị $95\%$ chỉ nêu cho AO--SCA), chưa báo cáo đầy đủ phân vị đuôi
+và chưa đo độ trễ đầu cuối trên phần cứng đích;
 AO--SCA không có bảo đảm hội tụ về điểm KKT; và nhóm DRL với nhóm AO không tìm kiếm trên cùng một miền hành động,
 nên khoảng cách tổng tốc độ không chỉ do thuật toán học kém hơn.
 
 \section{Kết luận chương}
 \label{sec:ch4-ket-luan}
 
-Chương~\ref{chap:ket-qua} đã hoàn thành việc kiểm chứng thực nghiệm mô phỏng quy mô lớn cho hệ thống SISO STAR--RIS
-hỗ trợ RSMA. Kết quả nghiên cứu cho thấy vai trò của việc phân bổ công suất và tốc độ chung thích nghi trong RSMA
-đối với việc vượt qua trần can nhiễu vật lý của hệ SISO, cho thấy nhóm DRL với bộ giải mã hành động có cấu trúc đạt
-tỷ lệ chất lượng dịch vụ quan sát trên $98,9\%$ từ $N = 32$, chứng minh bằng thử nghiệm loại bỏ rằng bộ giải mã
-quyết định từ $29\%$ đến $38\%$ tổng tốc độ của TD3 và DDPG, đồng thời định lượng sự đánh đổi ba chiều: chấp nhận
-thấp hơn khoảng $6,6\%$ tổng tốc độ so với tối ưu số để đổi lấy trung vị độ trễ tính toán dưới $1$ mili-giây.
+Chương~\ref{chap:ket-qua} đã trình bày kết quả đánh giá thực nghiệm hệ thống SISO STAR--RIS hỗ trợ RSMA trên sáu
+phương pháp khảo sát. Kết quả mô phỏng làm rõ vai trò của phân bổ công suất và tốc độ chung thích nghi trong quản lý
+nhiễu liên luồng. Từ $N = 32$, cả ba thuật toán DRL với bộ giải mã hành động có cấu trúc đều đạt tỷ lệ tất cả UE đáp
+ứng QoS trên $98,9\%$. Khi thay bộ giải mã có cấu trúc V6 bằng ánh xạ thông thường, tổng tốc độ trung bình của TD3
+và DDPG giảm từ $28,8\%$ đến $38,1\%$ trong các cấu hình khảo sát. Tại $N = 128$, nhóm DRL đạt tổng tốc độ thấp hơn
+AO--Grid từ $6,1\%$ đến $6,6\%$, nhưng có độ trễ ra quyết định trung vị dưới $1$ mili-giây trong điều kiện đo đã
+thiết lập. Các kết quả này làm rõ sự đánh đổi giữa hiệu năng truyền dẫn, khả năng đáp ứng QoS và chi phí tính toán
+trực tuyến.

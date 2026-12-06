@@ -162,8 +162,8 @@ tệp cấu hình của một phép thử phụ; các phần mô hình vật lý
 \texttt{configs/v2/} và các script chỉ phục vụ chúng) đã được gỡ khỏi cây mã nguồn vì không được trích dẫn
 trong luận văn và chỉ còn truy vết được trong lịch sử git; các nhánh khác của dự án chứa những lần chạy trước đó
 và cũng không dùng để trích dẫn. Kho mã nguồn công bố cùng luận văn là
-\texttt{github.com/ronganminh/}\allowbreak\texttt{star-ris-rsma-drl-thesis}, gồm một commit duy nhất chứa cây mã nguồn
-đã dọn cùng các gói bằng chứng (release); lịch sử đầy đủ với các commit trong Bảng~\ref{tab:b-commit} nằm ở kho gốc
+\texttt{github.com/ronganminh/}\allowbreak\texttt{star-ris-rsma-drl-thesis}, gồm cây mã nguồn đã dọn (lịch sử bắt đầu từ commit
+\texttt{5549ab2}, các lần sửa luận văn sau đó nối tiếp trên nhánh \texttt{main}) cùng các gói bằng chứng (release); lịch sử đầy đủ với các commit trong Bảng~\ref{tab:b-commit} nằm ở kho gốc
 \texttt{github.com/Juliolayme/}\allowbreak\texttt{STAR\_RIS\_RSMA\_TD3}.
 
 \begin{table}[htbp]
@@ -180,17 +180,18 @@ Bộ giải không học trên tập kiểm thử & \texttt{c779fa5d8f171a89242d
 Đo độ trễ CPU (Bảng~\ref{tab:ch4-do-tre}) & \texttt{346e125e78fb4d3d6a0f6e62b2590b1ea3eaf711} \\
 Mã nguồn được rà soát cùng bằng chứng & \texttt{9547c6227f588a0b5c2e8ccd5ffd90c847f2234c} \\
 Tổng hợp kết quả và hình (\texttt{experiment/}\allowbreak\texttt{physical-v6-full}) & \texttt{fde2fe7798eaf080886b121cb7f66492b4c9bc48} \\
-Thử nghiệm loại bỏ bộ giải mã (Mục~\ref{sec:ablation-bo-giai-ma}) & \texttt{af6ab66afec842446c8ef72ade94331429739131} \\
-Mã nguồn luận văn và gói bằng chứng bản nộp & thẻ \texttt{thesis-v8} trên nhánh \texttt{thesis/}\allowbreak\texttt{latex-rebuild}$^{*}$ \\
+Thử nghiệm loại bỏ cấu trúc V6 (Mục~\ref{sec:ablation-bo-giai-ma}) & \texttt{af6ab66afec842446c8ef72ade94331429739131} \\
+Mã nguồn luận văn và gói bằng chứng bản nộp & thẻ \texttt{thesis-v9} (dự kiến, gắn khi nộp) trên nhánh \texttt{main} của kho công bố$^{*}$ \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-\parbox{\linewidth}{\footnotesize $^{*}$Bản nộp được định danh bằng thẻ \texttt{thesis-v8}
+\parbox{\linewidth}{\footnotesize $^{*}$Bản nộp được định danh bằng thẻ \texttt{thesis-v9}
 trỏ tới commit chứa nguồn luận văn và gói bằng chứng tương ứng (dữ liệu thô
 \texttt{results/six\_method\_v2/raw/}\allowbreak\texttt{TRADITIONAL\_TEST\_RAW\_ALL.csv} và
 script \texttt{scripts/}\allowbreak\texttt{make\_thesis\_table\_sum\_rate.py}); có thể lấy mã
-băm đầy đủ bằng \texttt{git rev-list -n 1 thesis-v8}. Một commit không thể chứa mã băm của
-chính nó, nên chỉ dòng này dùng thẻ; các dòng còn lại của bảng dùng mã băm đầy đủ.}
+băm đầy đủ bằng \texttt{git rev-list -n 1 thesis-v9}. Thẻ này được gắn sau khi bản luận văn này được biên dịch và
+nộp; các thẻ \texttt{thesis-v5} đến \texttt{thesis-v8} ở kho gốc trỏ tới các bản nháp trước. Một commit không thể
+chứa mã băm của chính nó, nên chỉ dòng này dùng thẻ; các dòng còn lại của bảng dùng mã băm đầy đủ.}
 \tablesource{Tác giả tổng hợp từ các tệp kê khai của dự án (2026)}
 \end{table}
 
@@ -248,25 +249,27 @@ $N = 32$ và $N = 128$) cho thấy cấu hình TD3 công bố chưa phải tối
 \texttt{results/physical\_v6\_full\_r2/ablations/} và được nêu ở Mục~\ref{sec:han-che}; luận văn giữ nguyên
 cấu hình đã công bố để không chọn siêu tham số theo kết quả kiểm thử.
 
-\section{Nguồn gốc thử nghiệm loại bỏ bộ giải mã}
+\section{Nguồn gốc thử nghiệm loại bỏ cấu trúc V6}
 \label{sec:nguon-goc-ablation}
 
 Thử nghiệm loại bỏ ở Mục~\ref{sec:ablation-bo-giai-ma} dùng hai tệp cấu hình
 \texttt{configs/v3/}\allowbreak\texttt{ablation\_v6\_}\allowbreak\texttt{no\_decoder\_n32.yaml} và
-\texttt{ablation\_v6\_}\allowbreak\texttt{no\_decoder\_n128.yaml}. Mỗi tệp là bản sao từng byte của cấu hình V6 tương ứng
+\texttt{ablation\_v6\_}\allowbreak\texttt{no\_decoder\_n128.yaml}. Mỗi tệp được tạo từ cấu hình V6 tương ứng
 (\texttt{pilot\_v6\_}\allowbreak\texttt{soft\_anchor\_n32.yaml} và
-\texttt{pilot\_v6\_}\allowbreak\texttt{soft\_anchor\_n128.yaml}). Khác biệt duy nhất là dòng khai báo tham
-số hóa hành động (\texttt{action\_}\allowbreak\texttt{parameterization}) đổi từ
-\texttt{physical\_v6\_}\allowbreak\texttt{soft\_anchor} sang \texttt{physical\_v3}, cộng bốn dòng chú thích ở
-đầu tệp. Mã băm SHA-256 của hai tệp lần lượt là
+\texttt{pilot\_v6\_}\allowbreak\texttt{soft\_anchor\_n128.yaml}) bằng cách chỉ thay dòng khai báo tham số hóa
+hành động (\texttt{action\_}\allowbreak\texttt{parameterization}) từ
+\texttt{physical\_v6\_}\allowbreak\texttt{soft\_anchor} sang \texttt{physical\_v3} và thêm bốn dòng chú thích ở
+đầu tệp; mọi tham số còn lại giữ nguyên (đã xác nhận bằng \texttt{diff}). Mã băm SHA-256 của hai tệp lần lượt là
 \begin{center}\footnotesize
 \texttt{ddec55c2d99a8e1c51402749ae1722ff66f712ccedbb99ff4da3605138f7e396} ($N = 32$)\\
 \texttt{ea3133b789404d5e7291ceb7020220a4fb5e8cc85b1f9707a31f902ea1323d3e} ($N = 128$)
 \end{center}
 và mỗi lần chạy ghi lại mã băm này trong tệp \texttt{KAGGLE\_JOB\_}\allowbreak\texttt{PROVENANCE.json} để đối chiếu.
 
-Mã nguồn dùng để huấn luyện là commit \texttt{af6ab66} trên nhánh \texttt{main} (Bảng~\ref{tab:b-commit}), tức
-cùng mã nguồn với bản nộp. Ba ngân hàng kịch bản được tải từ gói phát hành \texttt{scenario\_banks\_v6.zip} của dự
+Mã nguồn dùng để huấn luyện là commit \texttt{af6ab66} trên nhánh \texttt{main} (Bảng~\ref{tab:b-commit}), cùng mã nguồn phần
+mô hình vật lý, bộ giải mã, môi trường và huấn luyện với bản nộp (đã đối chiếu: thư mục \texttt{src/} và các tệp cấu
+hình V6 không đổi giữa commit này và bản nộp; khác biệt chỉ nằm ở tệp luận văn, tài liệu và việc gỡ các thư mục
+lịch sử). Ba ngân hàng kịch bản được tải từ gói phát hành \texttt{scenario\_banks\_v6.zip} của dự
 án và được kiểm tra lại mã băm SHA-256 trước mỗi lần chạy (tệp \texttt{SCENARIO\_BANK\_VERIFICATION.json}); mã băm
 tập kiểm thử trùng với mã băm của các kết quả ở Chương~\ref{chap:ket-qua}. Toàn bộ $20$ lần chạy (năm hạt giống
 cho TD3, DDPG, PPO ở $N = 32$ và TD3 ở $N = 128$) thực hiện trên Kaggle với GPU Tesla T4, PyTorch 2.11 và

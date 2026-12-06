@@ -71,3 +71,8 @@ Cùng đợt này, các tài liệu đã có PDF nhưng trước đây chưa tr�
 
 File `29_lowe_2017_maddpg.pdf` cũng không được trích trong luận văn.
 Phần lớn PDF là bản arXiv hoặc bản tác giả; số trang, số hình và số công thức có thể khác bản chính thức.
+
+
+## Rà soát trích dẫn 12/2026
+
+137 câu có trích dẫn được đối chiếu với toàn văn 43 PDF (xem `../../CITATION_AUDIT.md` ở thư mục luận văn): không có tài liệu bịa; 22 câu nói quá hoặc gán sai bài trong cụm đồng trích đã sửa; .bib sửa tác giả Guo 2023 (Yi Guo), bổ sung Peiran Song cho Scutari 2017, thống nhất Liu 2024 theo bản arXiv có PDF, thêm volume/pages cho Wu 2019 và Başar 2019.

@@ -83,8 +83,8 @@ Trong đó:
 \subsection{Chuẩn hóa theo khối}
 \label{ssec:chuan-hoa-khoi}
 
-Do các kênh truyền có độ lệch chuẩn biên độ khác nhau (kênh trực tiếp có độ lệch chuẩn $0,35$; kênh BS--RIS có
-độ lệch chuẩn $1,0$; kênh RIS--UE có độ lệch chuẩn $0,75$), nếu ghép trực tiếp các giá trị thô, mạng nơ-ron sẽ
+Do các kênh truyền có hệ số tỷ lệ khác nhau (căn bậc hai phương sai công suất: kênh trực tiếp $0,35$; kênh BS--RIS
+$1,0$; kênh RIS--UE $0,75$), nếu ghép trực tiếp các giá trị thô, mạng nơ-ron sẽ
 bị mất cân bằng gradient. Do đó, véc-tơ trạng thái được xử lý chuẩn hóa theo từng khối riêng biệt:
 \begin{equation}
 \tilde{h}_{d,k} = \frac{h_{d,k}}{0,35}, \qquad \tilde{g}_n = \frac{g_n}{1,0}, \qquad
@@ -118,7 +118,7 @@ cấu trúc véc-tơ trạng thái.
 \section{Không gian hành động chuẩn hóa}
 \label{sec:khong-gian-hanh-dong}
 
-Thay vì yêu cầu mạng nơ-ron xuất ra trực tiếp các giá trị công suất bằng Watt hay các góc pha tính bằng radian
+Thay vì yêu cầu mạng nơ-ron xuất ra trực tiếp các giá trị công suất tuyệt đối hay các góc pha tính bằng radian
 (vốn có thang đo và miền ràng buộc rất khác nhau), mạng Actor chỉ xuất ra một véc-tơ hành động chuẩn hóa $a$:
 \begin{equation}
 a = \big[a_c,\ a_p^T,\ a_\eta^T,\ a_\beta^T,\ a_{\theta^T}^T,\ a_{\theta^R}^T\big]^T \in [-1, 1]^{d_a}.
@@ -170,7 +170,7 @@ Trong đó:
 \item \textbf{Cơ sở vật lý:} Hệ SISO không có khả năng tạo búp sóng không gian để phân tách các luồng riêng. Nếu
   phát nhiều luồng riêng với công suất lớn, can nhiễu liên luồng sẽ làm suy giảm mạnh tốc độ của hệ thống. Luồng chung đóng vai trò nguồn tốc độ bù, giúp các người dùng kênh yếu đạt ngưỡng QoS. Ước lượng thô: nếu công suất riêng
   tập trung vào một UE thì ba UE còn lại cần $R_c \ge 3R_{\min} = 1,5$ bit/s/Hz; theo~\eqref{eq:toc-do-chung-xap-xi},
-  điều này đòi hỏi $\rho_c \ge 1 - 2^{-1,5} \approx 0,646$. Giới hạn $\rho_c \ge 0,70$ đưa sẵn tri thức vật lý này vào bộ giải mã để mạng DRL luôn duy trì công suất chung đủ lớn, hỗ trợ hệ thống thỏa mãn QoS mà không phải tự tìm ra;
+  điều này đòi hỏi $\rho_c \ge 1 - 2^{-1,5} \approx 0,646$. Giới hạn $\rho_c \ge 0,70$ đưa sẵn tri thức vật lý này vào bộ giải mã để mạng DRL duy trì tỷ lệ công suất chung trong vùng ưu tiên đã chọn, hỗ trợ hệ thống đáp ứng QoS mà không phải tự tìm ra; cận $0,646$ chỉ là điều kiện cần tiệm cận cho ví dụ ba UE không có luồng riêng, không bảo đảm $R_c \ge 1,5$ bit/s/Hz ở SNR hữu hạn;
   đây là lựa chọn thiết kế, không phải ràng buộc bắt buộc của RSMA.
 \end{itemize}
 
@@ -193,8 +193,9 @@ Trong đó:
   $w_k$ bằng 1.
 \item $\exp(x)$: Hàm mũ $e^x$, biến mọi đầu ra của Actor thành số dương nên trọng số không bao giờ âm.
 \item $a_{p,k} \in [-1, 1]$: Thành phần thứ $k$ của khối hành động công suất riêng $a_p$ do Actor sinh ra.
-\item $\kappa = 10$: Hệ số độ sắc của hàm Softmax, là số $10$ nhân với $a_{p,k}$; $\kappa$ càng lớn thì phân
-  bổ càng tập trung vào một UE, $\kappa$ nhỏ thì phân bổ dàn đều.
+\item $\kappa = 10$: Hệ số độ sắc của hàm Softmax, là số $10$ nhân với $a_{p,k}$; với đầu ra không đồng nhất,
+  $\kappa$ lớn làm tăng mức tập trung vào các thành phần có giá trị lớn nhất (nếu nhiều thành phần cùng đạt cực
+  đại, công suất có thể chia cho nhiều UE), $\kappa$ nhỏ thì phân bổ dàn đều.
 \item $\sum_{j=1}^{K} \exp(10\, a_{p,j})$: Tổng trên cả $K$ UE, dùng để chuẩn hóa sao cho các $w_k$ cộng lại
   bằng 1.
 \item $P_{\mathrm{priv}} = (1 - \rho_c) P_{\max}$: Tổng công suất của các luồng riêng, là phần còn lại sau khi
@@ -202,10 +203,11 @@ Trong đó:
 \item $p_k$: Công suất thực tế cấp cho luồng riêng của UE$_k$, bằng trọng số $w_k$ nhân với
   $P_{\mathrm{priv}}$.
 \item \textbf{Ví dụ:} Với $a_p = [0,5;\ 0,2;\ 0,0;\ -0,3]$ thì $\exp(10\, a_p) \approx [148,4;\ 7,39;\ 1;\
-  0,05]$, tổng bằng $156,8$, nên $w \approx [0,946;\ 0,047;\ 0,006;\ 0,000]$.
-\item \textbf{Cơ sở vật lý:} Trong hàm Softmax thông thường ($\kappa = 1$), để tập trung công suất cho một người
-  dùng, mạng Actor phải đẩy đầu ra tiến tới vô cùng lớn làm nơ-ron bị bão hòa Tanh. Với $\kappa = 10$, hàm Softmax
-  trở nên rất nhạy: chỉ cần Actor tạo ra chênh lệch nhỏ, trọng số ưu tiên sẽ tăng lên gần 1 và các trọng số khác về gần 0. Điều này cho phép mạng nơ-ron dễ dàng tạo ra cấu hình phân bổ một luồng riêng chiếm ưu thế để hạn chế can nhiễu liên luồng trong hệ
+  0,05]$, tổng bằng $156,8$, nên $w \approx [0,946;\ 0,047;\ 0,006;\ 0,0003]$.
+\item \textbf{Cơ sở vật lý:} Do đầu ra Actor bị giới hạn trong đoạn $[-1, 1]$ bởi Tanh, hàm Softmax với $\kappa = 1$ khó biểu
+  diễn phân bổ công suất tập trung mạnh: với $K = 4$, trọng số lớn nhất không vượt quá $1/(1 + 3e^{-2\kappa}) \approx
+  0,71$. Với $\kappa = 10$, cận này tiến gần $1$ và độ tương phản giữa các trọng số tăng mạnh: chỉ cần Actor tạo ra
+  chênh lệch nhỏ, trọng số ưu tiên sẽ tăng lên gần 1 và các trọng số khác về gần 0. Điều này cho phép mạng nơ-ron dễ dàng tạo ra cấu hình phân bổ một luồng riêng chiếm ưu thế để hạn chế can nhiễu liên luồng trong hệ
   SISO.
 \end{itemize}
 
@@ -462,7 +464,7 @@ hữu hạn rồi đi một bước lân cận. Cuối mỗi vòng, thuật toá
 \begin{algorithmic}[1]
 \Require Trạng thái kênh CSI, số vòng lặp tối đa $I_{\max} = 80$, ngưỡng hội tụ $10^{-4}$, bước sai phân
   $\epsilon = 10^{-3}$
-\Ensure Cấu hình tài nguyên tối ưu cục bộ $\{\mathbf{p}^\star, \boldsymbol{\eta}^\star, \boldsymbol{\beta}^\star,
+\Ensure Cấu hình tài nguyên thu được khi thuật toán dừng $\{\mathbf{p}^\star, \boldsymbol{\eta}^\star, \boldsymbol{\beta}^\star,
   \boldsymbol{\theta}^\star\}$
 \State \textbf{Bước 1:} Khởi tạo nghiệm ban đầu từ AnalyticalRIS. Đánh giá hàm mục tiêu
   $J^{(0)} = r_{\mathrm{env}}(\mathbf{p}^{(0)}, \boldsymbol{\eta}^{(0)}, \boldsymbol{\beta}^{(0)},
@@ -485,7 +487,8 @@ hữu hạn rồi đi một bước lân cận. Cuối mỗi vòng, thuật toá
 \end{algorithmic}
 \end{algorithm}
 
-\textbf{Ý nghĩa thực tiễn:} AO--SCA đảm bảo nghiêm ngặt tính khả thi ở từng bước lặp. Tuy nhiên, việc đánh giá
+\textbf{Ý nghĩa thực tiễn:} AO--SCA duy trì các ràng buộc miền của biến quyết định ở từng bước lặp; QoS được xử lý
+bằng hàm đánh giá có phạt, không được bảo đảm cứng. Tuy nhiên, việc đánh giá
 hàm $r_{\mathrm{env}}$ hai lần cho từng biến của $3N$ phần tử khiến số lần tính toán tăng nhanh khi $N$ tăng và
 độ trễ tăng theo. Do hàm mục tiêu không trơn, AO--SCA không có bảo đảm hội tụ về điểm KKT.
 \FloatBarrier
@@ -557,8 +560,10 @@ toàn được tạo ra trước khi tiến hành thực nghiệm:
   nhật trọng số mạng.
 \item \textbf{Ngân hàng xác thực ($1.000$ mẫu CSI):} Dùng để đánh giá định kỳ sau mỗi $5.000$ bước huấn luyện
   (với PPO là cuối đoạn $2.048$ bước đầu tiên vượt mỗi mốc này) nhằm lựa chọn điểm lưu mô hình tốt nhất.
-\item \textbf{Ngân hàng kiểm thử ($1.000$ mẫu CSI):} Được khóa cố định bằng mã băm SHA--256 và chỉ mở ra duy nhất
-  một lần ở bước đánh giá cuối cùng cho cả sáu phương pháp.
+\item \textbf{Ngân hàng kiểm thử ($1.000$ mẫu CSI):} Được khóa cố định bằng mã băm SHA--256 và không dùng để cập nhật trọng số hay
+  lựa chọn điểm lưu mô hình. Tập này được dùng cho đánh giá cuối của cả sáu phương pháp và cho các phân tích bổ
+  sung đã công bố (đánh giá lại theo ngưỡng QoS, thử nghiệm loại bỏ cấu trúc V6, thử nghiệm phụ về nhiễu thăm dò
+  của TD3); các phân tích bổ sung này không được dùng để chọn lại cấu hình chính.
 \end{itemize}
 
 \subsection{Quy trình huấn luyện tổng quát của nhóm DRL}
@@ -584,7 +589,8 @@ trên cùng $1.000$ kịch bản kiểm thử.
 \Require Ngân hàng huấn luyện ($10.000$ mẫu), ngân hàng xác thực ($1.000$ mẫu), số bước tối đa
   $T_{\max} = 100.000$, chu kỳ xác thực $T_{\mathrm{val}} = 5.000$, chu kỳ phạt $T_\lambda = 1.000$
 \Ensure Điểm lưu mô hình Actor $\phi^\star$ được chọn theo tiêu chí QoS trên tập xác thực
-\State \textbf{Bước 1:} Khởi tạo trọng số Actor, Critic và mạng đích. Khởi tạo lớp ngõ ra Actor (DDPG, TD3) trong
+\State \textbf{Bước 1:} Khởi tạo trọng số Actor và Critic; với DDPG và TD3 khởi tạo thêm các mạng đích (PPO không
+  dùng mạng đích). Khởi tạo lớp ngõ ra Actor (DDPG, TD3) trong
   đoạn $[-3 \cdot 10^{-3}, 3 \cdot 10^{-3}]$. Khởi tạo bộ nhớ phát lại (DDPG/TD3), hệ số $\lambda_0 = 8,0$, vi phạm
   trượt $\hat{V}_0 = 0$.
 \State \textbf{Bước 2:} Vòng lặp huấn luyện ($t = 1 \to T_{\max}$): lấy mẫu kênh CSI ngẫu nhiên từ tập huấn luyện,
@@ -598,15 +604,19 @@ trên cùng $1.000$ kịch bản kiểm thử.
 \State \textbf{Bước 5:} Thực thi trên môi trường mạng: tính kênh hiệu dụng $h^{\mathrm{eff}}_k$, SINR, tốc độ
   $R_k$, độ vi phạm QoS $(V, V_2)$, tổng tốc độ $R_{\mathrm{sum}}$ và phần thưởng
   $r_t = R_{\mathrm{sum}} - \lambda_t V - 8V_2$. Lưu chuyển trạng thái vào bộ nhớ.
-\State \textbf{Bước 6:} Cập nhật mạng nơ-ron theo thuật toán tương ứng: DDPG/TD3 lấy mẫu một lô nhỏ từ bộ nhớ
-  phát lại để cập nhật Critic và Actor, rồi cập nhật mềm các mạng đích; PPO cập nhật ở cuối mỗi đoạn $2.048$ bước.
+\State \textbf{Bước 6:} Cập nhật mạng nơ-ron theo thuật toán tương ứng: DDPG lấy mẫu một lô nhỏ từ bộ nhớ phát
+  lại để cập nhật Critic và Actor rồi cập nhật mềm các mạng đích; TD3 cập nhật hai Critic ở mỗi bước nhưng chỉ cập
+  nhật Actor và các mạng đích sau mỗi $2$ bước (chu kỳ trễ); PPO cập nhật $10$ vòng ở cuối mỗi đoạn $2.048$ bước và
+  không có mạng đích.
 \State \textbf{Bước 7:} Cập nhật phạt thích nghi: $\hat{V}_t = 0,95\hat{V}_{t-1} + 0,05 V_t$. Định kỳ mỗi $1.000$
   bước, điều chỉnh $\lambda_{t+1} = \mathrm{clip}(\lambda_t + 20(\hat{V}_t - 0,001),\ 4,0,\ 64,0)$.
 \State \textbf{Bước 8:} Xác thực định kỳ: tắt nhiễu khám phá, chạy mạng Actor trên toàn bộ $1.000$ kịch bản xác
-  thực. Nếu mô hình thỏa mãn đồng thời bộ ba tiêu chí cứng QoS ($\mathrm{QoS}_{\mathrm{user}} \ge 99\%$,
-  $\mathrm{QoS}_{\mathrm{all}} \ge 95\%$, $\hat{V}_{\mathrm{val}} \le 0,02$ bit/s/Hz) và có $R_{\mathrm{sum}}$ cao hơn giá trị tốt nhất trước đó thì cập nhật $\phi^\star = \phi$. Nếu chưa có điểm lưu nào đạt ngưỡng, ưu tiên điểm có tổng khoảng
-  cách chuẩn hóa tới ba ngưỡng nhỏ nhất.
-\State \textbf{Bước 9:} Kết thúc: trả về điểm lưu mô hình tối ưu nhất $\phi^\star$.
+  thực. Điểm lưu thỏa đồng thời bộ ba tiêu chí QoS ($\mathrm{QoS}_{\mathrm{user}} \ge 99\%$,
+  $\mathrm{QoS}_{\mathrm{all}} \ge 95\%$, $\hat{V}_{\mathrm{val}} \le 0,02$ bit/s/Hz) được xếp trên mọi điểm lưu chưa
+  thỏa; trong số các điểm lưu thỏa, chọn điểm có $R_{\mathrm{sum}}$ xác thực cao nhất làm $\phi^\star$. Nếu chưa có
+  điểm lưu nào thỏa, tạm chọn điểm có tổng khoảng cách chuẩn hóa tới ba ngưỡng nhỏ nhất; điểm tạm này bị thay ngay
+  khi xuất hiện một điểm lưu thỏa.
+\State \textbf{Bước 9:} Kết thúc: trả về điểm lưu $\phi^\star$ được chọn theo tiêu chí xác thực đã định.
 \end{algorithmic}
 \end{algorithm}
 
@@ -614,28 +624,25 @@ trên cùng $1.000$ kịch bản kiểm thử.
 \FloatBarrier
 
 Ở mỗi bước, môi trường rút một kịch bản kênh mới độc lập từ ngân hàng huấn luyện, nên trạng thái kế tiếp không
-phụ thuộc hành động vừa thực hiện và bài toán tương đương một bài toán bandit theo ngữ cảnh. Luận văn vẫn dùng
-giai đoạn $32$ bước và hệ số chiết khấu $\gamma = 0{,}99$ theo cấu hình chuẩn của TD3 để giữ đúng thuật toán gốc
-cho cả ba phương pháp; với cấu trúc này, $\gamma = 0$ là lựa chọn gọn hơn và được ghi nhận ở
-Mục~\ref{sec:han-che}.
+phụ thuộc hành động vừa thực hiện và bài toán tương đương bandit theo ngữ cảnh. Luận văn dùng giai đoạn $32$ bước
+và $\gamma = 0{,}99$ làm cấu hình khảo sát chung cho cả ba phương pháp; $\gamma = 0$ phù hợp hơn với mục tiêu tức
+thời và được ghi nhận ở Mục~\ref{sec:han-che} cùng hướng phát triển.
 
-\textbf{Ý nghĩa thực tiễn:} Bộ giải mã đưa sẵn tri thức vật lý vào tác tử, giúp hành động sinh ra luôn khả thi miền. Cơ chế lọc điểm lưu theo tiêu chí QoS hạn chế việc chọn mô hình đạt tổng tốc độ cao bằng cách hy sinh người dùng
-kênh yếu, dù QoS vẫn là ràng buộc mềm nên không có bảo đảm cứng. Trong thực nghiệm, quy tắc dự phòng chỉ được dùng
-cho ba hạt giống của PPO tại $N = 16$. Lần chạy nào chọn điểm lưu ở bước $0$ (mạng khởi tạo) bị loại và nộp lại tối đa
-một lần cùng hạt giống, chỉ dựa trên tập xác thực (Phụ lục~\ref{sec:khai-bao}); mọi điểm lưu công bố đều ở bước
-$60.000$ trở lên.
+\textbf{Ý nghĩa thực tiễn:} Bộ giải mã đưa sẵn tri thức vật lý vào tác tử, giúp hành động sinh ra luôn khả thi
+miền. Cơ chế lọc điểm lưu theo QoS hạn chế việc chọn mô hình đạt tổng tốc độ cao bằng cách hy sinh người dùng kênh
+yếu, dù QoS vẫn là ràng buộc mềm. Quy tắc dự phòng chỉ được dùng cho ba hạt giống của PPO tại $N = 16$; lần chạy
+chọn điểm lưu ở bước $0$ bị loại và nộp lại tối đa một lần cùng hạt giống, chỉ dựa trên tập xác thực
+(Phụ lục~\ref{sec:khai-bao}); mọi điểm lưu công bố đều ở bước $60.000$ trở lên.
 
 
 \subsection{Nguyên tắc đánh giá kiểm thử ghép cặp}
 \label{ssec:kiem-thu-ghep-cap}
 
-Để so sánh công bằng, toàn bộ $1.000$ kịch bản trong Ngân hàng kiểm thử được khóa cố định. Cả sáu phương pháp
-(TD3, DDPG, PPO, AO--Grid, AO--SCA, AnalyticalRIS) đều phải giải quyết trên đúng cùng một kịch bản kênh đơn lẻ
-($i = 1, \dots, 1.000$). Cơ chế ghép cặp này loại bỏ biến thiên giữa kênh dễ và kênh khó khỏi phép so sánh, cho
-phép áp dụng các phép kiểm định thống kê ghép cặp (kiểm định $t$ ghép cặp và kiểm định dấu hạng Wilcoxon, với hiệu chỉnh Holm~\cite{Holm1979}) để kiểm tra ý nghĩa thống kê của chênh lệch giữa các giải thuật.
+Để so sánh công bằng, toàn bộ $1.000$ kịch bản trong Ngân hàng kiểm thử được khóa cố định; cả sáu phương pháp
+(TD3, DDPG, PPO, AO--Grid, AO--SCA, AnalyticalRIS) đều giải trên cùng một kịch bản kênh ($i = 1, \dots, 1.000$).
+Cơ chế ghép cặp này loại bỏ biến thiên giữa kênh dễ và kênh khó khỏi phép so sánh, cho phép áp dụng kiểm định
+$t$ ghép cặp và kiểm định dấu hạng Wilcoxon với hiệu chỉnh Holm~\cite{Holm1979} cho chênh lệch giữa các giải thuật.
 
-% Cho trang này dài thêm 3 dòng để kết luận chương không để lại 3 dòng lẻ trên trang mới
-\enlargethispage{3\baselineskip}
 \section{Kết luận chương}
 \label{sec:ket-luan-ch3}
 

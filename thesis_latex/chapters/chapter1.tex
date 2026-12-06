@@ -23,7 +23,7 @@ xung quanh. Hiện tượng này tạo ra nhiễu đồng kênh hay nhiễu liê
 riêng lẻ hoàn toàn có thể làm suy giảm nghiêm trọng chất lượng của các liên kết lân cận. Quản lý nhiễu do
 đó trở thành bài toán trung tâm, quyết định trực tiếp đến hiệu quả hoạt động của toàn bộ mạng vô tuyến.
 
-Trong môi trường đa người dùng, hiệu quả của cùng một đơn vị công suất phát mang lại là rất khác nhau
+Trong môi trường đa người dùng, hiệu quả của cùng một đơn vị công suất phát có thể khác nhau đáng kể
 giữa các UE, phụ thuộc chặt chẽ vào độ lợi kênh truyền và mức độ can nhiễu tức thời. Thực tế này dẫn đến
 một sự đánh đổi cơ bản giữa hiệu năng tổng thể và tính công bằng dịch vụ:
 \begin{itemize}
@@ -31,7 +31,7 @@ một sự đánh đổi cơ bản giữa hiệu năng tổng thể và tính c�
   dồn phần lớn công suất phát cho những người dùng có điều kiện kênh truyền thuận lợi. Mặc dù cách tiếp
   cận này giúp tổng tốc độ của hệ thống tăng lên rất nhanh, nhưng các người dùng ở xa trạm gốc hoặc gặp
   suy hao lớn (người dùng kênh yếu) sẽ nhận tốc độ rất thấp, dẫn đến việc vi phạm yêu cầu hoạt động cơ bản.
-\item \textbf{Nếu ưu tiên tính công bằng tuyệt đối:} Việc chia đều công suất và tài nguyên cho tất cả các
+\item \textbf{Nếu ưu tiên phân bổ đồng đều công suất và tài nguyên:} Việc chia đều công suất và tài nguyên cho tất cả các
   thiết bị sẽ làm xuất hiện đồng thời nhiều luồng tín hiệu, gây ra mức nhiễu lẫn nhau nghiêm trọng trong
   môi trường truyền sóng, từ đó làm suy giảm đáng kể hiệu quả sử dụng công suất chung của hệ thống.
 \end{itemize}
@@ -72,7 +72,8 @@ Bằng cách áp dụng tiền mã hóa tuyến tính tại trạm gốc, SDMA t
 bức xạ thành các búp sóng định hướng riêng biệt cho từng người dùng trên cùng một tài nguyên thời gian và tần số. SDMA dựa trên triết lý coi toàn bộ nhiễu còn sót lại giữa các người dùng là tạp âm. Kỹ thuật này phát huy hiệu quả cao nhất khi mạng chưa quá tải (số anten
 tại trạm gốc lớn hơn số người dùng) và hướng kênh truyền giữa các người dùng gần như trực giao. Khi số
 người dùng vượt quá số anten phát hoặc kênh truyền có tương quan cao, trạm gốc không thể triệt tiêu nhiễu
-chéo, dẫn đến tổng tốc độ bão hòa ở vùng tỷ số tín hiệu trên tạp âm (Signal-to-Noise Ratio, SNR) cao~\cite{Mao2018RSMABridging}. Đặc biệt, trong mô hình hệ
+chéo, số bậc tự do suy giảm nên tổng tốc độ gần như bão hòa ở vùng tỷ số tín hiệu trên tạp âm (Signal-to-Noise
+Ratio, SNR) cao~\cite{Mao2018RSMABridging}. Đặc biệt, trong mô hình hệ
 thống SISO mà luận văn nghiên cứu, trạm gốc chỉ có một anten phát nên không thể tạo búp sóng đa chiều để
 phân tách không gian.
 
@@ -84,8 +85,8 @@ mới giải mã tín hiệu của mình.
 
 
 Tuy nhiên, NOMA phụ thuộc lớn vào sự chênh lệch độ lợi kênh giữa các người dùng, trong đó độ lợi kênh là mức tăng hay giảm công suất của tín hiệu khi đi qua kênh truyền. Khi số lượng người dùng tăng, số tầng SIC
-mà người dùng mạnh phải thực hiện tăng tuyến tính ($K - 1$ tầng cho $K$ người dùng), làm gia tăng độ phức
-tạp phần cứng, tăng trễ xử lý và đối mặt với nguy cơ lan truyền sai số SIC~\cite{Islam2017PowerDomainNOMA}. Hơn nữa, việc bắt buộc một thiết bị phải giải mã trọn vẹn
+mà người dùng mạnh phải thực hiện tăng tuyến tính ($K - 1$ tầng cho $K$ người dùng~\cite{Mao2018RSMABridging}), làm
+gia tăng độ phức tạp máy thu và đối mặt với nguy cơ lan truyền sai số SIC~\cite{Islam2017PowerDomainNOMA}. Hơn nữa, việc bắt buộc một thiết bị phải giải mã trọn vẹn
 thông điệp của thiết bị khác trong môi trường đa anten thường dẫn đến việc sử dụng bậc tự do kém hiệu quả~\cite{Clerckx2021NOMACritical}.
 
 \subsection{Nguyên lý của RSMA}
@@ -186,8 +187,9 @@ Khalid2022STARDesign}. Người dùng trong mạng STAR--RIS được chia thàn
 \end{itemize}
 
 Trong tài liệu kỹ thuật, STAR--RIS được khảo sát dưới ba giao thức hoạt động: chia theo thời gian (Time Switching, TS), chuyển chế độ (Mode Switching, MS) và ES~\cite{Mu2021STARAided}. Trong đó, giao thức ES mang lại bậc tự do thiết kế cao
-nhất vì mọi phần tử đồng thời phục vụ cả hai phía; luận văn chỉ mô phỏng giao thức
-ES~\cite{Mu2021STARAided, Liu2021STARCoupledPhase, Wang2022STAROptimization}.
+nhất vì mọi phần tử đồng thời phục vụ cả hai phía~\cite{Mu2021STARAided}; luận văn chỉ mô phỏng giao thức ES với pha
+truyền và pha phản xạ độc lập, còn mô hình pha ghép sát phần cứng hơn được đề xuất ở~\cite{Liu2021STARCoupledPhase}
+và khung tối ưu cho mô hình đó ở~\cite{Wang2022STAROptimization}.
 
 Theo mô hình toán học của cơ chế ES, tác động của phần tử thứ $n$ đối với phía truyền (T) và phía phản xạ
 (R) được đặc trưng bởi hệ số phức
@@ -245,14 +247,14 @@ của Actor là xác định với DDPG và TD3, và là phân bố Gauss với 
 \begin{figure}[htbp]
 \centering
 \resizebox{\textwidth}{!}{\input{figures/fig_ch1_bang_vs_drl}}
-\caption{So sánh học tăng cường dạng bảng với rời rạc hóa hành động và học tăng cường sâu dùng mạng nơ-ron xấp xỉ}
+\caption[So sánh học tăng cường dạng bảng và học tăng cường sâu]{So sánh học tăng cường dạng bảng với rời rạc hóa hành động và học tăng cường sâu dùng mạng nơ-ron xấp xỉ. Critic $Q(s,a)$ trong hình minh họa theo DDPG và TD3; PPO của luận văn dùng mạng giá trị $V(s)$}
 \label{fig:ch1-bang-vs-drl}
 \figuresource{Tác giả xây dựng (2026)}
 \end{figure}
 
 Để giải quyết thách thức trên, DRL ra đời bằng cách kết hợp học tăng cường với mạng nơ-ron sâu đóng vai trò là các hàm xấp xỉ
 vạn năng~\cite{Mnih2015DQN}. Lợi thế lớn nhất của DRL trong bài toán vô tuyến là khả năng huấn luyện ngoại tuyến và suy luận trực tuyến nhanh: sau khi hoàn tất quá trình
-huấn luyện, trạm gốc chỉ cần một lượt lan truyền xuôi qua mạng nơ-ron là có thể đưa ra quyết định phân bổ tài nguyên với độ trễ tính toán thấp, khắc phục nhược điểm chậm trễ của các
+huấn luyện, trạm gốc chỉ cần một lượt lan truyền xuôi qua mạng nơ-ron cùng bước giải mã hành động là có thể đưa ra quyết định phân bổ tài nguyên với độ trễ tính toán thấp, khắc phục nhược điểm chậm trễ của các
 phương pháp tối ưu hóa lặp truyền thống. 
 
 Hình~\ref{fig:ch1-vong-lap-drl} minh họa vòng lặp DRL trong bài toán của luận văn. Môi trường STAR--RIS hỗ trợ
@@ -320,17 +322,20 @@ cơ chế:
 \label{ssec:ppo-ly-thuyet}
 
 PPO được Schulman và cộng sự~\cite{Schulman2017PPO} đề xuất với cơ chế cắt tỷ số xác suất để giới hạn bước cập
-nhật chính sách. Khác với DDPG và TD3 dùng chính sách xác định, PPO dùng chính sách ngẫu nhiên và giới hạn mức thay đổi của
-chính sách sau mỗi lần cập nhật:
+nhật chính sách. Khác với DDPG và TD3 dùng chính sách xác định, PPO dùng chính sách ngẫu nhiên và một hàm mục tiêu thay thế có cắt tỷ số xác
+suất để hạn chế động lực cập nhật chính sách quá xa chính sách đã thu thập dữ liệu:
 \begin{enumerate}
-\item \textbf{Chính sách Gauss (Gaussian Policy):} Với mỗi trạng thái kênh, Actor của PPO cho ra giá trị
-  trung bình và độ lệch chuẩn của một phân bố chuẩn; hành động thực thi được lấy mẫu từ phân bố này. Việc lấy
+\item \textbf{Chính sách Gauss (Gaussian Policy):} Với mỗi trạng thái kênh, Actor của PPO cho ra giá trị trung bình
+  $\mu(s)$ của một phân bố chuẩn, còn độ lệch chuẩn được tham số hóa bởi $\log\sigma$ học được và không phụ
+  thuộc trạng thái (Mục~\ref{sec:kien-truc-mang}); hành động được lấy mẫu từ phân bố này rồi qua Tanh. Việc lấy
   mẫu chính là cơ chế khám phá của thuật toán.
 \item \textbf{Hàm mục tiêu thay thế có cắt (Clipped Surrogate Objective):} PPO cập nhật nhiều vòng trên cùng
-  một đợt dữ liệu vừa thu thập. Để các vòng cập nhật này không làm chính sách thay đổi quá xa, tỷ số xác suất
-  giữa chính sách mới và chính sách cũ được cắt trong khoảng $[1 - \epsilon, 1 + \epsilon]$, thường với
-  $\epsilon = 0,2$. Phần cải thiện vượt ra ngoài khoảng này không được tính vào hàm mục tiêu, nên một vài mẫu
-  có kết quả đột biến không thể kéo chính sách lệch mạnh.
+  một đợt dữ liệu vừa thu thập. Với $r_t$ là tỷ số xác suất giữa chính sách mới và chính sách cũ và $A_t$ là
+  ước lượng lợi thế, hàm mục tiêu lấy $\min\big(r_t A_t,\ \mathrm{clip}(r_t, 1 - \epsilon, 1 + \epsilon)\,A_t\big)$,
+  thường với $\epsilon = 0,2$. Khi lợi thế dương, phần tăng của $r_t$ vượt $1 + \epsilon$ không còn được thưởng;
+  khi lợi thế âm, phần giảm của $r_t$ dưới $1 - \epsilon$ không còn được thưởng, nên động lực đẩy chính sách đi
+  quá xa bị triệt tiêu. Cơ chế này không tạo ràng buộc cứng lên tỷ số xác suất hay khoảng cách KL của toàn bộ
+  chính sách.
 \end{enumerate}
 Nhờ giới hạn bước cập nhật, PPO ít gặp hiện tượng chính sách suy giảm đột ngột trong một lần huấn luyện. Tuy
 vậy, tính on-policy làm PPO dùng mẫu kém hiệu quả hơn hai thuật toán off-policy, nên với ngân sách tương tác
@@ -411,7 +416,7 @@ Sự đối lập giữa các phương pháp trên cho thấy một đánh đổ
   nhưng không tối ưu công suất và không xét đến QoS nên chất lượng nghiệm thấp.
 \end{itemize}
 Đánh đổi này là động lực để nghiên cứu DRL: chi phí tính toán lặp được chuyển sang giai đoạn huấn luyện ngoại
-tuyến. Khi triển khai trực tuyến, mạng nơ-ron chỉ cần một lượt lan truyền xuôi để đưa ra quyết định, hướng tới
+tuyến. Khi triển khai trực tuyến, mạng nơ-ron chỉ cần một lượt lan truyền xuôi cùng bước giải mã để đưa ra quyết định, hướng tới
 chất lượng nghiệm gần nhóm tối ưu lặp với độ trễ gần phương pháp giải tích. Cơ chế chi tiết của ba phương pháp đối chiếu được trình bày ở
 Mục~\ref{sec:doi-chieu-ao}.
 
@@ -424,28 +429,38 @@ cấu trúc cùng học tăng cường có ràng buộc. Bảng~\ref{tab:ch1-ngh
 của từng nhóm theo ba tiêu chí mà luận văn quan tâm: số anten tại trạm gốc, cách xử lý ràng buộc của biến
 quyết định, và việc có đối chiếu với bộ giải tối ưu lặp cùng độ trễ hay không.
 
-\begin{table}[htbp]
-\centering
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}p{2.6cm} p{3.2cm} Y@{}}
 \caption{Tổng hợp các công trình nghiên cứu tiêu biểu liên quan}
-\label{tab:ch1-nghien-cuu}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{@{}p{2.6cm} p{3.2cm} Y@{}}
+\label{tab:ch1-nghien-cuu}\\
 \toprule
 \textbf{Công trình} & \textbf{Hệ thống và phương pháp} & \textbf{Điểm liên quan và giới hạn so với luận văn} \\
 \midrule
+\endfirsthead
+\caption[]{Tổng hợp các công trình nghiên cứu tiêu biểu liên quan (tiếp theo)}\\
+\toprule
+\textbf{Công trình} & \textbf{Hệ thống và phương pháp} & \textbf{Điểm liên quan và giới hạn so với luận văn} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{@{}r@{}}{\itshape Tiếp ở trang sau}\\
+\endfoot
+\bottomrule
+\multicolumn{3}{@{}r@{}}{\fontsize{12}{14}\selectfont\itshape Nguồn: Tác giả tự tổng hợp từ các công trình trích dẫn khoa học (2026)}\\
+\endlastfoot
 \multicolumn{3}{@{}l}{\textit{Nền tảng RSMA}} \\
 Mao và cộng sự (2018, 2022)~\cite{Mao2018RSMABridging, Mao2022RSMAFundamentals} & RSMA đa người dùng MISO;
 phân tích bậc tự do, tối ưu bộ tiền mã hóa. & Nền tảng luồng chung và luồng riêng; chưa xét STAR--RIS, chưa xét
 biểu diễn hành động cho DRL. \\
 \addlinespace
 Li và cộng sự (2020)~\cite{Li2020RSPractical} & RSMA MISO; thiết kế bộ tiền mã hóa và đánh giá triển khai
-thực tiễn. & Chỉ ra chi phí của SIC và độ nhạy với CSI; luận văn kế thừa giả định SIC lý tưởng và ghi nhận ở
-phần hạn chế. \\
+thực tiễn. & Cho thấy độ lợi của RS phần lớn giữ được với bộ tiền mã hóa độ phức tạp thấp, giải mã liên tiếp và CSIT có sai số;
+không mô hình SIC không lý tưởng, nên giả định SIC lý tưởng của luận văn được ghi ở phần hạn chế. \\
 \addlinespace
 \multicolumn{3}{@{}l}{\textit{RIS và STAR--RIS}} \\
-Xu, Mu và cộng sự (2021)~\cite{Xu2021STARRIS, Mu2021STARAided} & Mô hình phần cứng STAR--RIS; ba giao thức
-ES, MS, TS. & Cung cấp mô hình truyền và phản xạ đồng thời; chưa giải bài toán phân bổ tài nguyên bằng DRL. \\
+Xu và cộng sự (2021)~\cite{Xu2021STARRIS}; Mu và cộng sự (2021)~\cite{Mu2021STARAided} & Khái niệm, mô hình phần
+cứng và vùng phủ $360^\circ$ (Xu); mô hình tín hiệu và ba giao thức ES, MS, TS (Mu). & Cung cấp mô hình truyền và phản
+xạ đồng thời; chưa giải bài toán phân bổ tài nguyên bằng DRL. \\
 \addlinespace
 Bj{\"o}rnson và cộng sự (2020)~\cite{Bjornson2020RISMyths} & RIS phản xạ; phân tích lợi ích thực tế. & Cảnh
 báo các ngộ nhận về độ lợi của RIS và vai trò của mô hình suy hao đường; luận văn dùng mô hình kênh đơn giản
@@ -460,15 +475,14 @@ Ge và cộng sự (2024)~\cite{Ge2024RSMAMassiveMIMO} & STAR--RIS, massive MIMO
 rất nhiều anten; không phản ánh nhiễu liên luồng mạnh của hệ SISO. \\
 \addlinespace
 Hashempour (2024)~\cite{Hashempour2024SecureSTARRS}; Chang (2024)~\cite{Chang2024CovertSTARRSMA};
-Maghrebi (2024)~\cite{Maghrebi2024CooperativeActiveSTAR}; Liu (2025)~\cite{Liu2025STARRSMAISAC} và cộng sự
-& STAR--RIS hỗ trợ RSMA MISO với bảo mật, truyền ẩn, STAR--RIS tích cực, ISAC; tối ưu luân phiên, SCA, SDR. &
+Maghrebi (2024)~\cite{Maghrebi2024CooperativeActiveSTAR}; Liu (2024)~\cite{Liu2025STARRSMAISAC} và cộng sự
+& STAR--RIS hỗ trợ RSMA MISO với bảo mật, truyền ẩn, STAR--RIS tích cực, ISAC; tối ưu luân phiên và SCA. &
 Cùng khung hệ thống với luận văn nhưng mục tiêu khác; đều dùng bộ giải lặp, không báo cáo độ trễ ra quyết định
 và không dùng DRL. \\
 \addlinespace
 \multicolumn{3}{@{}l}{\textit{DRL cho RIS, STAR--RIS và RSMA}} \\
-Huang và cộng sự (2020)~\cite{Huang2020RISDRL}; Feng và cộng sự (2020)~\cite{Feng2020IRSDRL} & RIS phản xạ,
-MISO; DDPG tối ưu đồng thời tiền mã hóa và pha. & Mở đầu hướng DRL cho RIS; hành động là biến vật lý nguyên bản
-được chuẩn hóa đơn giản; không có RSMA. \\
+Huang và cộng sự (2020)~\cite{Huang2020RISDRL}; Feng và cộng sự (2020)~\cite{Feng2020IRSDRL} & RIS phản xạ, MISO; DDPG tối ưu đồng thời tiền mã hóa và pha (Huang) hoặc riêng pha RIS (Feng). & Mở đầu hướng DRL
+cho RIS; hành động là biến vật lý nguyên bản được chuẩn hóa đơn giản; không có RSMA. \\
 \addlinespace
 Zhong và cộng sự (2022)~\cite{Zhong2022HybridRLSTAR}; Guo và cộng sự (2023)~\cite{Guo2023STARNOMADRL} &
 STAR--RIS với pha ghép, DDPG lai DQN; STAR--RIS NOMA, DDPG tối ưu hiệu quả năng lượng. & Khai thác cấu trúc
@@ -478,7 +492,7 @@ Hieu và cộng sự (2023)~\cite{Hieu2023RSMADRL} & RSMA với truyền ẩn; D
 thấy DRL điều khiển được biến RSMA; không có RIS, hành động liên tục không có cấu trúc vật lý. \\
 \addlinespace
 Meng và cộng sự (2024)~\cite{Meng2024PPOSTARRSMA} & STAR--RIS hỗ trợ RSMA, MISO; PPO kèm xử lý ràng buộc. &
-Gần nhất với luận văn; chỉ một thuật toán on-policy, hệ MISO, không đối chiếu off-policy và nhóm AO về cả
+Gần nhất với luận văn; hệ MISO, đã so với DDPG và SAC nhưng không có TD3, không đối chiếu với bộ giải lặp về cả
 tốc độ lẫn độ trễ. \\
 \addlinespace
 \multicolumn{3}{@{}l}{\textit{Biểu diễn hành động có cấu trúc và học tăng cường có ràng buộc}} \\
@@ -494,27 +508,25 @@ Donti và cộng sự (2021)~\cite{Donti2021DC3}; Cao và cộng sự (2024)~\ci
 buộc cứng bằng hoàn thiện và hiệu chỉnh khả vi; DRL nhúng kiến thức vật lý. & Gần với tư tưởng của luận văn;
 cả hai cần mô hình ràng buộc hoặc mô hình động học, trong khi bộ giải mã của luận văn chỉ dùng cấu trúc đại số
 của biến RSMA và STAR--RIS. \\
-\bottomrule
-\end{tabularx}
-\tablesource{Tác giả tự tổng hợp từ các công trình trích dẫn khoa học (2026)}
-\end{table}
+\end{xltabular}}
+
 
 \textbf{Nhóm thứ nhất, nền tảng và nguyên lý của RSMA.} Các công trình của Mao, Clerckx và cộng sự (2018,
-2022)~\cite{Mao2018RSMABridging, Mao2022RSMAFundamentals} cùng Joudeh và Clerckx
-(2016)~\cite{Joudeh2016RSMASumRate} chỉ ra RSMA là cầu nối mềm dẻo giữa SDMA và NOMA, đạt hiệu năng cao và
-bền vững khi CSI không hoàn hảo hoặc mạng quá tải. Li và cộng sự (2020)~\cite{Li2020RSPractical} đánh giá
-triển khai thực tiễn của RS với bộ tiền mã hóa độ phức tạp thấp và SIC thực tế, cho thấy phần lớn độ lợi giữ
-được nhưng SIC không lý tưởng làm hẹp khoảng cách với SDMA; đây là lý do luận văn ghi giả định SIC lý tưởng
-vào phần hạn chế thay vì xem là hiển nhiên.
+2022)~\cite{Mao2018RSMABridging, Mao2022RSMAFundamentals} chỉ ra RSMA là cầu nối mềm dẻo giữa SDMA và NOMA, đạt
+hiệu năng cao ngay cả khi mạng quá tải, còn Joudeh và Clerckx (2016)~\cite{Joudeh2016RSMASumRate} cho thấy RS bền
+vững khi CSIT không hoàn hảo. Li và cộng sự (2020)~\cite{Li2020RSPractical} đánh giá RS dưới các ràng buộc thực tiễn
+(bộ tiền mã hóa độ phức tạp thấp, giải mã liên tiếp thay cho giải mã chung, CSIT có sai số) và cho thấy phần lớn độ
+lợi vẫn giữ được; bài không mô hình SIC không lý tưởng, nên giả định SIC lý tưởng của luận văn được ghi ở phần hạn
+chế như một giới hạn chưa được kiểm chứng.
 
 \textbf{Nhóm thứ hai, RIS và STAR--RIS.} Từ các công trình nền móng của Di Renzo và cộng sự
 (2020)~\cite{DiRenzo2020SmartRadio}, Wu và Zhang (2019, 2021)~\cite{Wu2019IRSBeamforming, Wu2021IRSTutorial}
-cùng các tổng quan của Ba{\c{s}}ar và cộng sự (2019)~\cite{Basar2019RISOverview} và Huang và cộng sự
-(2019)~\cite{Huang2019RISEnergyEfficiency} cho RIS phản xạ, Xu, Liu, Mu và cộng sự
-(2021)~\cite{Xu2021STARRIS, Mu2021STARAided} cùng Khalid và cộng sự (2022)~\cite{Khalid2022STARDesign} đề
-xuất STAR--RIS với vùng phủ toàn không gian $360^\circ$ và các giao thức ES, MS, TS; Liu và cộng sự (2021) và
-Wang và cộng sự (2022)~\cite{Liu2021STARCoupledPhase, Wang2022STAROptimization} bổ sung mô hình pha ghép sát
-phần cứng hơn. Bj{\"o}rnson và cộng sự (2020)~\cite{Bjornson2020RISMyths} nhắc rằng độ lợi của RIS phụ thuộc
+cùng tổng quan của Ba{\c{s}}ar và cộng sự (2019)~\cite{Basar2019RISOverview} và nghiên cứu hiệu quả năng lượng của
+Huang và cộng sự (2019)~\cite{Huang2019RISEnergyEfficiency} cho RIS phản xạ, Xu và cộng sự (2021)~\cite{Xu2021STARRIS}
+đề xuất khái niệm STAR--RIS với vùng phủ toàn không gian $360^\circ$, Mu và cộng sự (2021)~\cite{Mu2021STARAided} đưa
+ra mô hình tín hiệu và ba giao thức ES, MS, TS, Khalid và cộng sự (2022)~\cite{Khalid2022STARDesign} tổng hợp các
+hướng dẫn thiết kế; Liu và cộng sự (2021)~\cite{Liu2021STARCoupledPhase} bổ sung mô hình pha ghép sát phần cứng hơn
+và Wang và cộng sự (2022)~\cite{Wang2022STAROptimization} xây dựng khung tối ưu cho mô hình đó. Bj{\"o}rnson và cộng sự (2020)~\cite{Bjornson2020RISMyths} nhắc rằng độ lợi của RIS phụ thuộc
 mạnh vào mô hình suy hao đường và vị trí bề mặt; luận văn dùng mô hình kênh Gaussian phức với hệ số tỷ lệ cố
 định (Mục~\ref{sec:mo-hinh-kenh}) nên các kết quả định lượng ở Chương~\ref{chap:ket-qua} phải được đọc trong
 giới hạn đó.
@@ -527,22 +539,22 @@ công trình gần đây trên STAR--RIS hỗ trợ RSMA mở rộng sang nhiề
 2024)~\cite{Hashempour2024SecureSTARRS}, truyền thông ẩn (Chang và cộng sự,
 2024)~\cite{Chang2024CovertSTARRSMA}, STAR--RIS tích cực với RS hợp tác (Maghrebi và cộng sự,
 2024)~\cite{Maghrebi2024CooperativeActiveSTAR}, tích hợp cảm biến và truyền thông (Liu và cộng sự,
-2025)~\cite{Liu2025STARRSMAISAC}, và phân tích tốc độ ergodic với pha rời rạc (Liu và Zhou,
+2024)~\cite{Liu2025STARRSMAISAC}, và phân tích tốc độ ergodic với pha rời rạc (Liu và Zhou,
 2024)~\cite{Liu2024DiscretePhaseRSMARate}. Điểm chung của nhóm này là hệ MISO có tạo búp sóng và lời giải
-bằng tối ưu lặp (AO, SCA, SDR); chưa công trình nào báo cáo độ trễ ra quyết định hay đối chiếu với phương pháp
+bằng tối ưu lặp (AO, SCA); chưa công trình nào báo cáo độ trễ ra quyết định hay đối chiếu với phương pháp
 học trên cùng một tập kênh kiểm thử.
 
-\textbf{Nhóm thứ tư, DRL cho RIS, STAR--RIS và RSMA.} Huang và cộng sự (2020)~\cite{Huang2020RISDRL} và
-Feng và cộng sự (2020)~\cite{Feng2020IRSDRL} là các công trình mở đầu dùng DDPG để tối ưu đồng thời tiền mã
-hóa và pha của RIS; hành động là các biến vật lý nguyên bản, ràng buộc công suất và mô-đun pha được xử lý bằng
-chuẩn hóa đơn giản ở đầu ra mạng. Với STAR--RIS, Zhong và cộng sự (2022)~\cite{Zhong2022HybridRLSTAR} đề
+\textbf{Nhóm thứ tư, DRL cho RIS, STAR--RIS và RSMA.} Huang và cộng sự (2020)~\cite{Huang2020RISDRL} mở đầu
+hướng DRL cho RIS với DDPG tối ưu đồng thời tiền mã hóa và pha, ràng buộc công suất và mô-đun pha được xử lý bằng
+lớp chuẩn hóa ở đầu ra mạng; Feng và cộng sự (2020)~\cite{Feng2020IRSDRL} dùng DDPG tối ưu riêng pha RIS với tiền
+mã hóa dạng đóng tại trạm gốc. Trong cả hai, hành động là các biến vật lý nguyên bản. Với STAR--RIS, Zhong và cộng sự (2022)~\cite{Zhong2022HybridRLSTAR} đề
 xuất DDPG lai DQN cho mô hình pha ghép, còn Guo và cộng sự (2023)~\cite{Guo2023STARNOMADRL} dùng DDPG tối ưu
 hiệu quả năng lượng cho STAR--RIS NOMA. Về phía RSMA, Hieu và cộng sự (2023)~\cite{Hieu2023RSMADRL} dùng DRL
 để phân bổ công suất và tốc độ chung trong mạng RSMA có truyền ẩn, và Meng và cộng sự
 (2024)~\cite{Meng2024PPOSTARRSMA} là công trình gần luận văn nhất khi áp dụng PPO kèm cơ chế xử lý ràng buộc
 để tối đa hóa tổng tốc độ trong mạng MISO STAR--RIS hỗ trợ RSMA. Các công trình này cho thấy DRL điều khiển
-được cả RIS lẫn biến RSMA, nhưng đều dùng một thuật toán duy nhất, trên hệ nhiều anten, và không có đối chiếu
-hệ thống với bộ giải tối ưu lặp về cả chất lượng nghiệm lẫn độ trễ.
+được cả RIS lẫn biến RSMA, nhưng đều trên hệ nhiều anten, không có TD3, và không có đối chiếu hệ thống với bộ giải
+tối ưu lặp về cả chất lượng nghiệm lẫn độ trễ.
 
 \textbf{Nhóm thứ năm, biểu diễn hành động có cấu trúc và học tăng cường có ràng buộc.} Kanervisto và cộng sự
 (2020)~\cite{Kanervisto2020ActionShaping} chỉ ra bằng thực nghiệm rằng việc loại bỏ hành động thừa và định
@@ -554,8 +566,8 @@ cộng sự (2021)~\cite{Donti2021DC3} hoàn thiện ràng buộc đẳng thức
 các bước gradient khả vi, còn Cao và cộng sự (2024)~\cite{Cao2024PhyDRL} nhúng mô hình vật lý vào DRL để bảo
 đảm an toàn. Các cách tiếp cận này đều cần một mô hình ràng buộc hoặc mô hình động học và tốn thêm chi phí tính
 toán mỗi bước. Luận văn đi theo hướng nhẹ hơn: ràng buộc của RSMA và STAR--RIS có cấu trúc đại số đơn giản
-(đơn hình, đoạn $[0,1]$, vòng tròn đơn vị), nên có thể thỏa chính xác bằng một ánh xạ cố định đóng, không học và
-không cần giải bài toán phụ; phần kiến thức vật lý còn lại (cận công suất chung, pha tham chiếu) được đưa vào
+(đơn hình, đoạn $[0,1]$, vòng tròn đơn vị), nên có thể thỏa chính xác bằng một ánh xạ xác định theo cấu trúc đại số (trong đó có phép chiếu lên
+đơn hình), không học và không cần giải bài toán phụ; phần kiến thức vật lý còn lại (cận công suất chung, pha tham chiếu) được đưa vào
 cùng ánh xạ đó.
 
 \FloatBarrier
@@ -569,21 +581,23 @@ văn nằm ở một giao điểm còn bỏ ngỏ với bốn khoảng trống:
 \item \textbf{Hệ SISO và nhiễu liên luồng:} các công trình về RSMA kết hợp STAR--RIS (nhóm ba và bốn) đều
   khảo sát hệ MISO hoặc massive MIMO, nơi véc-tơ tiền mã hóa không gian giúp tách luồng. Trong hệ SISO của
   luận văn, trạm gốc không có khả năng tạo búp sóng, nhiễu giữa các luồng riêng rất lớn và vai trò của luồng
-  chung cùng STAR--RIS trở thành quyết định; chưa có công trình nào khảo sát DRL cho cấu hình này.
+  chung cùng STAR--RIS trở thành quyết định; trong phạm vi các công trình được khảo sát, luận văn chưa ghi nhận
+  nghiên cứu nào áp dụng DRL cho cấu hình này.
 \item \textbf{Biểu diễn hành động cho DRL:} nhóm bốn dùng hành động nguyên bản với chuẩn hóa đơn giản, nhóm
-  năm thỏa ràng buộc bằng lớp chiếu học được hoặc bài toán phụ mỗi bước. Chưa có công trình nào thiết kế một bộ
-  giải mã cố định từ cấu trúc vật lý của RSMA và STAR--RIS, dùng chung cho nhiều thuật toán DRL, và đo đóng
+  năm thỏa ràng buộc bằng lớp chiếu học được hoặc bài toán phụ mỗi bước. Các công trình thuộc nhóm được khảo sát
+  chưa thiết kế một bộ giải mã cố định từ cấu trúc vật lý của RSMA và STAR--RIS, dùng chung cho nhiều thuật toán DRL, và đo đóng
   góp của nó bằng thử nghiệm loại bỏ.
 \item \textbf{Bảo đảm QoS khi học:} các công trình DRL trong nhóm bốn xử lý QoS bằng phạt cố định hoặc bỏ
-  qua; chưa có cơ chế phạt thích nghi gắn với quy tắc chọn điểm lưu ưu tiên QoS được đánh giá riêng.
+  qua; các công trình được khảo sát chưa kết hợp cơ chế phạt thích nghi với quy tắc chọn điểm lưu ưu tiên QoS.
 \item \textbf{Đối chiếu với bộ giải lặp về độ trễ:} nhóm ba cho nghiệm chất lượng cao nhưng không báo cáo chi
   phí tính toán, nhóm bốn không đối chiếu với bộ giải lặp trên cùng tập kiểm thử. Thiếu một đánh giá ghép cặp
   trên ngân hàng kênh đã khóa, báo cáo cả tổng tốc độ, QoS và độ trễ ra quyết định.
 \end{itemize}
 
 Xuất phát từ những khoảng trống này, đóng góp mà luận văn hướng tới không phải là một thuật toán DRL mới, mà là
-cách biểu diễn hành động có cấu trúc vật lý cùng cơ chế huấn luyện bảo đảm QoS, được đo đạc bằng thử nghiệm loại
-bỏ và được đặt cạnh ba bộ giải không học trên cùng một giao thức đánh giá.
+cách biểu diễn hành động có cấu trúc vật lý cùng cơ chế huấn luyện hướng tới đáp ứng QoS; hiệu quả của cấu trúc bộ
+giải mã được đánh giá bằng thử nghiệm loại bỏ các thành phần cấu trúc V6, và toàn bộ giải pháp được đặt cạnh ba bộ
+giải không học trên cùng một giao thức đánh giá.
 
 % Kéo dòng cuối chương lên cùng trang (tránh trang 1 dòng)
 \enlargethispage{2\baselineskip}

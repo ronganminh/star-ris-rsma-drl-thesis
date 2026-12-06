@@ -94,7 +94,7 @@ Lần chạy gốc dùng Kaggle (`scripts/orchestrate_kaggle_v6_full.py`) và đ
 | Đo độ trễ CPU | `346e125e78fb4d3d6a0f6e62b2590b1ea3eaf711` |
 | Tổng hợp kết quả (`experiment/physical-v6-full`) | `fde2fe7798eaf080886b121cb7f66492b4c9bc48` |
 | Thử nghiệm loại bỏ bộ giải mã (Kaggle T4) | `af6ab66afec842446c8ef72ade94331429739131` |
-| Luận văn bản nộp | thẻ `thesis-v6` (`git rev-list -n 1 thesis-v6`) |
+| Luận văn bản nộp | thẻ `thesis-v9` (dự kiến, gắn trên nhánh `main` của kho này khi nộp); các thẻ `thesis-v6`, `thesis-v8` ở kho gốc là bản nháp trước |
 
 Các mã commit trên thuộc lịch sử của kho gốc [Juliolayme/STAR_RIS_RSMA_TD3](https://github.com/Juliolayme/STAR_RIS_RSMA_TD3); kho này chỉ chứa cây mã nguồn cuối cùng.
 

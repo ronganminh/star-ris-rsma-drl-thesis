@@ -11,14 +11,14 @@ tăng, chất lượng mạng phụ thuộc chủ yếu vào khả năng quản 
 động điều khiển môi trường truyền sóng.
 
 Về quản lý can nhiễu, các kỹ thuật đa truy cập truyền thống đều có hạn chế: đa truy cập trực giao sử dụng phổ
-kém hiệu quả, đa truy cập phân chia theo không gian cần nhiều anten phát, còn đa truy cập phi trực giao làm máy
-thu phức tạp~\cite{Mao2018RSMABridging, Ding2017NOMASurvey, Islam2017PowerDomainNOMA,
-Clerckx2021NOMACritical}. Đa truy cập phân chia tốc độ (Rate-Splitting Multiple Access, RSMA) khắc phục các hạn
+kém hiệu quả~\cite{Ding2017NOMASurvey, Islam2017PowerDomainNOMA}, đa truy cập phân chia theo không gian cần nhiều
+anten phát~\cite{Mao2018RSMABridging, Clerckx2021NOMACritical}, còn đa truy cập phi trực giao làm máy thu phức
+tạp~\cite{Ding2017NOMASurvey, Islam2017PowerDomainNOMA, Clerckx2021NOMACritical}. Đa truy cập phân chia tốc độ (Rate-Splitting Multiple Access, RSMA) khắc phục các hạn
 chế này bằng cách tách thông điệp của mỗi người dùng thành một phần chung và một phần riêng, nhờ đó quản lý
 can nhiễu linh hoạt với máy thu đơn giản~\cite{Mao2018RSMABridging, Mao2022RSMAFundamentals}.
 
-Về điều khiển môi trường truyền sóng, công nghệ bề mặt thông minh tái cấu hình (Reconfigurable Intelligent Surface, RIS) dùng các phần tử thụ động để điều khiển sóng phản xạ nhưng chỉ phục vụ được nửa không gian phía
-trước~\cite{Wu2019IRSBeamforming, DiRenzo2020SmartRadio}. Bề mặt thông minh tái cấu hình đồng thời truyền và
+Về điều khiển môi trường truyền sóng, công nghệ bề mặt thông minh tái cấu hình (Reconfigurable Intelligent Surface, RIS) dùng các phần tử thụ động để điều khiển sóng phản xạ~\cite{Wu2019IRSBeamforming, DiRenzo2020SmartRadio} nhưng chỉ phục vụ được nửa không gian
+phía trước~\cite{Wu2021IRSTutorial, Xu2021STARRIS}. Bề mặt thông minh tái cấu hình đồng thời truyền và
 phản xạ (Simultaneously Transmitting and Reflecting Reconfigurable Intelligent Surface, STAR--RIS) cho sóng vừa
 truyền qua vừa phản xạ, nên mở rộng vùng phục vụ ra toàn không gian~\cite{Xu2021STARRIS, Mu2021STARAided}.
 
@@ -57,7 +57,7 @@ học tăng cường sâu, giúp không gian tìm kiếm phù hợp với các �
 miền của nghiệm mà không phụ thuộc vào các hàm phạt phức tạp.
 
 Thứ ba, xây dựng hàm phần thưởng huấn luyện thích nghi và quy trình lựa chọn mô hình hướng đến mục tiêu
-đảm bảo sự công bằng và chất lượng dịch vụ cho các thiết bị người dùng trong toàn mạng.
+hỗ trợ đáp ứng chất lượng dịch vụ tối thiểu cho mọi thiết bị người dùng trong mạng.
 
 Thứ tư, triển khai mô phỏng, thực nghiệm đánh giá và so sánh toàn diện hiệu năng của các thuật toán học
 tăng cường sâu với các phương pháp tối ưu hóa truyền thống về tổng tốc độ truyền dẫn, tỷ lệ đáp ứng chất
@@ -92,9 +92,10 @@ kiểm thử ghép cặp khách quan giữa các thuật toán học máy và c�
 \addcontentsline{toc}{section}{5. Ý nghĩa khoa học và thực tiễn của đề tài}
 
 Về mặt khoa học, luận văn đóng góp phương pháp luận kết hợp tri thức vật lý vào thiết kế không gian hành
-động của học tăng cường sâu, giúp thuật toán học nhanh, ổn định và luôn sinh ra nghiệm khả thi miền trong
+động của học tăng cường sâu, giúp thuật toán học nhanh, ổn định và luôn sinh ra nghiệm khả thi miền (thỏa các ràng buộc miền như tổng công
+suất, đơn hình và đoạn $[0, 1]$; không bao gồm ràng buộc QoS mềm) trong
 các bài toán điều khiển vô tuyến số chiều lớn. Về mặt thực tiễn, kết quả nghiên cứu mở ra khả năng triển
-khai các thuật toán điều phối tài nguyên thông minh với độ trễ ra quyết định thấp, làm cơ sở cho việc vận hành các mạng di động 6G thời gian thực; việc đáp ứng một hạn độ trễ cứng vẫn
+khai các thuật toán điều phối tài nguyên thông minh với độ trễ ra quyết định thấp, làm cơ sở cho việc vận hành các mạng di động 6G thời gian thực; việc đáp ứng một giới hạn độ trễ nghiêm ngặt vẫn
 cần được kiểm chứng trên phần cứng đích.
 
 \section*{6. Đóng góp mới của luận văn}
@@ -103,18 +104,20 @@ cần được kiểm chứng trên phần cứng đích.
 Luận văn đạt được ba đóng góp chính như sau:
 
 Một là, đề xuất bộ giải mã hành động có cấu trúc vật lý dùng chung cho các thuật toán DRL, chuyển hóa trực
-tiếp hành động chuẩn hóa thành các biến số vật lý luôn khả thi miền mà không cần bước chiếu hậu kỳ hay hàm
-phạt phức tạp. Thử nghiệm loại bỏ (Mục~\ref{sec:ablation-bo-giai-ma}) cho thấy bộ giải mã này quyết định
-từ $29\%$ đến $38\%$ tổng tốc độ đạt được của TD3 và DDPG, và là điều kiện để PPO học được trong ngân sách
-huấn luyện đã cho.
+tiếp hành động chuẩn hóa thành các biến số vật lý luôn thỏa các ràng buộc miền (phép chiếu lên đơn hình nằm
+ngay trong ánh xạ) mà không cần bước chiếu hậu kỳ hay hàm phạt phức tạp. Thử nghiệm loại bỏ (Mục~\ref{sec:ablation-bo-giai-ma}) cho thấy khi thay bộ giải mã có cấu trúc
+bằng ánh xạ thông thường, tổng tốc độ trung bình của TD3 và DDPG giảm từ $28,8\%$ đến $38,1\%$ trong các cấu hình
+được khảo sát, còn PPO giảm $77,3\%$ tại $N = 32$.
 
-Hai là, xây dựng cơ chế điều chỉnh hệ số phạt QoS thích nghi và quy trình lựa chọn điểm lưu mô hình ưu
-tiên QoS, hướng tới sự công bằng cho các thiết bị người dùng kênh yếu. Thử nghiệm loại bỏ cho thấy chính hai
-cơ chế này, chứ không phải bộ giải mã, giữ tỷ lệ đạt QoS của TD3 và DDPG trên $96\%$ ngay cả khi không có bộ giải mã.
+Hai là, xây dựng cơ chế điều chỉnh hệ số phạt QoS thích nghi và quy trình lựa chọn điểm lưu mô hình (checkpoint) ưu
+tiên QoS, hướng tới đáp ứng tốc độ tối thiểu cho các thiết bị người dùng kênh yếu. Thử nghiệm loại bỏ cho thấy TD3 và DDPG
+vẫn duy trì tỷ lệ tất cả UE đạt QoS trên $96\%$ khi thay bộ giải mã có cấu trúc bằng ánh xạ thông thường; kết quả
+này gợi ý rằng hai cơ chế trên có thể đóng vai trò quan trọng trong việc duy trì QoS, song đóng góp riêng của chúng
+chưa được tách bằng thử nghiệm loại bỏ.
 
 Ba là, đánh giá ghép cặp sáu phương pháp trên ngân hàng kịch bản kênh đã khóa, định lượng sự đánh đổi ba
-chiều giữa tổng tốc độ, xác suất đạt QoS và độ trễ tính toán: nhóm DRL thấp hơn bộ giải AO--Grid khoảng
-$6{,}6\%$ tổng tốc độ nhưng ra quyết định với trung vị dưới một mili-giây trên CPU, so với hơn một giây của
+chiều giữa tổng tốc độ, xác suất đạt QoS và độ trễ tính toán: tại $N = 128$, nhóm DRL thấp hơn bộ giải AO--Grid
+từ $6{,}1\%$ đến $6{,}6\%$ tổng tốc độ nhưng ra quyết định với trung vị dưới một mili-giây trên CPU, so với hơn một giây của
 các bộ giải lặp.
 
 \section*{7. Bố cục của luận văn}

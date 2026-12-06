@@ -53,7 +53,7 @@ $\mathbf{g}$ và chặng từ bề mặt đến UE $\mathbf{h}_{r,k}$. UE1 và U
 \label{sec:gia-dinh}
 
 Để xây dựng một mô hình toán học rõ ràng, chặt chẽ và tập trung đúng vào trọng tâm của bài toán phân bổ tài
-nguyên, luận văn xác lập bốn giả định nền tảng:
+nguyên, luận văn xác lập năm giả định nền tảng:
 \begin{enumerate}
 \item \textbf{CSI hoàn hảo:} Giả định trạm gốc nắm bắt đầy đủ và chính
   xác thông tin kênh truyền tức thời của toàn bộ các liên kết tại thời điểm đưa ra quyết định. Giả định này
@@ -71,7 +71,8 @@ nguyên, luận văn xác lập bốn giả định nền tảng:
 \item \textbf{Mô hình kênh tổng hợp:} Mọi hệ số kênh là biến Gaussian phức độc lập với phương sai cố định
   (Mục~\ref{ssec:sinh-mau-kenh}); không có suy hao theo khoảng cách, không có thành phần tầm nhìn thẳng, và phía
   truyền hay phản xạ của mỗi UE được gán trước. Mô hình này giữ cho bài toán tập trung vào phân bổ tài nguyên,
-  nhưng độ lợi tuyệt đối của STAR--RIS phụ thuộc mạnh vào mô hình suy hao~\cite{Bjornson2020RISMyths}, nên các
+  nhưng độ lợi tuyệt đối của RIS phụ thuộc mạnh vào mô hình suy hao~\cite{Bjornson2020RISMyths} và điều này cũng
+  đúng với STAR--RIS, nên các
   con số ở Chương~\ref{chap:ket-qua} chỉ có giá trị so sánh tương đối giữa các phương pháp trên cùng mô hình.
 \end{enumerate}
 
@@ -96,8 +97,8 @@ Trong đó:
 \item $h_{r,k,n} \in \mathbb{C}$: Hệ số kênh truyền từ phần tử thứ $n$ của STAR--RIS đến người dùng thứ $k$
   (UE$_k$).
 \item $\mathcal{CN}(\mu, \sigma^2)$: Ký hiệu phân bố Gaussian phức chuẩn  với giá trị kỳ vọng (trung bình) bằng $\mu$ và phương sai công suất bằng $\sigma^2$.
-\item $\sigma_d = 0,35$; $\sigma_g = 1,0$; $\sigma_r = 0,75$: Độ lệch chuẩn biên độ tương ứng của các liên
-  kết vô tuyến. Tích độ lệch chuẩn của đường ghép tầng qua STAR--RIS ($\sigma_g \cdot \sigma_r = 0,75$) lớn
+\item $\sigma_d = 0,35$; $\sigma_g = 1,0$; $\sigma_r = 0,75$: Hệ số tỷ lệ (căn bậc hai của phương sai công suất kênh phức)
+  của các liên kết vô tuyến. Tích hệ số tỷ lệ của đường ghép tầng qua STAR--RIS ($\sigma_g \cdot \sigma_r = 0,75$) lớn
   hơn hẳn so với đường trực tiếp ($\sigma_d = 0,35$), phản ánh kịch bản đường truyền trực tiếp yếu (bị che
   khuất một phần), làm nổi bật vai trò hỗ trợ truyền dẫn của bề mặt.
 \end{itemize}
@@ -342,7 +343,7 @@ Trong đó:
 \label{sec:qos}
 
 Trong các mạng vô tuyến thực tế, bên cạnh mục tiêu gia tăng tốc độ truyền dẫn chung của toàn mạng, việc đảm
-bảo tính công bằng dịch vụ giữa các người dùng là một yêu cầu bắt buộc. Do đó, hệ thống đặt ra một
+bảo mức dịch vụ tối thiểu cho mọi người dùng là một yêu cầu bắt buộc. Do đó, hệ thống đặt ra một
 ngưỡng tốc độ dữ liệu tối thiểu $R_{\min}$ mà mọi người dùng bắt buộc phải đạt được. Để đo lường mức độ đáp ứng chỉ tiêu QoS, mức độ thiếu hụt tốc độ của từng người dùng thứ $k$
 ($k \in \{1, 2, 3, 4\}$) được xác định thông qua hàm:
 \begin{equation}
@@ -370,7 +371,7 @@ Trong đó:
 \begin{itemize}
 \item $V \ge 0$: Tổng độ thiếu hụt tốc độ tuyến tính của toàn mạng, phản ánh tổng số lượng dung lượng đường
   truyền còn thiếu để tất cả người dùng cùng chạm ngưỡng chất lượng.
-\item $V_2 \ge 0$: Tổng bình phương độ thiếu hụt tốc độ của toàn mạng. Phép bình phương $d_k^2$ tạo ra mức phạt tăng nhanh khi có một người dùng thiếu hụt tốc độ lớn, nhờ đó thuật toán DRL không đánh đổi tốc độ của một người dùng để lấy tổng tốc độ cao hơn.
+\item $V_2 \ge 0$: Tổng bình phương độ thiếu hụt tốc độ của toàn mạng. Phép bình phương $d_k^2$ tạo ra mức phạt tăng nhanh khi có một người dùng thiếu hụt tốc độ lớn, qua đó hạn chế xu hướng đánh đổi tốc độ của một người dùng để nâng cao tổng tốc độ toàn mạng.
 \end{itemize}
 
 \section{Tập hợp các biến quyết định}
@@ -395,18 +396,21 @@ phải đồng thời đưa ra quyết định cho năm nhóm biến vật lý l
   $\boldsymbol{\theta}^R = [\theta^R_1, \dots, \theta^R_N]^T \in [-\pi, \pi)^{N \times 1}$, gồm $2N$ góc xoay
   pha độc lập dành cho thành phần sóng truyền và sóng phản xạ của $N$ phần tử.
 \end{enumerate}
-Tổng số chiều của không gian hành động vật lý liên tục cần tối ưu là:
+Tổng số thành phần của véc-tơ biểu diễn hành động liên tục là:
 \begin{equation}
 d_a = 1 + K + K + N + N + N = 2K + 1 + 3N .
 \label{eq:so-chieu-hanh-dong}
 \end{equation}
 Trong đó:
 \begin{itemize}
-\item $d_a$: Tổng số biến số liên tục độc lập mà bộ điều khiển mạng phải tìm kiếm nghiệm tại mỗi thời điểm.
+\item $d_a$: Tổng số thành phần của véc-tơ biểu diễn hành động. Các thành phần công suất và tỷ lệ phân bổ tốc độ
+  chung chịu các ràng buộc tổng ($p_c + \sum_k p_k = P_{\max}$ và $\sum_k \eta_k = 1$) nên không hoàn toàn độc
+  lập; với hai đẳng thức này và các pha độc lập, số bậc tự do của miền vật lý trước ràng buộc QoS là $2K - 1 + 3N$
+  (số chiều nội tại tổng quát của miền; trên biên của miền, số chiều có thể thấp hơn).
 \item $N$: Số lượng phần tử của bề mặt STAR--RIS (trong các kịch bản mô phỏng thay đổi từ $N = 16$ đến
   $N = 128$).
 \end{itemize}
-\textbf{Nhận xét:} Khi $N = 16$, số chiều biến là $d_a = 57$; khi tăng lên $N = 128$ phần tử, số chiều hành động tăng lên $d_a = 393$ biến liên tục cần được tối ưu đồng thời. Đây là một không gian tìm kiếm liên
+\textbf{Nhận xét:} Khi $N = 16$, véc-tơ hành động có $d_a = 57$ thành phần; khi tăng lên $N = 128$ phần tử, số thành phần tăng lên $d_a = 393$, tương ứng $391$ bậc tự do liên tục cần được tối ưu đồng thời. Đây là một không gian tìm kiếm liên
 tục có số chiều rất lớn, đặt ra thách thức tính toán to lớn cho cả các thuật toán giải tích truyền thống lẫn
 các thuật toán học máy.
 
@@ -437,8 +441,8 @@ Trong đó:
 \item \textbf{Biểu thức~\eqref{eq:bt-muc-tieu}:} Hàm mục tiêu: Tối đa hóa tổng tốc độ dữ liệu của toàn bộ hệ
   thống (gồm tốc độ luồng chung $R_c$ cộng với tổng tốc độ các luồng riêng $\sum R_{p,k}$).
 \item \textbf{Ràng buộc~\eqref{eq:bt-cong-suat} và~\eqref{eq:bt-khong-am}:} Ràng buộc ngân sách công suất
-  phát: Tổng năng lượng phân bổ cho luồng chung và các luồng riêng không được vượt quá công suất tối đa
-  $P_{\max}$ của trạm gốc, các mức công suất phải không âm.
+  phát: Tổng công suất phân bổ cho luồng chung và các luồng riêng bằng ngân sách công suất phát tối đa
+  $P_{\max}$ của trạm gốc trong mô hình khảo sát; công suất mỗi luồng không âm.
 \item \textbf{Ràng buộc~\eqref{eq:bt-eta}:} Ràng buộc bảo toàn tỷ lệ tốc độ chung: Toàn bộ $100\%$ dung lượng
   của luồng chung phải được chia hết cho các người dùng, không được để thất thoát hay tạo ra giá trị âm.
 \item \textbf{Ràng buộc~\eqref{eq:bt-beta} và~\eqref{eq:bt-beta-r}:} Ràng buộc bảo toàn năng lượng bề mặt
@@ -455,8 +459,9 @@ hoạch phi tuyến, phi lồi vì ba rào cản toán học:
 \begin{enumerate}
 \item \textbf{Biến số đan xen ở mẫu số và tử số:} Các biến công suất phát $p_c, p_k$ cùng xuất hiện ở cả phần
   tín hiệu mong muốn và phần nhiễu cộng tạp âm trong các biểu thức SINR ($\gamma_{c,k}$, $\gamma_{p,k}$).
-\item \textbf{Hàm mục tiêu không trơn và không khả vi:} Tốc độ luồng chung $R_c = \min_k R_{c,k}$ chứa toán tử
-  lấy giá trị nhỏ nhất phi tuyến, không thể lấy đạo hàm trực tiếp theo các biến thành phần.
+\item \textbf{Hàm mục tiêu nói chung không trơn:} Tốc độ luồng chung $R_c = \min_k R_{c,k}$ chứa toán tử lấy
+  giá trị nhỏ nhất, nên hàm mục tiêu có thể không khả vi tại các điểm chuyển đổi người dùng nút cổ chai, dù vẫn
+  khả vi trong vùng mà một UE là nút cổ chai duy nhất.
 \item \textbf{Ràng buộc pha nằm sâu trong số phức:} Các biến góc pha $\theta_n$ nằm trong số phức mũ
   $e^{j\theta_n}$ và chịu phép lấy mô-đun bình phương $|h^{\mathrm{eff}}_k|^2$, tạo nên một bề mặt hàm mục
   tiêu có nhiều cực trị địa phương.
@@ -478,8 +483,8 @@ Luận văn đề xuất bộ giải mã hành động có cấu trúc vật lý
 Một nét đặc thù quan trọng của hệ SISO là: Trạm gốc không có các bậc tự do không gian
 để tạo búp sóng định hướng riêng cho từng luồng tín hiệu. Mọi luồng riêng phát đi đều đến anten thu của từng người dùng qua cùng một hệ số kênh hiệu dụng $h^{\mathrm{eff}}_k$.
 
-Giả sử trạm gốc kích hoạt đồng thời $M$ luồng riêng ($M \le K$) và chia đều công suất cho các luồng này:
-$p_k = P_{\mathrm{priv}}/M$. Khi đó, với mỗi người dùng đang nhận luồng riêng, người dùng đó chịu can nhiễu từ $M - 1$ luồng riêng còn lại. Tỷ số SINR giải mã luồng riêng theo công thức~\eqref{eq:sinr-rieng} trở
+Với $M \ge 2$, giả sử trạm gốc kích hoạt đồng thời $M$ luồng riêng ($M \le K$), cấp công suất bằng nhau cho các
+luồng này ($p_k = P_{\mathrm{priv}}/M$) và hệ thống vận hành trong miền nhiễu liên luồng chiếm ưu thế so với tạp âm. Khi đó, với mỗi người dùng đang nhận luồng riêng, người dùng đó chịu can nhiễu từ $M - 1$ luồng riêng còn lại. Tỷ số SINR giải mã luồng riêng theo công thức~\eqref{eq:sinr-rieng} trở
 thành:
 \begin{equation}
 \gamma_{p,k} = \frac{g_k\, (P_{\mathrm{priv}}/M)}{g_k\, \frac{M-1}{M} P_{\mathrm{priv}} + \sigma^2} .
@@ -487,7 +492,7 @@ thành:
 \end{equation}
 Khi công suất phát đủ lớn hoặc hệ thống hoạt động ở vùng SNR cao (nghĩa là
 thành phần nhiễu lấn át hoàn toàn tạp âm: $g_k \frac{M-1}{M} P_{\mathrm{priv}} \gg \sigma^2$), thành phần tạp
-âm $\sigma^2$ có thể bỏ qua và độ lợi kênh $g_k$ ở cả tử số lẫn mẫu số tự động triệt tiêu cho nhau:
+âm $\sigma^2$ có thể bỏ qua và độ lợi kênh $g_k$ được giản ước giữa tử số và mẫu số:
 \begin{equation}
 \gamma_{p,k} \approx \frac{1/M}{(M-1)/M} = \frac{1}{M-1} .
 \label{eq:sinr-tiem-can}
@@ -535,8 +540,10 @@ $4 \times 0,41 \approx 1,66$ bit/s/Hz \\
 \tablesource{Tác giả tính từ công thức~\eqref{eq:xap-xi-nhieu} (2026)}
 \end{table}
 
-\textbf{Ý nghĩa vật lý:} Kết quả từ Bảng~\ref{tab:ch2-tran} cho thấy một đặc điểm trái trực giác của hệ SISO: càng bật nhiều luồng riêng cùng lúc thì tổng tốc độ thu được từ các luồng riêng lại càng sụt giảm (giảm từ $2,00$
-xuống $1,66$ bit/s/Hz khi tăng từ 2 lên 4 luồng) do các luồng gây nhiễu lẫn nhau. Đặc biệt khi
+\textbf{Ý nghĩa vật lý:} Kết quả từ Bảng~\ref{tab:ch2-tran} cho thấy một đặc điểm trái trực giác của hệ SISO: trong điều kiện chia đều công suất và nhiễu liên luồng chiếm ưu thế, trần tiệm cận của tổng tốc độ các luồng riêng
+giảm khi bật thêm luồng (từ $2,00$ xuống $1,66$ bit/s/Hz khi tăng từ 2 lên 4 luồng) do các luồng gây nhiễu lẫn nhau.
+Đây là nhận định về trần tiệm cận trong điều kiện chia đều công suất, không phải định lý cho mọi phân bổ và mọi SNR;
+với $M = 1$ không có trần do nhiễu liên luồng riêng và tốc độ vẫn phụ thuộc SNR hữu hạn. Đặc biệt khi
 $M = 4$, tốc độ của mỗi luồng riêng chỉ đạt tối đa $\approx 0,41$ bit/s/Hz, nhỏ hơn cả ngưỡng QoS $R_{\min} = 0,5$ bit/s/Hz. Điều này giải thích tại sao một tác tử DRL nếu không có hiểu biết vật
 lý dễ chọn sai hướng: chia đều công suất cho cả 4 người dùng, khiến nhiễu liên người dùng lớn và tốc độ thấp. Hình~\ref{fig:ch2-tran-toc-do} minh họa hai trường hợp: đường $M = 1$ tăng theo
 SNR, còn các đường $M = 2$ và $M = 4$ bão hòa ở trần của mình. Phân tích này không chứng minh nghiệm tối ưu
@@ -550,9 +557,9 @@ tập trung là hợp lý trong hệ SISO.
 \subsection{Cơ chế bù trừ công suất giữa luồng chung và luồng riêng}
 \label{ssec:quan-he-chung-rieng}
 
-Xuất phát từ rào cản trần nhiễu nêu trên, một chiến lược truyền dẫn thông minh trong hệ SISO là: Hệ thống chỉ
-nên chọn ra duy nhất một người dùng có điều kiện kênh truyền tốt nhất (ký hiệu là $k^\star$) để cấp luồng
-riêng, trong khi tắt hoàn toàn luồng riêng của các người dùng còn lại ($p_{k^\star} = P_{\mathrm{priv}}$, còn
+Xuất phát từ rào cản trần nhiễu nêu trên, một chiến lược phân bổ có thể được xem xét trong hệ SISO là tập trung
+công suất luồng riêng cho người dùng có điều kiện kênh truyền tốt nhất (ký hiệu là $k^\star$) và tắt các luồng
+riêng còn lại ($p_{k^\star} = P_{\mathrm{priv}}$, còn
 $p_j = 0$ với mọi $j \neq k^\star$). Khi chỉ có đúng một luồng riêng hoạt động ($M = 1$):
 \begin{itemize}
 \item Luồng riêng của người dùng $k^\star$ không chịu can nhiễu liên người dùng từ các luồng riêng khác.
@@ -627,7 +634,7 @@ h^{\mathrm{eff}}_k = h_{d,k} + \sum_{n=1}^{N} h^{*}_{r,k,n} \sqrt{\beta^{s_k}_n}
 \end{equation}
 Để độ lớn $|h^{\mathrm{eff}}_k|$ đạt giá trị cực đại, quy luật hình học phức đòi hỏi tất cả các véc-tơ sóng
 thành phần đi qua từng phần tử thứ $n$ khi đến máy thu đều phải xoay về cùng một hướng pha với đường trực tiếp
-$h_{d,k}$ để cộng biên độ thẳng hàng (hiện tượng giao thoa cộng tăng cường hoàn hảo):
+$h_{d,k}$ để cộng biên độ thẳng hàng (hiện tượng giao thoa tăng cường hoàn toàn):
 \begin{equation}
 \angle\big(h^{*}_{r,k,n} g_n\big) + \theta^{s_k}_n = \angle h_{d,k} .
 \label{eq:dieu-kien-can-pha}

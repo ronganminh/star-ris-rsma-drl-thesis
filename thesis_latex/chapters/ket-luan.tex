@@ -6,46 +6,49 @@
 \addcontentsline{toc}{section}{1. Kết luận}
 
 Luận văn đã nghiên cứu, mô hình hóa và giải quyết bài toán tối ưu phân bổ tài nguyên
-trong hệ thống truyền xuống SISO STAR--RIS hỗ trợ RSMA. Trong mô hình này, một trạm gốc trang bị một anten đơn
+trong hệ thống truyền xuống SISO STAR--RIS hỗ trợ RSMA. Trong mô hình này, một trạm gốc có một anten phát
 đảm nhận nhiệm vụ phục vụ đồng thời bốn thiết bị người dùng phân bố ở cả hai nửa không gian truyền và phản xạ
 thông qua sự trợ giúp của một bề mặt thông minh có khả năng đồng thời truyền và phản xạ sóng điện từ. Trên cùng
 một hệ thống tính toán thống nhất, đề tài đã đồng thời tối ưu hóa năm nhóm biến quyết định bao gồm công suất phát
 phân bổ cho luồng chung và các luồng riêng, tỷ lệ phân chia dung lượng luồng chung cho từng người dùng, hệ số chia
 sẻ năng lượng truyền và phản xạ tại bề mặt, cùng các góc dịch pha độc lập của thành phần sóng truyền và phản xạ.
-Mục tiêu trọng tâm của nghiên cứu là nâng cao tối đa tổng tốc độ truyền dẫn toàn mạng, đồng thời hướng tới bảo đảm
-chỉ tiêu chất lượng dịch vụ tối thiểu cho mọi người dùng và rút ngắn tối đa thời gian tính toán ra quyết định trực
-tuyến.
+Mục tiêu trọng tâm của nghiên cứu là tối đa hóa tổng tốc độ truyền dẫn toàn mạng, đồng thời hướng tới đáp ứng
+chỉ tiêu chất lượng dịch vụ tối thiểu cho mọi người dùng và giảm thời gian tính toán ra quyết định trực tuyến
+(độ trễ được đánh giá, không phải biến tối ưu trực tiếp của bài toán).
 
 Về mặt lý thuyết, luận văn phân tích bản chất toán học và ý nghĩa vật lý
 của cấu trúc hệ thống một anten phát kết hợp với kỹ thuật RSMA. Điểm đặc thù của hệ SISO là không có các bậc tự do không gian để tạo búp sóng định hướng riêng cho từng luồng tín hiệu. Khi trạm gốc kích hoạt
 đồng thời nhiều luồng riêng trên cùng một tần số, các luồng tín hiệu này sẽ đến anten thu của từng người dùng
 qua cùng một hệ số kênh hiệu dụng, khiến các luồng riêng gây nhiễu lẫn nhau. Phân tích giải tích đã chỉ
-ra rõ ràng hiện tượng trần tốc độ do can nhiễu trong miền tỷ số tín hiệu trên tạp âm cao, cho thấy càng chia đều công suất cho nhiều luồng riêng thì tổng dung lượng thu được từ các luồng riêng lại càng suy
-giảm. Phát hiện lý thuyết này giải thích vì sao cấu hình phân bổ công suất riêng tập trung vào một người dùng chiếm
-ưu thế kết hợp với việc duy trì công suất luồng chung ở mức cao có tác dụng bảo vệ chất lượng dịch vụ cho các người dùng ở xa, mang lại lợi thế cho hệ thống SISO, với điều kiện tốc độ luồng chung đủ lớn so
+ra rõ ràng hiện tượng trần tốc độ do can nhiễu trong miền tỷ số tín hiệu trên tạp âm cao, cho thấy trong miền nhiễu liên luồng chiếm ưu thế, trần tiệm cận của tổng tốc độ các luồng riêng giảm khi tăng số
+luồng riêng được cấp công suất bằng nhau ($M \ge 2$); nhận định này không phải kết luận cho mọi phân bổ công suất
+và mọi SNR. Phát hiện lý thuyết này giải thích vì sao cấu hình phân bổ công suất riêng tập trung vào một người dùng chiếm
+ưu thế kết hợp với việc duy trì công suất luồng chung ở mức cao hỗ trợ đáp ứng QoS cho các người dùng có độ lợi kênh thấp, mang lại lợi thế cho hệ thống SISO, với điều kiện tốc độ luồng chung đủ lớn so
 với tổng thiếu hụt của các người dùng.
 
 Dựa trên phân tích đó, luận văn đã đề xuất một bộ giải mã hành động có cấu trúc
 vật lý dùng chung cho các thuật toán học tăng cường sâu. Thay vì để mạng nơ-ron tự học toàn bộ các quy luật bảo toàn năng lượng và các ràng buộc biên từ đầu, bộ giải mã tiếp nhận véc-tơ hành động chuẩn hóa của mạng Actor và chuyển hóa thành các biến số vật lý thông qua các phép
-toán có định hướng. Cụ thể, tỷ lệ công suất luồng chung được định vị trong vùng ưu tiên từ $0,70$ đến $0,99$ để bảo
-đảm mức sàn dịch vụ; công suất các luồng riêng được điều phối thông qua hàm Softmax có độ sắc cao với hệ số bằng
+toán có định hướng. Cụ thể, tỷ lệ công suất luồng chung được giới hạn trong vùng từ $0,70$ đến $0,99$ nhằm hỗ trợ
+khả năng đáp ứng yêu cầu QoS tối thiểu; công suất các luồng riêng được điều phối thông qua hàm Softmax có độ sắc cao với hệ số bằng
 $10$ nhằm tạo khả năng dồn công suất tập trung; tỷ lệ phân bổ tốc độ chung được chiếu trực giao Euclid lên đơn hình
 xác suất; năng lượng STAR--RIS được bảo toàn tự nhiên bằng ánh xạ tuyến tính; và đặc biệt, các góc dịch pha của bề
-mặt được học dưới dạng các góc lệch tinh chỉnh nhỏ trong khoảng cộng trừ 45 độ xung quanh một pha tham chiếu giải
+mặt được học dưới dạng các góc lệch tinh chỉnh nhỏ trong phạm vi $\pm 45^\circ$ xung quanh một pha tham chiếu giải
 tích phụ thuộc kênh. Nhờ thiết kế này, mọi hành động do mạng nơ-ron sinh ra luôn khả thi miền mà không cần bước chiếu hậu kỳ hay hàm phạt bổ sung; ràng buộc
 chất lượng dịch vụ vẫn được xử lý mềm qua phần thưởng.
 
-Quy trình thực nghiệm được triển khai nghiêm ngặt trên một ngân hàng kịch bản kênh độc lập và khóa mã băm an toàn,
+Quy trình thực nghiệm được triển khai nghiêm ngặt trên một ngân hàng kịch bản kênh độc lập và khóa bằng mã băm SHA-256,
 thực hiện so sánh ghép cặp giữa ba thuật toán học tăng cường sâu gồm TD3, DDPG, PPO với ba phương pháp tối ưu truyền
 thống gồm AnalyticalRIS, AO--SCA và AO--Grid. Các kết quả mô phỏng số đã mang lại bốn kết luận định lượng cốt lõi như
 sau:
 
 \textbf{Thứ nhất, về sự tương đồng trong nội bộ nhóm DRL:} khi được đặt trên cùng một bộ giải mã hành động có cấu
-trúc vật lý, cả ba thuật toán TD3, DDPG và PPO đều thể hiện khả năng hội tụ ổn định và đạt mức tổng tốc độ xấp xỉ
-nhau từ $20,92$ đến $21,02$ bit/s/Hz khi số phần tử bề mặt tăng lên $128$. Thử nghiệm loại bỏ ở
-Mục~\ref{sec:ablation-bo-giai-ma} xác nhận chính cách biểu diễn hành động có cấu trúc vật lý quyết định phần lớn
-chất lượng nghiệm: thiếu bộ giải mã, TD3 và DDPG mất từ $29\%$ đến $38\%$ tổng tốc độ còn PPO gần như không học
-được, trong khi tỷ lệ đạt QoS của TD3 và DDPG vẫn giữ nhờ cơ chế phạt thích nghi và quy tắc chọn điểm lưu.
+trúc vật lý, cả ba thuật toán TD3, DDPG và PPO đều đạt tổng tốc độ kiểm thử trung bình gần nhau từ $20,92$ đến $21,02$
+bit/s/Hz tại $N = 128$, với độ phân tán theo hạt giống như Bảng~\ref{tab:ch4-do-lech}. Thử nghiệm loại bỏ ở
+Mục~\ref{sec:ablation-bo-giai-ma} cho thấy vai trò của cách biểu diễn hành động có cấu trúc vật lý: khi thay bộ giải mã có
+cấu trúc bằng ánh xạ thông thường, tổng tốc độ của TD3 và DDPG giảm từ $28,8\%$ đến $38,1\%$ trong các cấu hình
+khảo sát và PPO giảm $77,3\%$ tại $N = 32$, trong khi tỷ lệ tất cả UE đạt QoS của TD3 và DDPG vẫn trên $96\%$; điều
+này gợi ý vai trò của cơ chế phạt thích nghi và quy tắc chọn điểm lưu, dù đóng góp riêng của hai cơ chế chưa được
+tách bằng thử nghiệm loại bỏ.
 
 \textbf{Thứ hai, về vai trò mấu chốt của cơ chế phân bổ thích nghi trong RSMA:} phương pháp căn pha giải tích
 AnalyticalRIS dù sở hữu tốc độ tính toán tức thời nhưng tổng tốc độ bão hòa ở mức xấp xỉ $1,982$
@@ -53,21 +56,22 @@ bit/s/Hz và không đáp ứng được yêu cầu chất lượng dịch vụ 
 rằng căn pha bề mặt đơn thuần là không đủ nếu công suất và tốc độ chung chỉ được chia đều mà không có cơ chế điều
 phối công suất và quản lý can nhiễu thích nghi của RSMA.
 
-\textbf{Thứ ba, về năng lực bảo đảm tính công bằng dịch vụ:} nhờ sự kết hợp giữa cơ chế tự điều chỉnh hệ số phạt vi
-phạm thích nghi trong quá trình huấn luyện và quy trình lựa chọn điểm lưu mô hình ưu tiên chất lượng dịch vụ, nhóm
-giải thuật DRL đã đạt xác suất tất cả người dùng cùng thỏa mãn ngưỡng tốc độ trên $98,9\%$ từ quy mô $32$ phần tử
-và tiệm cận mức từ $99,94\%$ đến $100\%$ tại quy mô $128$ phần tử. Đây là tỷ lệ quan sát trên tập kiểm thử của một
-ràng buộc mềm, không phải bảo đảm cứng cho mọi hiện thực kênh.
+\textbf{Thứ ba, về khả năng đáp ứng yêu cầu chất lượng dịch vụ:} với cơ chế tự điều chỉnh hệ số phạt vi phạm thích
+nghi trong quá trình huấn luyện và quy trình lựa chọn điểm lưu mô hình ưu tiên QoS, nhóm thuật toán DRL đạt tỷ lệ
+tất cả người dùng cùng thỏa mãn ngưỡng tốc độ trên $98,9\%$ từ quy mô $32$ phần tử và từ $99,94\%$ đến $100\%$ tại
+quy mô $128$ phần tử. Đây là tỷ lệ quan sát trên tập kiểm thử của một ràng buộc mềm, không phải bảo đảm cứng cho
+mọi hiện thực kênh, và chưa tách riêng đóng góp của từng cơ chế.
 
 \textbf{Thứ tư, về bài toán đánh đổi ba chiều giữa chất lượng và độ trễ:} phương pháp tối ưu luân phiên tìm kiếm
-theo lưới AO--Grid đạt tổng tốc độ cao nhất trong các phương pháp khảo sát nhờ khả năng tắt hẳn luồng riêng và không
-gian tìm kiếm rộng hơn, nhưng phải trả giá bằng thời gian tính toán kéo dài hơn $1,2$ giây do phải lặp lại trung vị
+theo lưới AO--Grid đạt tổng tốc độ cao nhất trong các phương pháp khảo sát; kết quả này có thể liên quan đến khả năng
+tắt hẳn luồng riêng, miền tìm kiếm và quy trình quét khác với DRL, nhưng phải trả giá bằng thời gian tính toán kéo dài hơn $1,2$ giây do phải lặp lại trung vị
 khoảng mười một nghìn bốn trăm phép tính hàm mục tiêu. Trong khi đó, các mô hình DRL sau khi hoàn tất giai đoạn huấn
-luyện ngoại tuyến chỉ mất một lượt truyền xuôi duy nhất qua mạng với thời gian ra quyết định trung vị từ $0,34$ đến
-$0,73$ mili-giây trên CPU đơn luồng tiêu chuẩn. Việc nhóm DRL chỉ chấp nhận hy sinh khoảng $6,6\%$ tổng tốc độ so
-với AO--Grid để đổi lại tốc độ phản ứng nhanh hơn tới $2.700$ lần cho thấy DRL là ứng viên hấp dẫn cho các ứng dụng
+luyện ngoại tuyến chỉ cần một lượt truyền xuôi qua mạng cùng bước giải mã hành động, với thời gian ra quyết định trung
+vị (đo gồm cả một lần tính tốc độ kiểm tra) từ $0,34$ đến $0,73$ mili-giây trên CPU đơn luồng tiêu chuẩn. Việc nhóm
+DRL chấp nhận suy giảm từ $6,1\%$ đến $6,6\%$ tổng tốc độ so với AO--Grid tại $N = 128$ để đổi lại độ trễ trung vị
+thấp hơn xấp xỉ $2.700$ lần (TD3 và DDPG, cùng cài đặt Python một luồng) cho thấy DRL là ứng viên hấp dẫn cho các ứng dụng
 điều khiển nhanh trong các mạng vô tuyến di động thế hệ mới; so sánh này chưa tính chi phí huấn luyện, và việc đáp
-ứng một hạn độ trễ cứng cần được kiểm chứng trên phần cứng đích.
+ứng một giới hạn độ trễ nghiêm ngặt cần được kiểm chứng trên phần cứng đích.
 
 \section*{2. Hướng phát triển của đề tài}
 \addcontentsline{toc}{section}{2. Hướng phát triển của đề tài}
@@ -77,10 +81,14 @@ nghiên cứu vẫn còn một số giới hạn xuất phát từ phạm vi mô
 (Mục~\ref{sec:han-che}). Để tiếp tục hoàn thiện và phát triển đề tài tiệm cận với môi trường triển khai thực tế, các
 hướng nghiên cứu tiếp theo được đề xuất tập trung vào các trọng điểm sau:
 
-\textbf{Thử nghiệm loại bỏ từng khối riêng lẻ của bộ giải mã:} Tiếp nối thử nghiệm loại bỏ toàn phần ở
+\textbf{Thử nghiệm loại bỏ từng khối riêng lẻ của bộ giải mã:} Tiếp nối thử nghiệm loại bỏ đồng thời mọi thành phần cấu trúc V6 ở
 Mục~\ref{sec:ablation-bo-giai-ma}, huấn luyện lại với từng khối bị thay bằng phương án không cấu trúc (bỏ vùng ưu
 tiên công suất chung, thay Softmax độ sắc cao, bỏ pha tham chiếu, thay tỷ lệ tốc độ chung học được bằng phép chia
 giải tích) để đo đóng góp riêng của từng thành phần.
+
+\textbf{Đối chứng $\gamma = 0$ và bộ giải bandit theo ngữ cảnh:} vì mỗi bước là một kịch bản kênh độc lập, huấn
+luyện lại với $\gamma = 0$ và đối chiếu với một bộ giải bandit theo ngữ cảnh sẽ cho biết phần cấu hình chuỗi thời
+gian của TD3, DDPG, PPO có cần thiết cho bài toán này hay không.
 
 \textbf{Tách biệt pha tham chiếu độc lập cho hai nửa không gian truyền và phản xạ:} Trong thiết kế hiện tại, bộ
 giải mã hành động đang sử dụng chung một véc-tơ pha tham chiếu gộp cho cả hai phía rồi mới để mạng Actor học hai góc
@@ -109,7 +117,7 @@ hao và ghép pha phần cứng giữa thành phần truyền và phản xạ, �
 điều khiển của đi-ốt PIN, cùng ảnh hưởng của sai số lan truyền trong quá trình SIC tại máy thu.
 
 \textbf{Phát triển khung giải pháp phối hợp lai giữa DRL và tối ưu hóa số:} Một hướng tiếp cận giàu triển vọng là kết
-hợp thế mạnh của cả hai trường phái, trong đó mô hình DRL đã được huấn luyện sẽ đóng vai trò như một bộ khởi tạo
+hợp thế mạnh của cả hai nhóm phương pháp, trong đó mô hình DRL đã được huấn luyện sẽ đóng vai trò như một bộ khởi tạo
 nghiệm tức thời chất lượng cao, sau đó một bộ giải lặp gọn nhẹ chỉ cần thực hiện từ một đến hai bước tinh chỉnh cục
 bộ khi ngân sách thời gian cho phép. Mô hình lai này có thể cân bằng giữa tốc độ xử lý thời gian thực và chất lượng nghiệm.
 
