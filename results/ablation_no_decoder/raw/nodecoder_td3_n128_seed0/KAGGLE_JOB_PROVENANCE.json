@@ -1,0 +1,11 @@
+{
+  "experiment": "ablation_v6_no_decoder",
+  "method": "td3",
+  "n_ris": 128,
+  "seed": 0,
+  "train_steps": 100000,
+  "repository": "Juliolayme/STAR_RIS_RSMA_TD3",
+  "git_commit": "af6ab66",
+  "config_sha256": "ea3133b789404d5e7291ceb7020220a4fb5e8cc85b1f9707a31f902ea1323d3e",
+  "finished_at_utc": "2026-12-04T16:20:35.007903+00:00"
+}

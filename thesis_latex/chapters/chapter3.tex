@@ -1,0 +1,644 @@
+\chapter{HỌC TĂNG CƯỜNG SÂU VỚI BỘ GIẢI MÃ HÀNH ĐỘNG CÓ CẤU TRÚC VẬT LÝ VÀ CÁC THUẬT TOÁN TỐI ƯU}
+\label{chap:phuong-phap}
+
+Chương~\ref{chap:mo-hinh-he-thong} đã thiết lập bài toán tối ưu phân bổ tài nguyên cho mạng SISO STAR--RIS hỗ
+trợ RSMA cùng các ràng buộc vật lý. Chương này chuyển bài toán tối ưu phi lồi đó thành một quy trình học máy
+giải bằng DRL, gồm biểu diễn trạng thái, bộ giải mã hành động có cấu trúc vật lý, hàm phần thưởng, các phương
+pháp đối chiếu và giao thức huấn luyện, đánh giá.
+
+\section{Tổng quan khung phương pháp}
+\label{sec:tong-quan-khung}
+
+Nếu áp dụng DRL theo cách tiếp cận thông thường, tức là xem mạng nơ-ron như một ``hộp đen'' và để mạng tự học
+trên toàn bộ không gian biến vật lý nguyên bản, tác tử sẽ gặp nhiều trở ngại: mạng vừa phải tự học các quy luật
+bảo toàn năng lượng, vừa phải tìm cách thỏa mãn các đơn hình phân bổ công suất, vừa phải tránh mức can nhiễu
+liên luồng lớn của hệ SISO. Để vượt qua thách thức này, luận văn đề xuất một khung kiến trúc phối hợp bốn
+lớp với trọng tâm là bộ giải mã hành động có cấu trúc vật lý dùng chung:
+\begin{enumerate}
+\item \textbf{Lớp 1 (thu nhận và chuẩn hóa trạng thái):} Tiếp nhận CSI tức thời, tách
+  phần thực và phần ảo, thực hiện chuẩn hóa theo khối và cắt biên an toàn để tạo thành véc-tơ trạng thái đầu
+  vào ổn định.
+\item \textbf{Lớp 2 (mạng nơ-ron chính sách Actor):} Dựa trên trạng thái đầu vào, mạng Actor (của DDPG, TD3
+  hoặc PPO) xuất ra một véc-tơ hành động chuẩn hóa nằm trọn vẹn trong siêu lập phương $[-1, 1]^{d_a}$.
+\item \textbf{Lớp 3 (bộ giải mã hành động có cấu trúc vật lý):} Tiếp nhận véc-tơ chuẩn hóa và biến đổi theo các ánh xạ có cấu trúc để sinh ra bộ thông số vật lý hoàn chỉnh. Mọi nghiệm sinh ra luôn khả thi miền (thỏa mãn tức thì ràng buộc công suất phát, bảo toàn năng
+  lượng bề mặt và đơn hình tỷ lệ tốc độ mà không cần thêm bước chiếu hay hàm phạt phức tạp).
+\item \textbf{Lớp 4 (môi trường mô phỏng vô tuyến):} Thực thi các thông số vật lý, tính toán tỷ số SINR, xác
+  định tốc độ truyền dẫn thực tế, đo lường mức độ vi phạm QoS và phản hồi phần thưởng huấn luyện để cập nhật
+  trọng số mạng nơ-ron.
+\end{enumerate}
+Hình~\ref{fig:ch3-khung-drl} tóm tắt khung bốn lớp này.
+
+\input{floats/fig-ch3-khung-drl}
+
+\textbf{Điểm then chốt mang tính nguyên tắc:} Bộ giải mã hành động được thiết kế dùng chung duy nhất một chuẩn
+cho cả ba thuật toán DRL (DDPG, TD3, PPO). Điều này bảo đảm không có thuật toán nào được ưu ái một không gian
+hành động thuận lợi hơn thuật toán khác; ba thuật toán vẫn khác nhau ở dạng chính sách, Critic, cơ chế khám phá
+và quy tắc cập nhật. Luận văn không khẳng định ngân sách tinh chỉnh của ba thuật toán là ngang nhau: cấu hình
+TD3 được phát triển trước và kỹ lưỡng hơn DDPG và PPO.
+
+Hình~\ref{fig:ch3-khung-vat-ly} nhìn cùng khung này theo góc độ tri thức vật lý được đưa vào tác tử ở ba vị trí:
+bộ giải mã hành động có cấu trúc (Mục~\ref{sec:bo-giai-ma}), phần thưởng có phạt QoS thích nghi
+(Mục~\ref{ssec:phan-thuong-huan-luyen}) và trạng thái chuẩn hóa theo khối (Mục~\ref{sec:bieu-dien-trang-thai}).
+Bố cục hình tham khảo khung Phy-DRL nhúng kiến thức vật lý vào DRL~\cite{Cao2024PhyDRL}, còn nội dung từng khối
+là của bài toán trong luận văn.
+
+\input{floats/fig-ch3-khung-vat-ly}
+\FloatBarrier
+
+
+\section{Biểu diễn trạng thái và chuẩn hóa theo khối}
+\label{sec:bieu-dien-trang-thai}
+
+\subsection{Cấu trúc véc-tơ trạng thái}
+\label{ssec:cau-truc-trang-thai}
+
+Để mạng nơ-ron có thể đưa ra quyết định phân bổ tối ưu, trạng thái đầu vào phải mô tả đầy đủ điều kiện truyền sóng của toàn mạng. Véc-tơ trạng thái $s$ tại mỗi thời điểm được ghép từ
+bốn thành phần thông tin:
+\begin{itemize}
+\item \textbf{Kênh trực tiếp từ BS đến UE:} Gồm phần thực và phần ảo của $h_{d,k}$ cho $K$ người dùng (tổng cộng
+  $2K$ phần tử).
+\item \textbf{Kênh từ BS đến STAR--RIS:} Gồm phần thực và phần ảo của $g_n$ cho $N$ phần tử bề mặt (tổng cộng $2N$
+  phần tử).
+\item \textbf{Kênh từ STAR--RIS đến UE:} Gồm phần thực và phần ảo của $h_{r,k,n}$ cho $K$ người dùng và $N$ phần tử
+  (tổng cộng $2KN$ phần tử).
+\item \textbf{Chỉ báo vùng người dùng:} Véc-tơ $s_{\mathrm{zone}}$ cho biết vị trí hình học của $K$ người dùng
+  (gồm $K$ phần tử).
+\end{itemize}
+Tổng số chiều của véc-tơ trạng thái đầu vào được tính bằng:
+\begin{equation}
+d_s = 2(K + N + KN) + K .
+\label{eq:so-chieu-trang-thai}
+\end{equation}
+Trong đó:
+\begin{itemize}
+\item $d_s$: Tổng số chiều của véc-tơ trạng thái đầu vào đưa vào mạng nơ-ron.
+\item $K = 4$: Số lượng thiết bị người dùng trong hệ thống.
+\item $N$: Số lượng phần tử siêu vật liệu của bề mặt STAR--RIS ($N$ thay đổi từ 16 đến 128 phần tử).
+\item \textbf{Hệ số 2:} Xuất hiện do các thư viện học máy phổ biến không hỗ trợ trực tiếp kiểu dữ liệu số phức
+  trên các lớp nơ-ron tiêu chuẩn, nên phải tách mỗi hệ số kênh phức thành hai giá trị thực độc lập (phần
+  thực và phần ảo).
+\item \textbf{$K$ phần tử cuối:} Chỉ báo vị trí hình học của từng UE (phía phản xạ hay phía truyền qua).
+\end{itemize}
+
+\subsection{Chuẩn hóa theo khối}
+\label{ssec:chuan-hoa-khoi}
+
+Do các kênh truyền có độ lệch chuẩn biên độ khác nhau (kênh trực tiếp có độ lệch chuẩn $0,35$; kênh BS--RIS có
+độ lệch chuẩn $1,0$; kênh RIS--UE có độ lệch chuẩn $0,75$), nếu ghép trực tiếp các giá trị thô, mạng nơ-ron sẽ
+bị mất cân bằng gradient. Do đó, véc-tơ trạng thái được xử lý chuẩn hóa theo từng khối riêng biệt:
+\begin{equation}
+\tilde{h}_{d,k} = \frac{h_{d,k}}{0,35}, \qquad \tilde{g}_n = \frac{g_n}{1,0}, \qquad
+\tilde{h}_{r,k,n} = \frac{h_{r,k,n}}{0,75}.
+\label{eq:chuan-hoa-khoi}
+\end{equation}
+Chỉ báo vùng của người dùng được ánh xạ từ tập nhị phân $\{0, 1\}$ sang tập đối xứng $\{-1, 1\}$ (với $-1$ đại
+diện cho phía phản xạ và $+1$ đại diện cho phía truyền qua). Toàn bộ các giá trị sau khi chuẩn hóa được đưa qua
+hàm cắt biên trong phạm vi an toàn $[-8, 8]$:
+\begin{equation}
+s_i = \mathrm{clip}(\tilde{s}_i, -8, 8).
+\label{eq:cat-bien}
+\end{equation}
+Trong đó:
+\begin{itemize}
+\item $\tilde{h}_{d,k}$, $\tilde{g}_n$, $\tilde{h}_{r,k,n}$: Hệ số kênh sau khi chia cho độ lệch chuẩn của khối
+  tương ứng ($0,35$; $1,0$; $0,75$).
+\item $\tilde{s}_i$, $s_i$: Phần tử thứ $i$ của véc-tơ trạng thái trước và sau khi cắt biên.
+\item $\mathrm{clip}(x, -8, 8)$: Phép cắt giới hạn, giữ $x$ trong khoảng $[-8, 8]$.
+\end{itemize}
+
+\textbf{Ý nghĩa vật lý:} Phép chuẩn hóa đưa tất cả các biến kênh về cùng phân bố chuẩn có phương sai đơn vị.
+Phép cắt biên $[-8, 8]$ loại bỏ các giá trị ngoại lai cực đoan hiếm gặp của phân bố Gaussian ngẫu nhiên, giúp
+hạn chế hiện tượng bùng nổ gradient trong những bước đầu huấn luyện. Hình~\ref{fig:ch3-trang-thai} minh họa
+cấu trúc véc-tơ trạng thái.
+
+\input{floats/fig-ch3-trang-thai}
+\FloatBarrier
+
+
+\section{Không gian hành động chuẩn hóa}
+\label{sec:khong-gian-hanh-dong}
+
+Thay vì yêu cầu mạng nơ-ron xuất ra trực tiếp các giá trị công suất bằng Watt hay các góc pha tính bằng radian
+(vốn có thang đo và miền ràng buộc rất khác nhau), mạng Actor chỉ xuất ra một véc-tơ hành động chuẩn hóa $a$:
+\begin{equation}
+a = \big[a_c,\ a_p^T,\ a_\eta^T,\ a_\beta^T,\ a_{\theta^T}^T,\ a_{\theta^R}^T\big]^T \in [-1, 1]^{d_a}.
+\label{eq:vec-to-hanh-dong}
+\end{equation}
+Trong đó:
+\begin{itemize}
+\item $a \in [-1, 1]^{d_a}$: Véc-tơ hành động liên tục chuẩn hóa, trong đó mọi phần tử đều nằm trong khoảng đối
+  xứng $[-1, 1]$ nhờ lớp hàm kích hoạt Tanh ở ngõ ra của Actor.
+\item $a_c \in [-1, 1]$: Một giá trị vô hướng duy nhất, điều khiển việc phân bổ công suất cho luồng chung.
+\item $a_p = [a_{p,1}, \dots, a_{p,K}]^T \in [-1, 1]^K$: Véc-tơ gồm $K$ phần tử, điều khiển mức độ ưu tiên công
+  suất cho các luồng riêng.
+\item $a_\eta = [a_{\eta,1}, \dots, a_{\eta,K}]^T \in [-1, 1]^K$: Véc-tơ gồm $K$ phần tử, điều phối tỷ lệ phân
+  chia quỹ tốc độ chung.
+\item $a_\beta = [a_{\beta,1}, \dots, a_{\beta,N}]^T \in [-1, 1]^N$: Véc-tơ gồm $N$ phần tử, điều khiển tỷ lệ
+  phân chia năng lượng giữa phía truyền và phía phản xạ của STAR--RIS.
+\item $a_{\theta^T}, a_{\theta^R} \in [-1, 1]^N$: Hai véc-tơ độc lập, mỗi véc-tơ gồm $N$ phần tử, dùng để học
+  góc lệch tinh chỉnh pha cho phía truyền qua và phía phản xạ.
+\item $d_a = 2K + 1 + 3N$: Tổng số chiều hành động chuẩn hóa của mạng nơ-ron.
+\end{itemize}
+
+\section{Bộ giải mã hành động có cấu trúc vật lý}
+\label{sec:bo-giai-ma}
+
+Bộ giải mã hành động là đóng góp kiến trúc trung tâm của luận văn. Nó chuyển hóa véc-tơ chuẩn hóa $a$ thành bộ
+thông số vật lý khả thi thông qua năm khối chức năng toán học.
+
+\subsection{Giải mã công suất luồng chung}
+\label{ssec:giai-ma-cong-suat-chung}
+
+Giá trị đầu ra $a_c \in [-1, 1]$ được ánh xạ tuyến tính thành tỷ lệ công suất luồng chung $\rho_c$ thông qua
+công thức:
+\begin{equation}
+\rho_c = 0,70 + 0,29 \cdot \frac{a_c + 1}{2} \in [0,70;\ 0,99],
+\label{eq:rho-c}
+\end{equation}
+\begin{equation}
+p_c = \rho_c P_{\max}.
+\label{eq:p-c}
+\end{equation}
+Trong đó:
+\begin{itemize}
+\item $a_c \in [-1, 1]$: Đầu ra của Actor điều khiển tỷ lệ công suất luồng chung.
+\item $\frac{a_c + 1}{2}$: Phép đưa $a_c$ từ $[-1, 1]$ về $[0, 1]$.
+\item $0,70$ và $0,29$: Giá trị nhỏ nhất của $\rho_c$ và bề rộng khoảng, nên $\rho_c$ lớn nhất là $0,99$.
+\item $\rho_c \in [0,70; 0,99]$: Tỷ lệ tổng công suất trạm gốc được dành cho luồng chung.
+\item $P_{\max}$: Tổng công suất phát tối đa của BS.
+\item $p_c$: Công suất phát thực tế cấp cho luồng chung.
+\item \textbf{Cơ sở vật lý:} Hệ SISO không có khả năng tạo búp sóng không gian để phân tách các luồng riêng. Nếu
+  phát nhiều luồng riêng với công suất lớn, can nhiễu liên luồng sẽ làm suy giảm mạnh tốc độ của hệ thống. Luồng chung đóng vai trò nguồn tốc độ bù, giúp các người dùng kênh yếu đạt ngưỡng QoS. Ước lượng thô: nếu công suất riêng
+  tập trung vào một UE thì ba UE còn lại cần $R_c \ge 3R_{\min} = 1,5$ bit/s/Hz; theo~\eqref{eq:toc-do-chung-xap-xi},
+  điều này đòi hỏi $\rho_c \ge 1 - 2^{-1,5} \approx 0,646$. Giới hạn $\rho_c \ge 0,70$ đưa sẵn tri thức vật lý này vào bộ giải mã để mạng DRL luôn duy trì công suất chung đủ lớn, hỗ trợ hệ thống thỏa mãn QoS mà không phải tự tìm ra;
+  đây là lựa chọn thiết kế, không phải ràng buộc bắt buộc của RSMA.
+\end{itemize}
+
+\subsection{Giải mã công suất luồng riêng}
+\label{ssec:giai-ma-rieng}
+
+Phần công suất còn lại dành cho toàn bộ các luồng riêng là $P_{\mathrm{priv}} = (1 - \rho_c) P_{\max}$. Để phân
+chia phần công suất này, bộ giải mã sử dụng hàm Softmax có độ sắc cao với hệ số $\kappa = 10$:
+\begin{equation}
+w_k = \frac{\exp(10\, a_{p,k})}{\sum_{j=1}^{K} \exp(10\, a_{p,j})},
+\label{eq:softmax}
+\end{equation}
+\begin{equation}
+p_k = w_k P_{\mathrm{priv}} = w_k (1 - \rho_c) P_{\max}.
+\label{eq:p-k}
+\end{equation}
+Trong đó:
+\begin{itemize}
+\item $w_k \in (0, 1)$: Trọng số phân bổ công suất riêng, tức tỷ trọng công suất riêng của UE$_k$; tổng các
+  $w_k$ bằng 1.
+\item $\exp(x)$: Hàm mũ $e^x$, biến mọi đầu ra của Actor thành số dương nên trọng số không bao giờ âm.
+\item $a_{p,k} \in [-1, 1]$: Thành phần thứ $k$ của khối hành động công suất riêng $a_p$ do Actor sinh ra.
+\item $\kappa = 10$: Hệ số độ sắc của hàm Softmax, là số $10$ nhân với $a_{p,k}$; $\kappa$ càng lớn thì phân
+  bổ càng tập trung vào một UE, $\kappa$ nhỏ thì phân bổ dàn đều.
+\item $\sum_{j=1}^{K} \exp(10\, a_{p,j})$: Tổng trên cả $K$ UE, dùng để chuẩn hóa sao cho các $w_k$ cộng lại
+  bằng 1.
+\item $P_{\mathrm{priv}} = (1 - \rho_c) P_{\max}$: Tổng công suất của các luồng riêng, là phần còn lại sau khi
+  cấp $\rho_c P_{\max}$ cho luồng chung.
+\item $p_k$: Công suất thực tế cấp cho luồng riêng của UE$_k$, bằng trọng số $w_k$ nhân với
+  $P_{\mathrm{priv}}$.
+\item \textbf{Ví dụ:} Với $a_p = [0,5;\ 0,2;\ 0,0;\ -0,3]$ thì $\exp(10\, a_p) \approx [148,4;\ 7,39;\ 1;\
+  0,05]$, tổng bằng $156,8$, nên $w \approx [0,946;\ 0,047;\ 0,006;\ 0,000]$.
+\item \textbf{Cơ sở vật lý:} Trong hàm Softmax thông thường ($\kappa = 1$), để tập trung công suất cho một người
+  dùng, mạng Actor phải đẩy đầu ra tiến tới vô cùng lớn làm nơ-ron bị bão hòa Tanh. Với $\kappa = 10$, hàm Softmax
+  trở nên rất nhạy: chỉ cần Actor tạo ra chênh lệch nhỏ, trọng số ưu tiên sẽ tăng lên gần 1 và các trọng số khác về gần 0. Điều này cho phép mạng nơ-ron dễ dàng tạo ra cấu hình phân bổ một luồng riêng chiếm ưu thế để hạn chế can nhiễu liên luồng trong hệ
+  SISO.
+\end{itemize}
+
+Hình~\ref{fig:ch3-do-sac} so sánh trọng số $w_k$ của bốn UE với cùng một đầu ra Actor
+$a_p = [0,5;\ 0,2;\ 0,0;\ -0,3]$ khi $\kappa$ bằng $1$, $5$ và $10$. Với $\kappa = 1$ các trọng số chênh nhau ít
+(từ $0,358$ xuống $0,161$); với $\kappa = 10$, UE1 nhận $0,946$ tổng công suất riêng và ba UE còn lại gần bằng
+$0$.
+
+\input{floats/fig-ch3-do-sac}
+\FloatBarrier
+
+
+\subsection{Giải mã tỷ lệ phân bổ tốc độ chung}
+\label{ssec:giai-ma-ty-le-toc-do}
+
+Quỹ tốc độ chung $R_c$ được chia sẻ cho $K$ người dùng theo véc-tơ tỷ lệ $\boldsymbol{\eta}$ trên đơn hình xác
+suất $\Delta_K$ bằng phép chiếu Euclid trực giao~\cite{Duchi2008Projection}:
+\begin{equation}
+\boldsymbol{\eta} = \Pi_{\Delta_K}\!\left(\frac{a_\eta + 1}{2}\right).
+\label{eq:eta}
+\end{equation}
+Trong đó:
+\begin{itemize}
+\item $a_\eta \in [-1, 1]^K$: Khối hành động phân bổ tốc độ chung; $\frac{a_\eta + 1}{2}$ đưa từng phần tử về
+  $[0, 1]$.
+\item $\Delta_K$: Đơn hình $K$ chiều, tức tập các véc-tơ không âm có tổng bằng 1.
+\item $\Pi_{\Delta_K}(\cdot)$: Phép chiếu lên đơn hình, tìm véc-tơ phân bổ hợp lệ gần nhất với véc-tơ đầu vào.
+\item $\boldsymbol{\eta}$: Véc-tơ tỷ lệ phân bổ tốc độ chung sau khi chiếu.
+\end{itemize}
+Cơ chế này bảo đảm toàn bộ tốc độ luồng chung được chia hết cho các UE.
+
+\subsection{Giải mã hệ số chia năng lượng STAR--RIS}
+\label{ssec:giai-ma-beta}
+
+Tỷ lệ phân chia năng lượng truyền qua và phản xạ trên từng phần tử STAR--RIS thứ $n$ được tính bằng:
+\begin{equation}
+\beta^T_n = \frac{a_{\beta,n} + 1}{2}, \qquad \beta^R_n = 1 - \beta^T_n = \frac{1 - a_{\beta,n}}{2}.
+\label{eq:beta}
+\end{equation}
+Trong đó $a_{\beta,n} \in [-1, 1]$ là phần tử thứ $n$ của khối hành động chia năng lượng; $\beta^T_n$ và
+$\beta^R_n$ là tỷ lệ năng lượng phía truyền và phía phản xạ của phần tử $n$. Ràng buộc bảo toàn năng lượng thụ
+động $\beta^T_n + \beta^R_n = 1$ luôn được bảo đảm.
+
+\subsection{Pha tham chiếu giải tích và học hiệu chỉnh thích nghi}
+\label{ssec:giai-ma-pha}
+
+Thay vì bắt mạng nơ-ron tự dò tìm góc pha trong toàn bộ vòng tròn lượng giác, bộ giải mã tính toán pha tham chiếu
+giải tích:
+\begin{equation}
+z_n = \sum_{k=1}^{K} w_k\, h^{*}_{r,k,n}\, g_n \quad \Longrightarrow \quad \bar{\theta}_n = -\angle z_n .
+\label{eq:theta-ref}
+\end{equation}
+Mạng Actor chỉ cần học thêm hai góc lệch tinh chỉnh nhỏ trong phạm vi $[-45^\circ, +45^\circ]$:
+\begin{equation}
+\theta^T_n = \mathrm{wrap}\!\left(\bar{\theta}_n + 0,25\pi\, a_{\theta^T\!,n}\right), \qquad
+\theta^R_n = \mathrm{wrap}\!\left(\bar{\theta}_n + 0,25\pi\, a_{\theta^R\!,n}\right).
+\label{eq:theta-TR}
+\end{equation}
+Trong đó:
+\begin{itemize}
+\item $z_n$: Tổng phức có trọng số tại phần tử $n$, dùng để tạo pha tham chiếu.
+\item $w_k$: Trọng số công suất riêng từ~\eqref{eq:softmax}; UE được ưu tiên công suất cũng được ưu tiên căn
+  pha.
+\item $h^{*}_{r,k,n}\, g_n$: Kênh ghép tầng từ BS qua phần tử $n$ đến UE$_k$.
+\item $\angle z_n$: Góc pha của số phức $z_n$.
+\item $\bar{\theta}_n = -\angle z_n$: Pha tham chiếu tại phần tử $n$, là pha căn chỉnh ban đầu tính từ kênh.
+\item $a_{\theta^T\!,n}$, $a_{\theta^R\!,n} \in [-1, 1]$: Phần hiệu chỉnh pha do Actor học cho phía truyền và
+  phía phản xạ.
+\item $0,25\pi$: Biên độ hiệu chỉnh tối đa, tương ứng $\pm 45^\circ$.
+\item $\mathrm{wrap}(\cdot)$: Hàm đưa góc pha về miền $[-\pi, \pi)$.
+\end{itemize}
+Công thức giải tích đảm nhận phần căn pha thô, trong khi mạng DRL đảm nhận phần tinh chỉnh thích nghi còn lại
+theo trạng thái kênh cụ thể. Pha tham chiếu gộp chỉ làm các tổng $z_n$ cùng hướng; kênh của từng UE riêng lẻ không
+nhất thiết được căn pha. 
+
+Hình~\ref{fig:ch3-bo-giai-ma} tóm tắt năm khối của bộ giải mã. Véc-tơ hành động $a$ được tách thành sáu phần:
+$a_c$ qua ánh xạ tuyến tính thành $p_c$; $a_p$ qua Softmax độ sắc $\kappa = 10$ thành các $p_k$; $a_\eta$ qua
+phép chiếu lên đơn hình thành $\boldsymbol{\eta}$; $a_\beta$ qua ánh xạ tuyến tính thành $\beta^T_n$ và
+$\beta^R_n$; $a_{\theta^T}$ và $a_{\theta^R}$ cộng với pha tham chiếu $\bar{\theta}_n$ thành $\theta^T_n$ và
+$\theta^R_n$.
+
+\input{floats/fig-ch3-bo-giai-ma}
+\FloatBarrier
+
+
+\section{Hàm phần thưởng huấn luyện và cơ chế phạt QoS thích nghi}
+\label{ssec:phan-thuong-huan-luyen}
+
+Hàm phần thưởng huấn luyện được thiết lập với hệ số phạt thích nghi $\lambda_t$:
+\begin{equation}
+r_t = R_{\mathrm{sum}} - \lambda_t V - 8 V_2 .
+\label{eq:phan-thuong-huan-luyen}
+\end{equation}
+Hệ số $\lambda_t$ được khởi tạo bằng $8,0$ và được điều chỉnh định kỳ sau mỗi chu kỳ $1.000$ bước theo mức vi phạm trung bình
+trượt:
+\begin{equation}
+\hat{V}_t = 0,95\, \hat{V}_{t-1} + 0,05\, V_t ,
+\label{eq:ema}
+\end{equation}
+\begin{equation}
+\lambda_{t+1} = \mathrm{clip}\big(\lambda_t + 20\,(\hat{V}_t - 0,001),\ 4,0,\ 64,0\big).
+\label{eq:cap-nhat-lambda}
+\end{equation}
+Trong đó:
+\begin{itemize}
+\item $r_t$: Phần thưởng huấn luyện ở bước $t$; $R_{\mathrm{sum}}$: Tổng tốc độ hệ thống.
+\item $V$, $V_2$: Tổng độ thiếu hụt tốc độ tuyến tính và tổng bình phương độ thiếu hụt
+  theo~\eqref{eq:vi-pham}; hệ số $8$ trước $V_2$ là mức phạt cố định.
+\item $\lambda_t$: Hệ số phạt QoS ở bước $t$, điều chỉnh mức ưu tiên đáp ứng QoS.
+\item $V_t$: Tổng độ thiếu hụt tốc độ ở bước $t$; $\hat{V}_t$: Mức vi phạm QoS đã làm trơn bằng trung bình
+  trượt hàm mũ (Exponential Moving Average, EMA).
+\item $0,95$: Hệ số ghi nhớ của EMA, quyết định mức ảnh hưởng của vi phạm cũ; $0,05 = 1 - 0,95$.
+\item $20$: Tốc độ cập nhật $\lambda$; $0,001$: Mức vi phạm mục tiêu.
+\item $\mathrm{clip}(\cdot, 4,0, 64,0)$: Phép cắt giới hạn, giữ $\lambda$ trong khoảng $[4, 64]$.
+\end{itemize}
+
+Cơ chế thích nghi này tự động tạo áp lực phạt nặng khi mạng còn để người dùng vi phạm QoS, và tự động nới lỏng áp
+lực khi hệ thống đã đạt chuẩn ổn định để mạng nơ-ron tập trung tối ưu hóa tổng tốc độ. Lưu ý rằng bộ nhớ phát
+lại lưu phần thưởng đã tính với $\lambda_t$ tại thời điểm thu mẫu và không tính lại theo $\lambda$ hiện tại, nên
+mục tiêu học của DDPG và TD3 không hoàn toàn dừng.
+
+\section{Kiến trúc mạng nơ-ron và các thuật toán DRL khảo sát}
+\label{sec:kien-truc-mang}
+
+Cả ba thuật toán DDPG, TD3 và PPO đều được xây dựng trên cùng một cấu trúc mạng perceptron đa lớp (Multilayer Perceptron, MLP) gồm 2 lớp ẩn, mỗi lớp gồm $256$
+nơ-ron với chuẩn hóa theo lớp (Layer Normalization, LayerNorm)~\cite{Ba2016LayerNorm} và hàm kích hoạt tuyến
+tính chỉnh lưu (Rectified Linear Unit, ReLU). Lớp ngõ ra của Actor DDPG và TD3 được khởi tạo với trọng số cực nhỏ trong
+đoạn $[-3 \cdot 10^{-3}, 3 \cdot 10^{-3}]$ để đảm bảo trạng thái xuất phát ban đầu có ý nghĩa vật lý an toàn.
+Nguyên lý của ba thuật toán đã nêu ở Mục~\ref{sec:drl}; PPO dùng biên cắt $\epsilon = 0,20$, đoạn thu thập
+$2.048$ bước và ước lượng ưu thế tổng quát (Generalized Advantage Estimation, GAE) với
+$\lambda_{\mathrm{GAE}} = 0,95$~\cite{Schulman2016GAE}.
+
+Hình~\ref{fig:ch3-kien-truc-mang} trình bày kiến trúc của Actor và Critic. Mỗi lớp kết nối đầy đủ (Fully
+Connected, FC) $256$ nơ-ron tổ hợp tuyến tính toàn bộ đầu vào để trích xuất đặc trưng của trạng thái kênh. Lớp
+chuẩn hóa theo lớp (ký hiệu LN trong hình) đưa đầu ra của lớp FC về cùng thang giá trị, giúp gradient ổn định.
+Hàm ReLU tạo tính phi tuyến để mạng biểu diễn được quan hệ phức tạp giữa kênh và hành động. Ở Actor của DDPG và
+TD3, lớp FC cuối cho ra $d_a$ giá trị và hàm Tanh nén chúng về $[-1, 1]$ để khớp với đầu vào của bộ giải mã. Ở
+Actor của PPO, lớp FC cuối cho ra giá trị trung bình $\mu(s)$; hành động được lấy mẫu từ phân bố chuẩn
+$\mathcal{N}(\mu, \sigma^2)$ rồi qua Tanh. Ở Critic, lớp FC cuối chỉ có một nơ-ron, cho ra giá trị $Q(s, a)$
+với DDPG và TD3 hoặc $V(s)$ với PPO.
+
+\input{floats/fig-ch3-kien-truc-mang}
+\FloatBarrier
+
+
+\section{Các phương pháp đối chiếu tối ưu truyền thống}
+\label{sec:doi-chieu-ao}
+
+Để đánh giá khách quan về chất lượng nghiệm và độ trễ tính toán, luận văn xây dựng ba phương pháp đối chiếu cổ
+điển dựa trên tối ưu hóa số: AnalyticalRIS, AO--SCA và AO--Grid. Khác với nhóm DRL hoạt động trên miền hành động
+đã thu hẹp, các phương pháp tối ưu truyền thống tìm kiếm trực tiếp trên miền biến vật lý (AO--Grid trên các mức
+lưới rời rạc) nhằm tối đa hóa hàm mục tiêu trực tiếp:
+\begin{equation}
+r_{\mathrm{env}} = R_{\mathrm{sum}} - 8V - 8V_2 .
+\label{eq:phan-thuong-moi-truong}
+\end{equation}
+Trong đó $r_{\mathrm{env}}$ là phần thưởng môi trường, đánh giá một cấu hình theo tổng tốc độ trừ phạt QoS với
+hệ số cố định $8$ cho cả $V$ và $V_2$; khác với $r_t$ ở~\eqref{eq:phan-thuong-huan-luyen}, hệ số phạt ở đây
+không thay đổi. Bảng~\ref{tab:ch3-so-sanh-ao} so sánh nguyên lý tìm nghiệm, miền tìm kiếm, khả năng tắt luồng
+riêng, chi phí tính toán và tính chất hội tụ của ba phương pháp.
+
+
+\begin{table}[htbp]
+\centering
+\caption{So sánh cơ chế vận hành của ba phương pháp tối ưu truyền thống}
+\label{tab:ch3-so-sanh-ao}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Đặc tính} & \textbf{AnalyticalRIS} & \textbf{AO--SCA} & \textbf{AO--Grid} \\
+\midrule
+Nguyên lý tìm nghiệm & Giải tích đóng một bước & Tối ưu luân phiên theo gradient sai phân có chiếu (bậc nhất, không
+phải SCA kinh điển) & Tối ưu luân phiên quét lưới rời rạc \\
+Miền tìm kiếm & Điểm cố định vật lý & Toàn bộ miền vật lý liên tục & Các mốc lưới trên miền vật lý
+($\beta^T_n \in [0,05;\,0,95]$) \\
+Khả năng tắt luồng riêng & Không (chia đều $0,20$) & Có thể (chuyển hết $\delta = x_i$) & Có (nhờ mức $0$
+tuyệt đối trên lưới) \\
+Chi phí tính toán & Một lần tính, độ phức tạp $O(NK)$ & Tăng theo $N$: mỗi vòng cần hai
+lần đánh giá $r_{\mathrm{env}}$ cho từng biến trong $3N$ biến STAR--RIS & Tăng theo $N$: mỗi tọa độ trong $3N$
+tọa độ STAR--RIS được thử trên toàn bộ mức lưới, lặp cho hai lượt quét \\
+Tính chất hội tụ & Không lặp & Dừng theo ngưỡng thay đổi tương đối; không có bảo đảm hội tụ về điểm
+Karush--Kuhn--Tucker (KKT) do hàm mục tiêu không trơn & Dừng sau tối đa hai vòng mỗi lượt; nghiệm phụ thuộc độ
+mịn của lưới \\
+\bottomrule
+\end{tabularx}
+\tablesource{Tác giả tổng hợp từ mã nguồn (2026)}
+\end{table}
+\FloatBarrier
+
+
+\subsection{Thuật toán căn pha giải tích (AnalyticalRIS)}
+\label{ssec:analytical-ris}
+
+AnalyticalRIS tính toán trực tiếp nghiệm phân bổ tài nguyên chỉ qua đúng một bước bằng công thức đóng, không sử
+dụng vòng lặp. Cụ thể: chia đều công suất phát $p_c = p_k = 0,20$; chia đều tốc độ chung $\eta_k = 0,25$; chia đều
+năng lượng STAR--RIS $\beta^T_n = \beta^R_n = 0,50$; và căn pha ngược giải tích theo kênh tổng gộp
+$\theta^T_n = \theta^R_n = -\angle\big(\sum_k h^{*}_{r,k,n} g_n\big)$.
+
+Hình~\ref{fig:ch3-analyticalris} mô tả cơ chế của AnalyticalRIS và Thuật toán~\ref{alg:analyticalris} trình bày
+các bước tương ứng. Từ CSI đầu vào, ba bước đầu áp dụng quy tắc cố định: chia đều công suất cho $K + 1$ luồng,
+chia đều tốc độ chung cho $K$ UE và chia đôi năng lượng tại mỗi phần tử. Bước thứ tư tính pha trực tiếp từ CSI
+bằng công thức đóng. Nghiệm thu được dùng làm đối chứng và làm điểm khởi đầu cho AO--SCA và AO--Grid.
+
+\input{floats/fig-ch3-analyticalris}
+
+
+\begin{algorithm}[H]
+\caption{Phân bổ tài nguyên bằng căn pha giải tích (AnalyticalRIS)}
+\label{alg:analyticalris}
+\begin{algorithmic}[1]
+\Require CSI gồm kênh trực tiếp $h_{d,k}$ (vô hướng) và các véc-tơ kênh $\mathbf{g}$, $\mathbf{h}_{r,k}$; công suất $P_{\max}$, số phần tử $N$,
+  số người dùng $K = 4$
+\Ensure Các véc-tơ cấu hình tài nguyên $\mathbf{p}$, $\boldsymbol{\eta}$, $\boldsymbol{\beta}^T$,
+  $\boldsymbol{\theta}^T$, $\boldsymbol{\theta}^R$ và tổng tốc độ $R_{\mathrm{sum}}$
+\State \textbf{Bước 1:} Chia đều công suất phát: $p_c = P_{\max}/(K+1) = 0,20$; $p_k = 0,20$ với mọi
+  $k \in \{1, 2, 3, 4\}$.
+\State \textbf{Bước 2:} Chia đều tỷ lệ tốc độ chung: $\eta_k = 1/K = 0,25$ với mọi $k$.
+\State \textbf{Bước 3:} Chia đều năng lượng STAR--RIS: $\beta^T_n = \beta^R_n = 0,50$ với mọi phần tử
+  $n \in \{1, \dots, N\}$.
+\State \textbf{Bước 4:} Căn pha ngược giải tích: với từng phần tử $n$, tính $z_n = \sum_{k=1}^{K} h^{*}_{r,k,n}
+  g_n$, cài đặt $\theta^T_n = \theta^R_n = -\angle z_n$.
+\State \textbf{Bước 5:} Đánh giá hiệu năng: tính kênh hiệu dụng $h^{\mathrm{eff}}_k$, tỷ số SINR, tốc độ $R_k$,
+  độ vi phạm QoS và tổng tốc độ $R_{\mathrm{sum}}$. Trả về kết quả.
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Ý nghĩa thực tiễn:} AnalyticalRIS có độ phức tạp tính toán nhỏ nhất $O(NK)$ nên độ trễ thực thi rất
+thấp. Nghiệm này được dùng làm điểm xuất phát ban đầu cho AO--SCA và AO--Grid.
+\FloatBarrier
+
+
+\subsection{Thuật toán tối ưu luân phiên với cập nhật lân cận (AO--SCA)}
+\label{ssec:ao-sca}
+
+AO--SCA khởi tạo từ nghiệm của AnalyticalRIS, sau đó tối ưu hóa luân phiên qua ba khối biến: khối công suất phát
+$\mathbf{p}$, khối phân bổ tốc độ chung $\boldsymbol{\eta}$, và khối tham số STAR--RIS $(\boldsymbol{\beta}^T,
+\boldsymbol{\theta}^T, \boldsymbol{\theta}^R)$. Hai khối đơn hình được cập nhật bằng cơ chế chuyển khối khả thi,
+trong khi khối STAR--RIS được cập nhật bằng sai phân hữu hạn trung tâm và tìm kiếm quay lui. Như đã nêu ở
+Mục~\ref{ssec:sca}, biến thể này không dựng bài toán lồi xấp xỉ ở mỗi bước; tên AO--SCA được giữ theo mã nguồn
+và cần hiểu là bộ giải bậc nhất theo khối.
+
+Hình~\ref{fig:ch3-aosca} mô tả một vòng lặp của AO--SCA và Thuật toán~\ref{alg:ao-sca} trình bày chi tiết. Mỗi
+vòng cập nhật lần lượt ba khối $\mathbf{p}$, $\boldsymbol{\eta}$ và $(\boldsymbol{\beta}^T,
+\boldsymbol{\theta}^T, \boldsymbol{\theta}^R)$; khối đang cập nhật được tô đậm còn hai khối kia giữ cố định. Hai
+khối đầu chuyển một lượng $\delta$ giữa hai thành phần để giữ nguyên tổng; khối STAR--RIS dò hướng bằng sai phân
+hữu hạn rồi đi một bước lân cận. Cuối mỗi vòng, thuật toán kiểm tra điều kiện dừng.
+
+\input{floats/fig-ch3-aosca}
+
+
+\begin{algorithm}[H]
+\caption{Tối ưu luân phiên với cập nhật lân cận (AO--SCA)}
+\label{alg:ao-sca}
+\begin{algorithmic}[1]
+\Require Trạng thái kênh CSI, số vòng lặp tối đa $I_{\max} = 80$, ngưỡng hội tụ $10^{-4}$, bước sai phân
+  $\epsilon = 10^{-3}$
+\Ensure Cấu hình tài nguyên tối ưu cục bộ $\{\mathbf{p}^\star, \boldsymbol{\eta}^\star, \boldsymbol{\beta}^\star,
+  \boldsymbol{\theta}^\star\}$
+\State \textbf{Bước 1:} Khởi tạo nghiệm ban đầu từ AnalyticalRIS. Đánh giá hàm mục tiêu
+  $J^{(0)} = r_{\mathrm{env}}(\mathbf{p}^{(0)}, \boldsymbol{\eta}^{(0)}, \boldsymbol{\beta}^{(0)},
+  \boldsymbol{\theta}^{(0)})$. Đặt $i = 0$.
+\State \textbf{Bước 2:} Khối công suất phát $\mathbf{p}$: cố định khối $\boldsymbol{\eta}$ và STAR--RIS. Với mọi
+  cặp $(j, m)$, ước lượng độ dốc cải thiện theo hướng rút $\delta$ từ $p_j$ bù sang $p_m$. Chọn cặp có độ dốc tăng
+  mạnh nhất, dò bước chuyển tối ưu trên tập thử nghiệm (kể cả chuyển hết $\delta = p_j$) để cập nhật
+  $\mathbf{p}^{(i+1)}$.
+\State \textbf{Bước 3:} Khối tỷ lệ tốc độ $\boldsymbol{\eta}$: cố định khối $\mathbf{p}$ và STAR--RIS. Thực hiện
+  chuyển khối khả thi tương tự Bước 2 trên đơn hình xác suất $\Delta_K$ để cập nhật $\boldsymbol{\eta}^{(i+1)}$.
+\State \textbf{Bước 4:} Khối tham số STAR--RIS: cố định $\mathbf{p}^{(i+1)}$ và $\boldsymbol{\eta}^{(i+1)}$. Ước
+  lượng đạo hàm riêng theo từng biến của $3N$ tham số bằng sai phân trung tâm
+  $[r_{\mathrm{env}}(x + \epsilon) - r_{\mathrm{env}}(x - \epsilon)]/(2\epsilon)$. Xác định hướng dốc tổng hợp và
+  đi một bước lân cận cho toàn khối; nếu $r_{\mathrm{env}}$ giảm, nhân đôi hệ số lân cận (tối đa 16 lần) để thu
+  nhỏ bước (quay lui).
+\State \textbf{Bước 5:} Tinh chỉnh lại hai khối đơn hình và đo khoảng cách tới điều kiện dừng của chúng.
+\State \textbf{Bước 6:} Kiểm tra hội tụ: đánh giá $J^{(i+1)}$. Nếu
+  $|J^{(i+1)} - J^{(i)}|/\max(1, |J^{(i)}|) < 10^{-4}$ \textbf{và} hai khối đơn hình đã dừng, hoặc chạm
+  $I_{\max}$, thì dừng; ngược lại tăng $i = i + 1$ và quay lại Bước 2.
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Ý nghĩa thực tiễn:} AO--SCA đảm bảo nghiêm ngặt tính khả thi ở từng bước lặp. Tuy nhiên, việc đánh giá
+hàm $r_{\mathrm{env}}$ hai lần cho từng biến của $3N$ phần tử khiến số lần tính toán tăng nhanh khi $N$ tăng và
+độ trễ tăng theo. Do hàm mục tiêu không trơn, AO--SCA không có bảo đảm hội tụ về điểm KKT.
+\FloatBarrier
+
+
+\subsection{Thuật toán tối ưu luân phiên tìm kiếm theo lưới rời rạc (AO--Grid)}
+\label{ssec:ch3-ao-grid}
+
+AO--Grid giảm nguy cơ mắc kẹt tại cực trị địa phương của việc dò dốc nhỏ bằng cách thử nghiệm trên các mốc lưới
+rời rạc có bước nhảy lớn và thực hiện quét hai chiều độc lập (Thuận: $1 \to N$ và Nghịch: $N \to 1$). Đặc biệt,
+lưới công suất có chứa mức $0$ tuyệt đối, cho phép thuật toán đưa ra quyết định tắt hẳn các luồng riêng gây nhiễu
+mạnh trong hệ SISO.
+
+Thuật toán~\ref{alg:ao-grid} trình bày chi tiết các bước.
+
+\input{floats/fig-ch3-aogrid}
+
+\begin{algorithm}[H]
+\caption{Tối ưu luân phiên tìm kiếm theo lưới (AO--Grid)}
+\label{alg:ao-grid}
+\begin{algorithmic}[1]
+\Require Trạng thái kênh CSI, số vòng lặp tối đa $I_{\max} = 2$ mỗi lượt, lưới công suất và tỷ lệ tốc độ
+  $G_{\mathrm{power}} = \{0;\ 0,05;\ 0,175;\ \dots;\ 0,80\}$ (8 mức), lưới năng lượng $G_\beta$ (5 mức trong
+  $[0,05;\ 0,95]$), lưới góc pha $G_\theta$ (8 mức trong $[-\pi, \pi)$)
+\Ensure Cấu hình tài nguyên $\{\mathbf{p}^\star, \boldsymbol{\eta}^\star, \boldsymbol{\beta}^\star,
+  \boldsymbol{\theta}^\star\}$
+\State \textbf{Bước 1:} Khởi tạo quy trình chạy hai lượt độc lập từ nghiệm AnalyticalRIS: Lượt 1 (chiều thuận
+  $1 \to N$) và Lượt 2 (chiều nghịch $N \to 1$).
+\State \textbf{Bước 2:} Quét lưới công suất phát: thử từng thành phần $p_c, p_k$ lần lượt bằng các mức lưới
+  $v \in G_{\mathrm{power}} \cdot P_{\max}$, tự động co giãn phần còn lại theo tỷ lệ để giữ tổng, chọn bước cải
+  thiện $r_{\mathrm{env}}$ tốt nhất; lặp tối đa $K + 1$ bước.
+\State \textbf{Bước 3:} Quét lưới tỷ lệ tốc độ $\boldsymbol{\eta}$: thử từng thành phần $\eta_k$ trên lưới, tái
+  phân bổ phần dư trên đơn hình xác suất, chọn mức tối đa hóa $r_{\mathrm{env}}$; lặp tối đa $K$ bước.
+\State \textbf{Bước 4:} Quét lưới tham số STAR--RIS theo khối: lần lượt quét $\beta^T_n$ qua 5 mức của $G_\beta$
+  cho mọi $n$, rồi $\theta^T_n$, rồi $\theta^R_n$ qua 8 mức của $G_\theta$, theo thứ tự phần tử của lượt chạy;
+  mỗi tọa độ chọn ngay mức mang lại $r_{\mathrm{env}}$ cao nhất.
+\State \textbf{Bước 5:} Lặp lại tối đa 2 vòng, dừng sớm khi thay đổi tương đối nhỏ hơn $10^{-4}$. Lưu nghiệm của
+  Lượt 1 và Lượt 2.
+\State \textbf{Bước 6:} Chọn lọc nghiệm hai chiều: so sánh nghiệm của hai lượt, ưu tiên phương án đạt QoS cho mọi
+  UE; nếu cùng trạng thái QoS thì chọn phương án có tổng tốc độ $R_{\mathrm{sum}}$ cao hơn.
+\end{algorithmic}
+\end{algorithm}
+
+Hình~\ref{fig:ch3-aogrid} mô tả cơ chế của AO--Grid. Cấu
+trúc ba khối giống AO--SCA, nhưng mỗi thành phần được thử trên các mức lưới rời rạc: 8 mức cho công suất và tỷ
+lệ tốc độ (có mức $0$), 5 mức cho $\beta^T_n$ và 8 mức cho pha. Thuật toán chạy hai lần theo thứ tự phần tử
+thuận và nghịch rồi chọn nghiệm tốt hơn.
+
+
+
+
+
+\textbf{Ý nghĩa thực tiễn:} Nhờ lưới công suất có mức $0$ tuyệt đối, AO--Grid có thể tắt hẳn các luồng riêng gây
+nhiễu nội bộ. Tuy nhiên khối lượng tính toán vẫn lớn vì mỗi tọa độ phải được thử trên toàn bộ mức lưới.
+\FloatBarrier
+
+
+\section{Giao thức dữ liệu và quy trình huấn luyện, đánh giá}
+\label{sec:giao-thuc-du-lieu}
+
+\subsection{Ngân hàng kịch bản kênh (ScenarioBank)}
+\label{ssec:ngan-hang}
+
+Để tránh rò rỉ dữ liệu và đảm bảo tính tái lập, luận văn xây dựng cấu trúc Ngân hàng kịch bản kênh
+(ScenarioBank). Đối với mỗi kích thước $N \in \{16, 32, 64, 96, 128\}$, ba ngân hàng kịch bản kênh độc lập hoàn
+toàn được tạo ra trước khi tiến hành thực nghiệm:
+\begin{itemize}
+\item \textbf{Ngân hàng huấn luyện ($10.000$ mẫu CSI):} Môi trường tương tác để các tác tử DRL khám phá và cập
+  nhật trọng số mạng.
+\item \textbf{Ngân hàng xác thực ($1.000$ mẫu CSI):} Dùng để đánh giá định kỳ sau mỗi $5.000$ bước huấn luyện
+  (với PPO là cuối đoạn $2.048$ bước đầu tiên vượt mỗi mốc này) nhằm lựa chọn điểm lưu mô hình tốt nhất.
+\item \textbf{Ngân hàng kiểm thử ($1.000$ mẫu CSI):} Được khóa cố định bằng mã băm SHA--256 và chỉ mở ra duy nhất
+  một lần ở bước đánh giá cuối cùng cho cả sáu phương pháp.
+\end{itemize}
+
+\subsection{Quy trình huấn luyện tổng quát của nhóm DRL}
+\label{ssec:chon-diem-luu}
+
+Mỗi thuật toán DRL (TD3, DDPG, PPO) được huấn luyện độc lập với 5 hạt giống ngẫu nhiên (0, 1, 2, 3, 4) cho
+từng kích thước $N$, với ngân sách cố định là $100.000$ bước tương tác. Quy trình huấn luyện khép kín được mô tả
+trong Thuật toán~\ref{alg:huan-luyen-drl}; cấu hình chi tiết ở Bảng~\ref{tab:ch3-cau-hinh}.
+
+
+Hình~\ref{fig:ch3-quy-trinh} tóm tắt quy trình. Ba ngân hàng kênh được tạo và khóa trước; tác tử DRL huấn luyện
+$100.000$ tương tác, được xác thực định kỳ mỗi $5.000$ bước để chọn điểm lưu, trong khi bộ điều khiển phạt cập
+nhật $\lambda_t$ mỗi $1.000$ bước. Mô hình đã chọn và ba phương pháp tối ưu truyền thống sau đó được đánh giá
+trên cùng $1.000$ kịch bản kiểm thử.
+
+\input{floats/fig-ch3-quy-trinh}
+
+
+\begin{algorithm}[htbp]
+\caption{Quy trình huấn luyện tổng quát nhóm DRL với bộ giải mã hành động}
+\label{alg:huan-luyen-drl}
+\begin{algorithmic}[1]
+\Require Ngân hàng huấn luyện ($10.000$ mẫu), ngân hàng xác thực ($1.000$ mẫu), số bước tối đa
+  $T_{\max} = 100.000$, chu kỳ xác thực $T_{\mathrm{val}} = 5.000$, chu kỳ phạt $T_\lambda = 1.000$
+\Ensure Điểm lưu mô hình Actor $\phi^\star$ được chọn theo tiêu chí QoS trên tập xác thực
+\State \textbf{Bước 1:} Khởi tạo trọng số Actor, Critic và mạng đích. Khởi tạo lớp ngõ ra Actor (DDPG, TD3) trong
+  đoạn $[-3 \cdot 10^{-3}, 3 \cdot 10^{-3}]$. Khởi tạo bộ nhớ phát lại (DDPG/TD3), hệ số $\lambda_0 = 8,0$, vi phạm
+  trượt $\hat{V}_0 = 0$.
+\State \textbf{Bước 2:} Vòng lặp huấn luyện ($t = 1 \to T_{\max}$): lấy mẫu kênh CSI ngẫu nhiên từ tập huấn luyện,
+  chuẩn hóa theo khối và cắt biên $[-8, 8]$ để thu véc-tơ trạng thái $s_t \in \mathbb{R}^{d_s}$.
+\State \textbf{Bước 3:} Sinh hành động chuẩn hóa $a_t \in [-1, 1]^{d_a}$ từ Actor (cộng nhiễu khám phá suy giảm dần
+  với DDPG/TD3 hoặc lấy mẫu phân phối với PPO).
+\State \textbf{Bước 4:} Giải mã hành động vật lý qua bộ giải mã: công suất chung $p_c$ ($\rho_c \in [0,70; 0,99]$),
+  công suất riêng $p_k$ (Softmax độ sắc $\kappa = 10$), tỷ lệ tốc độ $\boldsymbol{\eta}$ (chiếu Euclid đơn hình),
+  năng lượng STAR--RIS $\boldsymbol{\beta}$ và góc dịch pha $\boldsymbol{\theta}$ (pha tham chiếu giải tích + góc
+  lệch học được).
+\State \textbf{Bước 5:} Thực thi trên môi trường mạng: tính kênh hiệu dụng $h^{\mathrm{eff}}_k$, SINR, tốc độ
+  $R_k$, độ vi phạm QoS $(V, V_2)$, tổng tốc độ $R_{\mathrm{sum}}$ và phần thưởng
+  $r_t = R_{\mathrm{sum}} - \lambda_t V - 8V_2$. Lưu chuyển trạng thái vào bộ nhớ.
+\State \textbf{Bước 6:} Cập nhật mạng nơ-ron theo thuật toán tương ứng: DDPG/TD3 lấy mẫu một lô nhỏ từ bộ nhớ
+  phát lại để cập nhật Critic và Actor, rồi cập nhật mềm các mạng đích; PPO cập nhật ở cuối mỗi đoạn $2.048$ bước.
+\State \textbf{Bước 7:} Cập nhật phạt thích nghi: $\hat{V}_t = 0,95\hat{V}_{t-1} + 0,05 V_t$. Định kỳ mỗi $1.000$
+  bước, điều chỉnh $\lambda_{t+1} = \mathrm{clip}(\lambda_t + 20(\hat{V}_t - 0,001),\ 4,0,\ 64,0)$.
+\State \textbf{Bước 8:} Xác thực định kỳ: tắt nhiễu khám phá, chạy mạng Actor trên toàn bộ $1.000$ kịch bản xác
+  thực. Nếu mô hình thỏa mãn đồng thời bộ ba tiêu chí cứng QoS ($\mathrm{QoS}_{\mathrm{user}} \ge 99\%$,
+  $\mathrm{QoS}_{\mathrm{all}} \ge 95\%$, $\hat{V}_{\mathrm{val}} \le 0,02$ bit/s/Hz) và có $R_{\mathrm{sum}}$ cao hơn giá trị tốt nhất trước đó thì cập nhật $\phi^\star = \phi$. Nếu chưa có điểm lưu nào đạt ngưỡng, ưu tiên điểm có tổng khoảng
+  cách chuẩn hóa tới ba ngưỡng nhỏ nhất.
+\State \textbf{Bước 9:} Kết thúc: trả về điểm lưu mô hình tối ưu nhất $\phi^\star$.
+\end{algorithmic}
+\end{algorithm}
+
+\input{floats/tab-ch3-cau-hinh}
+\FloatBarrier
+
+Ở mỗi bước, môi trường rút một kịch bản kênh mới độc lập từ ngân hàng huấn luyện, nên trạng thái kế tiếp không
+phụ thuộc hành động vừa thực hiện và bài toán tương đương một bài toán bandit theo ngữ cảnh. Luận văn vẫn dùng
+giai đoạn $32$ bước và hệ số chiết khấu $\gamma = 0{,}99$ theo cấu hình chuẩn của TD3 để giữ đúng thuật toán gốc
+cho cả ba phương pháp; với cấu trúc này, $\gamma = 0$ là lựa chọn gọn hơn và được ghi nhận ở
+Mục~\ref{sec:han-che}.
+
+\textbf{Ý nghĩa thực tiễn:} Bộ giải mã đưa sẵn tri thức vật lý vào tác tử, giúp hành động sinh ra luôn khả thi miền. Cơ chế lọc điểm lưu theo tiêu chí QoS hạn chế việc chọn mô hình đạt tổng tốc độ cao bằng cách hy sinh người dùng
+kênh yếu, dù QoS vẫn là ràng buộc mềm nên không có bảo đảm cứng. Trong thực nghiệm, quy tắc dự phòng chỉ được dùng
+cho ba hạt giống của PPO tại $N = 16$.
+
+
+\subsection{Nguyên tắc đánh giá kiểm thử ghép cặp}
+\label{ssec:kiem-thu-ghep-cap}
+
+Để so sánh công bằng, toàn bộ $1.000$ kịch bản trong Ngân hàng kiểm thử được khóa cố định. Cả sáu phương pháp
+(TD3, DDPG, PPO, AO--Grid, AO--SCA, AnalyticalRIS) đều phải giải quyết trên đúng cùng một kịch bản kênh đơn lẻ
+($i = 1, \dots, 1.000$). Cơ chế ghép cặp này loại bỏ biến thiên giữa kênh dễ và kênh khó khỏi phép so sánh, cho
+phép áp dụng các phép kiểm định thống kê ghép cặp (kiểm định $t$ ghép cặp và kiểm định dấu hạng Wilcoxon, với hiệu chỉnh Holm~\cite{Holm1979}) để kiểm tra ý nghĩa thống kê của chênh lệch giữa các giải thuật.
+
+% Cho trang này dài thêm 3 dòng để kết luận chương không để lại 3 dòng lẻ trên trang mới
+\enlargethispage{3\baselineskip}
+\section{Kết luận chương}
+\label{sec:ket-luan-ch3}
+
+Chương~\ref{chap:phuong-phap} đã xây dựng giải pháp DRL cho mạng SISO STAR--RIS hỗ trợ RSMA với trọng tâm là
+bộ giải mã hành động có cấu trúc vật lý dùng chung cho DDPG, TD3 và PPO, bảo đảm mọi hành động đều khả thi miền.
+Chương cũng trình bày hàm phần thưởng có hệ số phạt QoS thích nghi, ba phương pháp đối chiếu AnalyticalRIS,
+AO--SCA, AO--Grid và giao thức huấn luyện, xác thực, kiểm thử ghép cặp trên các ngân hàng kịch bản kênh đã khóa.
+Chương~\ref{chap:ket-qua} trình bày kết quả mô phỏng theo giao thức này.

@@ -1,0 +1,77 @@
+% =====================================================================
+%  LUẬN VĂN THẠC SĨ
+%  Tối ưu phân bổ tài nguyên sử dụng học tăng cường sâu
+%  trong mạng STAR-RIS hỗ trợ RSMA
+%
+%  Biên dịch:  xelatex main -> biber main -> xelatex main -> xelatex main
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+\PassOptionsToPackage{figuresright}{rotating}
+\usepackage{rotating}
+\usepackage{uththesis}
+\pgfplotsset{/pgf/number format/use comma} % dấu thập phân là dấu phẩy trên trục đồ thị
+\usepackage{placeins} % \FloatBarrier: giữ hình, bảng, thuật toán trong đúng mục
+\usepackage{tikz}
+\pgfplotsset{compat=1.18}
+\input{figures/tikz_defs}
+
+% Thông tin trang bìa
+\newcommand{\UniversityName}{TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI\\THÀNH PHỐ HỒ CHÍ MINH}
+\newcommand{\AuthorName}{NGUYỄN DUY THANH}
+\newcommand{\StudentID}{2480101831}
+\newcommand{\ClassName}{KM2402}
+\newcommand{\MajorName}{Khoa học máy tính}
+\newcommand{\MajorCode}{8480101}
+\newcommand{\ThesisTitle}{TỐI ƯU PHÂN BỔ TÀI NGUYÊN SỬ DỤNG HỌC TĂNG CƯỜNG SÂU TRONG MẠNG STAR-RIS HỖ TRỢ RSMA}
+\newcommand{\SupervisorOne}{TS. TRẦN THIÊN THANH}
+\newcommand{\SupervisorTwo}{TS. NGÔ HOÀNG TÚ}
+\newcommand{\CompletionPlace}{Thành phố Hồ Chí Minh}
+\newcommand{\CompletionYear}{2026}
+% Ngày ký Lời cam đoan: khi ký, thay \ldots bằng ngày và tháng thực tế, ví dụ
+% \newcommand{\CommitmentDate}{ngày 15 tháng 11 năm \CompletionYear}
+\newcommand{\CommitmentDate}{ngày \makebox[1.6cm]{\dotfill} tháng \makebox[1.6cm]{\dotfill} năm \CompletionYear}
+
+% Từ khóa tiếng Việt cho khối thuật toán
+\algrenewtext{EndIf}{\textbf{kết thúc nếu}}
+\algrenewtext{EndFor}{\textbf{kết thúc lặp}}
+\algrenewtext{EndWhile}{\textbf{kết thúc lặp}}
+
+\addbibresource{references.bib}
+
+\begin{document}
+\selectlanguage{vietnamese}
+\pagenumbering{gobble}
+\input{frontmatter}
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapters/mo-dau}
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{CHƯƠNG~}%
+  \protect\renewcommand{\protect\cftchapaftersnum}{.}%
+  \protect\setlength{\protect\cftchapnumwidth}{6.2em}}
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/ket-luan}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\begin{sloppypar}
+\printbibliography[title={TÀI LIỆU THAM KHẢO}]
+\end{sloppypar}
+
+\appendix
+\renewcommand{\chaptername}{PHỤ LỤC}
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{14}{17}\selectfont}
+  {PHỤ LỤC~\thechapter.}{0.6em}{\MakeUppercase}
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{PHỤ LỤC~}%
+  \protect\renewcommand{\protect\cftchapaftersnum}{.}%
+  \protect\setlength{\protect\cftchapnumwidth}{6.4em}}
+\input{appendices/appendices}
+
+\end{document}

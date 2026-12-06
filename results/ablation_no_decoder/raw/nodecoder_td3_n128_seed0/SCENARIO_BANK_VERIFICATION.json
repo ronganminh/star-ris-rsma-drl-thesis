@@ -1,0 +1,41 @@
+{
+  "audit": "PASS",
+  "created_at_utc": "2026-12-04T16:05:42.783864+00:00",
+  "git_commit": "af6ab66afec842446c8ef72ade94331429739131",
+  "generator": "star_ris_rsma.physics.generate_channel/v1",
+  "bank_origin": {
+    "mode": "verified_existing",
+    "repository": "Juliolayme/STAR_RIS_RSMA_TD3",
+    "workflow_run_id": 30422028560,
+    "artifact_id": 8712801218,
+    "artifact_name": "star-ris-six-method-canonical-evidence",
+    "url": "https://github.com/Juliolayme/STAR_RIS_RSMA_TD3/actions/runs/30422028560/artifacts/8712801218"
+  },
+  "banks": {
+    "128": {
+      "config": "configs/v3/pilot_v6_soft_anchor_n128.yaml",
+      "config_hash": "020c0ddd5873ee8e88db034df9d38a8b6cdc38f31cfbf3fc41880e4d4440315e",
+      "splits": {
+        "train": {
+          "path": "artifacts/scenario_banks/N128_train.npz",
+          "count": 10000,
+          "seed": 11001,
+          "checksum": "a0f0b0d1a0239987f88e5e37ca6f40a7ac1d9c87f90e44e07baf54f7d7ac7212"
+        },
+        "validation": {
+          "path": "artifacts/scenario_banks/N128_validation.npz",
+          "count": 1000,
+          "seed": 22001,
+          "checksum": "3310a8420a7846e9bd1aa2685ca55ffac88587e2fcd458f6258d997d9498e319"
+        },
+        "test": {
+          "path": "artifacts/scenario_banks/N128_test.npz",
+          "count": 1000,
+          "seed": 33001,
+          "checksum": "f4c80269e5fb3cf553900b2e82f235af875b7c2e33b4ff71ec5d85cc25eb2b4e"
+        }
+      },
+      "frozen_test_checksum_match": true
+    }
+  }
+}

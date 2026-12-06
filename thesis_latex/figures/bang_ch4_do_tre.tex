@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption[Độ trễ ra quyết định và số lần đánh giá hàm mục tiêu]{Độ trễ ra quyết định trên bộ xử lý trung tâm một luồng, giá trị trung vị (ms), và số lần đánh giá hàm mục tiêu của hai bộ giải lặp (trung vị trên $1.000$ kịch bản kiểm thử)}
+\label{tab:ch4-do-tre}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{\textbf{Độ trễ trung vị (ms)}} & \multicolumn{2}{c@{}}{\textbf{Số lần đánh giá hàm}} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-9}
+$N$ & \textbf{TD3} & \textbf{DDPG} & \textbf{PPO} & \textbf{AO--SCA} & \textbf{AO--Grid} & \textbf{AnalyticalRIS} & \textbf{AO--SCA} & \textbf{AO--Grid} \\
+\midrule
+$16$ & 0,3389 & 0,3435 & 0,5645 & 830,4545 & 188,5626 & 0,2031 & 8.108 & 1.954 \\
+$32$ & 0,3660 & 0,3652 & 0,5847 & 1.064,7201 & 320,0277 & 0,2094 & 10.507 & 3.298 \\
+$64$ & 0,3934 & 0,3930 & 0,6237 & 1.861,6429 & 579,2715 & 0,2209 & 16.085 & 5.986 \\
+$96$ & 0,4343 & 0,4328 & 0,6850 & 2.543,5247 & 881,0458 & 0,2230 & 22.245 & 8.674 \\
+$128$ & 0,4519 & 0,4459 & 0,7252 & 3.606,3791 & 1.204,7310 & 0,2349 & 29.042 & 11.362 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\linewidth}{\scriptsize Ghi chú: ba thuật toán DRL và AnalyticalRIS chỉ tính hàm tốc độ một lần cho mỗi kịch bản (để kiểm tra), nên số lần đánh giá hàm của chúng bằng $1$ và không ghi trong bảng. Với AO--SCA, số lần đánh giá hàm phân tán mạnh giữa các kịch bản (nhiều nhất $73.789$ lần ở $N = 128$).}
+\tablesource{Tác giả tổng hợp từ phép đo trên bộ xử lý trung tâm một luồng và dữ liệu thô của hai bộ giải lặp (2026)}
+\end{table}

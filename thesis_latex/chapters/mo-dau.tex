@@ -1,0 +1,129 @@
+\chapter*{MỞ ĐẦU}
+\addcontentsline{toc}{chapter}{MỞ ĐẦU}
+\markboth{MỞ ĐẦU}{}
+
+\section*{1. Tính cấp thiết của đề tài}
+\addcontentsline{toc}{section}{1. Tính cấp thiết của đề tài}
+
+Mạng thông tin di động thế hệ mới, hướng tới 6G, đòi hỏi tốc độ dữ liệu cao, độ trễ thấp và khả năng kết nối
+đồng thời nhiều thiết bị, trong khi phổ tần và công suất phát của trạm gốc đều hữu hạn. Khi mật độ thiết bị
+tăng, chất lượng mạng phụ thuộc chủ yếu vào khả năng quản lý can nhiễu giữa các người dùng và khả năng chủ
+động điều khiển môi trường truyền sóng.
+
+Về quản lý can nhiễu, các kỹ thuật đa truy cập truyền thống đều có hạn chế: đa truy cập trực giao sử dụng phổ
+kém hiệu quả, đa truy cập phân chia theo không gian cần nhiều anten phát, còn đa truy cập phi trực giao làm máy
+thu phức tạp~\cite{Mao2018RSMABridging, Ding2017NOMASurvey, Islam2017PowerDomainNOMA,
+Clerckx2021NOMACritical}. Đa truy cập phân chia tốc độ (Rate-Splitting Multiple Access, RSMA) khắc phục các hạn
+chế này bằng cách tách thông điệp của mỗi người dùng thành một phần chung và một phần riêng, nhờ đó quản lý
+can nhiễu linh hoạt với máy thu đơn giản~\cite{Mao2018RSMABridging, Mao2022RSMAFundamentals}.
+
+Về điều khiển môi trường truyền sóng, công nghệ bề mặt thông minh tái cấu hình (Reconfigurable Intelligent Surface, RIS) dùng các phần tử thụ động để điều khiển sóng phản xạ nhưng chỉ phục vụ được nửa không gian phía
+trước~\cite{Wu2019IRSBeamforming, DiRenzo2020SmartRadio}. Bề mặt thông minh tái cấu hình đồng thời truyền và
+phản xạ (Simultaneously Transmitting and Reflecting Reconfigurable Intelligent Surface, STAR--RIS) cho sóng vừa
+truyền qua vừa phản xạ, nên mở rộng vùng phục vụ ra toàn không gian~\cite{Xu2021STARRIS, Mu2021STARAided}.
+
+Kết hợp RSMA với STAR--RIS trong hệ thống một anten phát và một anten thu (Single-Input Single-Output, SISO)
+dẫn đến một bài toán phân bổ tài nguyên phi lồi với nhiều biến: công suất của luồng chung và các luồng riêng,
+tỷ lệ chia tốc độ luồng chung, cùng hệ số chia năng lượng và góc dịch pha của từng phần tử STAR--RIS. Các
+phương pháp tối ưu lặp truyền thống như tối ưu luân phiên (Alternating Optimization, AO) và xấp xỉ lồi liên tiếp
+(Successive Convex Approximation, SCA) phải tính lặp nhiều lần cho mỗi trạng thái kênh nên có độ trễ lớn, khó
+đáp ứng khi kênh biến đổi nhanh.
+
+Học tăng cường sâu (Deep Reinforcement Learning, DRL) là hướng tiếp cận phù hợp vì sau khi huấn luyện, tác tử
+chỉ cần một lượt tính qua mạng nơ-ron để ra quyết định~\cite{Mnih2015DQN}. Tuy nhiên, nếu để mạng nơ-ron học
+trực tiếp trên các biến vật lý thì khó thỏa mãn các ràng buộc của hệ thống. Vì vậy cần một bộ giải mã hành động
+có cấu trúc vật lý để thu hẹp không gian tìm kiếm và bảo đảm nghiệm luôn khả thi miền, tức luôn thỏa các ràng
+buộc về công suất, tỷ lệ chia tốc độ và năng lượng.
+
+Xuất phát từ các lý do trên, học viên chọn đề tài: ``Tối ưu phân bổ tài nguyên sử dụng học tăng cường sâu trong
+mạng STAR-RIS hỗ trợ RSMA'' làm nội dung nghiên cứu của luận văn.
+
+\section*{2. Mục tiêu nghiên cứu}
+\addcontentsline{toc}{section}{2. Mục tiêu nghiên cứu}
+
+Mục tiêu tổng quát của luận văn là nghiên cứu, xây dựng và đánh giá giải pháp DRL tích hợp cơ chế biểu diễn hành động có cấu trúc vật lý nhằm tối ưu hóa bài toán phân bổ tài nguyên
+trong mạng vô tuyến SISO STAR--RIS hỗ trợ RSMA; qua đó nâng cao tổng tốc độ truyền dữ liệu của toàn
+mạng, hướng tới bảo đảm yêu cầu chất lượng dịch vụ (Quality of Service, QoS) cho mọi người dùng và đáp ứng tốt điều kiện vận
+hành thời gian thực.
+
+Để đạt được mục tiêu tổng quát trên, luận văn tập trung thực hiện các mục tiêu cụ thể sau:
+
+Thứ nhất, nghiên cứu mô hình hóa toán học cho hệ thống truyền thông đường truyền xuống SISO STAR--RIS
+hỗ trợ RSMA, thiết lập bài toán tối ưu hóa phân bổ tài nguyên có xét đến ràng buộc chất lượng dịch vụ tối
+thiểu cho từng thiết bị người dùng.
+
+Thứ hai, nghiên cứu thiết kế cơ chế biểu diễn hành động có cấu trúc vật lý tích hợp cho các thuật toán
+học tăng cường sâu, giúp không gian tìm kiếm phù hợp với các đặc tính truyền dẫn và bảo đảm tính khả thi
+miền của nghiệm mà không phụ thuộc vào các hàm phạt phức tạp.
+
+Thứ ba, xây dựng hàm phần thưởng huấn luyện thích nghi và quy trình lựa chọn mô hình hướng đến mục tiêu
+đảm bảo sự công bằng và chất lượng dịch vụ cho các thiết bị người dùng trong toàn mạng.
+
+Thứ tư, triển khai mô phỏng, thực nghiệm đánh giá và so sánh toàn diện hiệu năng của các thuật toán học
+tăng cường sâu với các phương pháp tối ưu hóa truyền thống về tổng tốc độ truyền dẫn, tỷ lệ đáp ứng chất
+lượng dịch vụ và độ trễ tính toán ra quyết định.
+
+\section*{3. Đối tượng và phạm vi nghiên cứu}
+\addcontentsline{toc}{section}{3. Đối tượng và phạm vi nghiên cứu}
+
+Đối tượng nghiên cứu của đề tài là hệ thống truyền thông vô tuyến đường truyền xuống SISO hỗ trợ kỹ thuật
+RSMA kết hợp bề mặt thông minh STAR--RIS; bài toán tối ưu hóa phân bổ tài
+nguyên phi lồi đa biến; các thuật toán DRL cho không gian hành động liên tục; và
+các phương pháp tối ưu hóa truyền thống dùng để so sánh.
+
+Phạm vi nghiên cứu của luận văn được giới hạn trong các điều kiện kỹ thuật cụ thể: trạm gốc một anten
+phục vụ đồng thời bốn thiết bị người dùng phân bố ở cả hai nửa không gian (hai người dùng phía truyền và
+hai người dùng phía phản xạ); mảng STAR--RIS thụ động hoạt động theo cơ chế phân chia năng lượng (Energy Splitting, ES) với số phần tử khảo sát từ 16 đến 128; kênh truyền Rayleigh (phân bố Gaussian phức đối xứng
+tròn, không mô hình hóa suy hao theo khoảng cách) với giả định thông tin trạng thái kênh (Channel State Information, CSI) được trạm
+gốc biết đầy đủ tại thời điểm phân bổ; quá trình khử nhiễu liên tiếp tại máy thu là lý tưởng; và
+các thử nghiệm đo lường độ trễ tính toán được chuẩn hóa trên bộ xử lý trung tâm (Central Processing Unit, CPU) đơn luồng.
+
+\section*{4. Phương pháp nghiên cứu}
+\addcontentsline{toc}{section}{4. Phương pháp nghiên cứu}
+
+Luận văn kết hợp chặt chẽ giữa nghiên cứu lý thuyết và thực nghiệm mô phỏng số. Về mặt lý thuyết, đề tài
+sử dụng các công cụ giải tích toán học và lý thuyết thông tin để mô hình hóa bài toán tối ưu phân bổ tài
+nguyên, phân tích các ràng buộc vật lý và xây dựng nguyên lý giải mã hành động cho mạng nơ-ron. Về mặt
+thực nghiệm, đề tài xây dựng môi trường mô phỏng trên ngôn ngữ Python và thư viện PyTorch, áp dụng giao
+thức Ngân hàng kịch bản kênh (ScenarioBank) độc lập được khóa bằng mã băm SHA--256 (Secure Hash Algorithm 256 bit) và thực hiện đánh giá
+kiểm thử ghép cặp khách quan giữa các thuật toán học máy và các phương pháp tối ưu hóa truyền thống.
+
+\section*{5. Ý nghĩa khoa học và thực tiễn của đề tài}
+\addcontentsline{toc}{section}{5. Ý nghĩa khoa học và thực tiễn của đề tài}
+
+Về mặt khoa học, luận văn đóng góp phương pháp luận kết hợp tri thức vật lý vào thiết kế không gian hành
+động của học tăng cường sâu, giúp thuật toán học nhanh, ổn định và luôn sinh ra nghiệm khả thi miền trong
+các bài toán điều khiển vô tuyến số chiều lớn. Về mặt thực tiễn, kết quả nghiên cứu mở ra khả năng triển
+khai các thuật toán điều phối tài nguyên thông minh với độ trễ ra quyết định thấp, làm cơ sở cho việc vận hành các mạng di động 6G thời gian thực; việc đáp ứng một hạn độ trễ cứng vẫn
+cần được kiểm chứng trên phần cứng đích.
+
+\section*{6. Đóng góp mới của luận văn}
+\addcontentsline{toc}{section}{6. Đóng góp mới của luận văn}
+
+Luận văn đạt được ba đóng góp chính như sau:
+
+Một là, đề xuất bộ giải mã hành động có cấu trúc vật lý dùng chung cho các thuật toán DRL, chuyển hóa trực
+tiếp hành động chuẩn hóa thành các biến số vật lý luôn khả thi miền mà không cần bước chiếu hậu kỳ hay hàm
+phạt phức tạp. Thử nghiệm loại bỏ (Mục~\ref{sec:ablation-bo-giai-ma}) cho thấy bộ giải mã này quyết định
+từ $29\%$ đến $38\%$ tổng tốc độ đạt được của TD3 và DDPG, và là điều kiện để PPO học được trong ngân sách
+huấn luyện đã cho.
+
+Hai là, xây dựng cơ chế điều chỉnh hệ số phạt QoS thích nghi và quy trình lựa chọn điểm lưu mô hình ưu
+tiên QoS, hướng tới sự công bằng cho các thiết bị người dùng kênh yếu. Thử nghiệm loại bỏ cho thấy chính hai
+cơ chế này, chứ không phải bộ giải mã, giữ tỷ lệ đạt QoS của TD3 và DDPG trên $96\%$ ngay cả khi không có bộ giải mã.
+
+Ba là, đánh giá ghép cặp sáu phương pháp trên ngân hàng kịch bản kênh đã khóa, định lượng sự đánh đổi ba
+chiều giữa tổng tốc độ, xác suất đạt QoS và độ trễ tính toán: nhóm DRL thấp hơn bộ giải AO--Grid khoảng
+$6{,}6\%$ tổng tốc độ nhưng ra quyết định với trung vị dưới một mili-giây trên CPU, so với hơn một giây của
+các bộ giải lặp.
+
+\section*{7. Bố cục của luận văn}
+\addcontentsline{toc}{section}{7. Bố cục của luận văn}
+
+Ngoài phần Mở đầu, Kết luận và Hướng phát triển cùng Danh mục tài liệu tham khảo, toàn văn luận văn được
+kết cấu thành 4 chương chính: Chương~\ref{chap:co-so-ly-thuyet} trình bày cơ sở lý thuyết về RSMA,
+STAR--RIS, học tăng cường sâu và tổng quan các nghiên cứu liên quan; Chương~\ref{chap:mo-hinh-he-thong}
+thiết lập mô hình hệ thống và bài toán tối ưu phân bổ tài nguyên; Chương~\ref{chap:phuong-phap} trình bày
+phương pháp học tăng cường sâu với bộ giải mã hành động có cấu trúc vật lý và các thuật toán đối chiếu;
+Chương~\ref{chap:ket-qua} phân tích kết quả mô phỏng, đánh giá hiệu năng và thảo luận về sự đánh đổi giữa
+các phương pháp.

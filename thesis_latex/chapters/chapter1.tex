@@ -1,0 +1,514 @@
+\chapter{CƠ SỞ LÝ THUYẾT VÀ CÁC NGHIÊN CỨU LIÊN QUAN}
+\label{chap:co-so-ly-thuyet}
+
+
+
+Chương này trình bày cơ sở lý thuyết của luận văn theo bốn nội dung: bài toán phân bổ tài nguyên và nhiễu,
+các kỹ thuật đa truy cập và RSMA, bề mặt RIS và STAR--RIS, và học tăng cường sâu cho điều khiển liên
+tục. Phần cuối chương tổng hợp các phương pháp tối ưu truyền thống, các nghiên cứu liên quan và khoảng trống
+nghiên cứu mà luận văn hướng tới.
+
+\section{Phân bổ tài nguyên và nhiễu trong mạng vô tuyến}
+\label{sec:phan-bo-tai-nguyen}
+
+Trong các hệ thống thông tin vô tuyến hiện đại, nhu cầu kết nối đồng thời số lượng lớn thiết bị với tốc
+độ dữ liệu cao ngày càng trở nên cấp thiết. Tuy nhiên, các tài nguyên vật lý phục vụ truyền thông như
+dải tần số vô tuyến, khe thời gian, mã trải phổ, không gian anten và đặc biệt là công suất phát của trạm
+gốc (Base Station, BS) đều có giới hạn vật lý nghiêm ngặt. Vì các tài nguyên này hữu hạn, mạng cần một cơ chế quyết định thiết bị nào được dùng tài nguyên nào và dùng bao nhiêu. Cơ chế đó là phân bổ tài nguyên: quá trình quyết định cách khai thác và chia sẻ các nguồn tài nguyên hữu hạn cho các thiết bị người dùng (User Equipment, UE) trong mạng.
+
+Một đặc trưng cố hữu của môi trường truyền sóng vô tuyến là tính chất quảng bá. Khi
+trạm gốc phát tín hiệu đồng thời cho nhiều người dùng trên cùng một tài nguyên tần số và thời gian, tín
+hiệu truyền đến một người dùng cụ thể sẽ trở thành nhiễu đối với các người dùng khác
+xung quanh. Hiện tượng này tạo ra nhiễu đồng kênh hay nhiễu liên người dùng (Inter-User Interference, IUI). Vì vậy, một quyết định phân bổ tài nguyên cục bộ nhằm tối ưu chất lượng truyền dẫn cho một liên kết
+riêng lẻ hoàn toàn có thể làm suy giảm nghiêm trọng chất lượng của các liên kết lân cận. Quản lý nhiễu do
+đó trở thành bài toán trung tâm, quyết định trực tiếp đến hiệu quả hoạt động của toàn bộ mạng vô tuyến.
+
+Trong môi trường đa người dùng, hiệu quả của cùng một đơn vị công suất phát mang lại là rất khác nhau
+giữa các UE, phụ thuộc chặt chẽ vào độ lợi kênh truyền và mức độ can nhiễu tức thời. Thực tế này dẫn đến
+một sự đánh đổi cơ bản giữa hiệu năng tổng thể và tính công bằng dịch vụ:
+\begin{itemize}
+\item \textbf{Nếu ưu tiên tối đa hóa tổng tốc độ dữ liệu:} Bộ điều khiển thường có xu hướng
+  dồn phần lớn công suất phát cho những người dùng có điều kiện kênh truyền thuận lợi. Mặc dù cách tiếp
+  cận này giúp tổng tốc độ của hệ thống tăng lên rất nhanh, nhưng các người dùng ở xa trạm gốc hoặc gặp
+  suy hao lớn (người dùng kênh yếu) sẽ nhận tốc độ rất thấp, dẫn đến việc vi phạm yêu cầu hoạt động cơ bản.
+\item \textbf{Nếu ưu tiên tính công bằng tuyệt đối:} Việc chia đều công suất và tài nguyên cho tất cả các
+  thiết bị sẽ làm xuất hiện đồng thời nhiều luồng tín hiệu, gây ra mức nhiễu lẫn nhau nghiêm trọng trong
+  môi trường truyền sóng, từ đó làm suy giảm đáng kể hiệu quả sử dụng công suất chung của hệ thống.
+\end{itemize}
+
+Xuất phát từ mâu thuẫn nêu trên, bài toán phân bổ tài nguyên trong thực tế không chỉ đơn thuần là tìm
+kiếm một nghiệm cực trị toán học, mà là sự cân bằng giữa ba yếu tố: hiệu năng truyền dẫn
+tổng thể của mạng, QoS tối thiểu của từng người dùng, và chi
+phí tính toán của bộ điều khiển.
+
+Trong khuôn khổ của luận văn, chỉ số hiệu năng chính được lựa chọn là tổng tốc độ truyền dẫn. Tuy nhiên,
+tổng tốc độ không được tối ưu một cách tách rời mà luôn đi kèm với ràng buộc bảo đảm tốc độ truyền dữ liệu tối thiểu cho từng UE. Một cấu hình phân bổ tài nguyên dù đạt tổng tốc độ cao nhưng để một
+hoặc nhiều người dùng có tốc độ rơi về gần bằng không sẽ không được chấp nhận. Yêu cầu QoS được lồng ghép
+chặt chẽ vào cả phát biểu bài toán tối ưu và hàm phần thưởng của thuật toán DRL. Cách tiếp cận này phản ánh đúng yêu cầu thực tế của mạng thông tin:
+hệ thống chỉ thực sự có ý nghĩa khi vừa đạt tốc độ truyền thông cao, vừa bảo đảm dịch vụ tin cậy và liên
+tục cho mọi người dùng đang được kết nối.
+
+\section{Các kỹ thuật đa truy cập}
+\label{sec:da-truy-cap}
+
+Đa truy cập là cơ chế nền tảng cho phép nhiều UE cùng chia sẻ và khai thác các nguồn tài nguyên vô tuyến hữu hạn từ BS. Lịch sử phát triển của các thế
+hệ mạng thông tin di động gắn liền với sự tiến hóa của các kỹ thuật đa truy cập, mà bản chất cốt lõi
+chính là cách thức quản lý và xử lý IUI.
+
+\subsection{Từ OMA đến SDMA và NOMA}
+\label{ssec:oma-sdma-noma}
+
+\textbf{a) Đa truy cập trực giao (Orthogonal Multiple Access, OMA):} Trong các thế hệ mạng từ 1G đến
+4G, nguyên lý chủ đạo là cấp phát tài nguyên trực giao nhằm tránh hoàn toàn nhiễu giữa các người dùng.
+Kỹ thuật này phân chia tài nguyên theo miền thời gian (Time Division Multiple Access, TDMA), tần số (Frequency Division Multiple Access, FDMA), mã trải phổ (Code Division Multiple Access, CDMA) hoặc kết hợp thời gian và tần số (Orthogonal Frequency Division Multiple Access, OFDMA). Do mỗi khối tài nguyên trực giao chỉ phục vụ một UE duy nhất tại một thời
+điểm, máy thu không bị ảnh hưởng bởi nhiễu liên người dùng nên cấu trúc bộ thu rất đơn giản. Tuy nhiên,
+số lượng người dùng được phục vụ đồng thời bị giới hạn nghiêm ngặt bởi tổng số khối tài nguyên vật lý khả
+dụng. Trong kịch bản mật độ kết nối cao, hiệu quả sử dụng phổ tần của OMA bị
+suy giảm rõ rệt.
+
+\textbf{b) Đa truy cập phân chia theo không gian (Space-Division Multiple Access, SDMA):} Để vượt qua
+giới hạn của OMA, mạng 4G và 5G khai thác triệt để miền không gian nhờ hệ thống nhiều đầu vào, nhiều đầu ra (Multiple-Input Multiple-Output, MIMO) hoặc nhiều đầu vào, một đầu ra (Multiple-Input Single-Output, MISO).
+Bằng cách áp dụng tiền mã hóa tuyến tính tại trạm gốc, SDMA tập trung năng lượng
+bức xạ thành các búp sóng định hướng riêng biệt cho từng người dùng trên cùng một tài nguyên thời gian và tần số. SDMA dựa trên triết lý coi toàn bộ nhiễu còn sót lại giữa các người dùng là tạp âm. Kỹ thuật này phát huy hiệu quả cao nhất khi mạng chưa quá tải (số anten
+tại trạm gốc lớn hơn số người dùng) và hướng kênh truyền giữa các người dùng gần như trực giao. Khi số
+người dùng vượt quá số anten phát hoặc kênh truyền có tương quan cao, trạm gốc không thể triệt tiêu nhiễu
+chéo, dẫn đến tổng tốc độ bão hòa ở vùng tỷ số tín hiệu trên tạp âm (Signal-to-Noise Ratio, SNR) cao~\cite{Mao2018RSMABridging}. Đặc biệt, trong mô hình hệ
+thống SISO mà luận văn nghiên cứu, trạm gốc chỉ có một anten phát nên không thể tạo búp sóng đa chiều để
+phân tách không gian.
+
+\textbf{c) Đa truy cập phi trực giao (Non-Orthogonal Multiple Access, NOMA):} Nhằm nâng cao hiệu quả phổ và phục vụ kết nối quy mô lớn, NOMA trong miền công suất cho phép nhiều người dùng chia sẻ đồng thời cùng một khối tài nguyên tần số và thời gian~\cite{Ding2017NOMASurvey, Islam2017PowerDomainNOMA}. Trạm gốc sử dụng kỹ thuật mã hóa chồng lấn để ghép các luồng tín hiệu với các mức công suất khác nhau. Tại phía thu, người dùng áp dụng kỹ thuật khử nhiễu liên tiếp (Successive Interference Cancellation, SIC). Trái ngược với SDMA, NOMA vận
+hành theo triết lý giải mã hoàn toàn và loại bỏ nhiễu. Người dùng có kênh
+truyền tốt hơn sẽ giải mã tín hiệu của người dùng kênh yếu trước, trừ phần tín hiệu đó ra bằng SIC, rồi
+mới giải mã tín hiệu của mình.
+
+
+
+Tuy nhiên, NOMA phụ thuộc lớn vào sự chênh lệch độ lợi kênh giữa các người dùng, trong đó độ lợi kênh là mức tăng hay giảm công suất của tín hiệu khi đi qua kênh truyền. Khi số lượng người dùng tăng, số tầng SIC
+mà người dùng mạnh phải thực hiện tăng tuyến tính ($K - 1$ tầng cho $K$ người dùng), làm gia tăng độ phức
+tạp phần cứng, tăng trễ xử lý và đối mặt với nguy cơ lan truyền sai số SIC~\cite{Islam2017PowerDomainNOMA}. Hơn nữa, việc bắt buộc một thiết bị phải giải mã trọn vẹn
+thông điệp của thiết bị khác trong môi trường đa anten thường dẫn đến việc sử dụng bậc tự do kém hiệu quả~\cite{Clerckx2021NOMACritical}.
+
+\subsection{Nguyên lý của RSMA}
+\label{ssec:rsma}
+
+RSMA được Mao, Clerckx và cộng sự~\cite{Mao2018RSMABridging, Mao2022RSMAFundamentals} cùng Joudeh và
+Clerckx~\cite{Joudeh2016RSMASumRate} đề xuất và phát triển. SDMA và NOMA
+đại diện cho hai cách quản lý nhiễu đối lập: SDMA xem toàn bộ nhiễu là tạp âm, còn NOMA giải
+mã trọn vẹn toàn bộ nhiễu. RSMA linh hoạt hơn và nằm giữa hai cách này: máy thu giải mã một phần nhiễu và xem phần còn lại là tạp âm. Bằng cách điều chỉnh lượng nhiễu được giải mã, RSMA chuyển mềm dẻo giữa SDMA và NOMA tùy theo điều kiện kênh.
+
+Luận văn sử dụng kiến trúc RSMA một lớp (1-layer Rate-Splitting), là biến thể cơ bản nhất. Trong kiến trúc
+này, quá trình truyền dẫn diễn ra như sau:
+\begin{enumerate}
+\item \textbf{Phân tách thông điệp tại phía phát:} Thông điệp $W_k$ dự định gửi cho người dùng thứ $k$
+  được chia thành hai phần: phần chung $W_{c,k}$ và phần riêng $W_{p,k}$. Các
+  phần chung của toàn bộ $K$ người dùng được gộp lại và điều chế thành một luồng chung duy nhất $s_c$ bằng
+  bảng mã chung mà tất cả UE đều biết. Trong khi đó, phần riêng $W_{p,k}$ của từng người dùng được điều chế
+  độc lập thành luồng riêng $s_k$ dành riêng cho UE đó.
+\item \textbf{Truyền dẫn tín hiệu:} Trạm gốc phân bổ công suất phát và truyền đồng thời luồng chung $s_c$
+  cùng $K$ luồng riêng $\{s_1, \dots, s_K\}$ trên cùng một khối tài nguyên vô tuyến.
+\item \textbf{Giải mã hai giai đoạn tại phía thu:} Ở giai đoạn 1, mọi người dùng đều ưu tiên giải mã luồng
+  chung $s_c$ trước, trong khi xem tất cả các luồng riêng như tạp âm. Để bảo đảm mọi UE giải mã thành công,
+  tốc độ luồng chung bị khống chế bởi người dùng có kênh thu kém nhất. Ở giai đoạn 2, sau khi giải mã thành
+  công luồng chung, mỗi UE sử dụng đúng một tầng SIC duy nhất để triệt tiêu $s_c$ khỏi tín hiệu thu, rồi
+  giải mã luồng riêng $s_k$ của chính mình và xem các luồng riêng còn lại như tạp âm. Cuối cùng, người dùng
+  ghép phần dữ liệu từ luồng chung và luồng riêng để tái tạo trọn vẹn thông điệp gốc.
+\end{enumerate}
+
+So với NOMA, ưu điểm vượt trội của kiến trúc RSMA một lớp là mỗi người dùng chỉ cần thực hiện duy nhất một
+tầng SIC bất kể số lượng người dùng trong hệ thống là bao nhiêu. Điều này giúp giảm đáng kể độ phức tạp
+tính toán ở máy thu, đồng thời hạn chế nguy cơ tích lũy sai số qua nhiều tầng giải mã.
+
+Đặc biệt trong cấu hình SISO STAR--RIS của luận văn, do trạm gốc không có nhiều anten để tạo búp sóng phân
+tách các luồng riêng, việc phát đồng thời nhiều luồng riêng với công suất lớn sẽ gây ra mức nhiễu giao
+thoa nội bộ rất nghiêm trọng. Khi đó, luồng chung $s_c$ không chỉ đóng vai trò linh hoạt trong quản lý
+nhiễu mà còn trở thành mức nền dịch vụ thiết yếu: trạm gốc có thể trích một phần tốc độ của luồng chung
+để phân bổ cho các người dùng có điều kiện thu khó khăn, giúp các UE này đạt được yêu cầu QoS tối thiểu khi tốc độ luồng chung đủ lớn, đổi lại một phần tổng tốc độ của toàn mạng (phân tích
+chi tiết ở Mục~\ref{ssec:quan-he-chung-rieng}). 
+
+Hình~\ref{fig:ch1-da-truy-cap} so sánh bốn kỹ thuật đa truy cập với $K = 4$ người dùng. Ở khung (a), OMA cấp
+cho mỗi UE một ô thời gian và tần số riêng nên không có nhiễu nhưng tài nguyên bị chia nhỏ. Ở khung (b), SDMA
+phục vụ các UE trên cùng tài nguyên bằng các búp sóng tách theo không gian và xem nhiễu còn lại là tạp âm. Ở
+khung (c), NOMA chồng các luồng theo miền công suất từ $p_1$ đến $p_4$; UE có kênh tốt nhất phải thực hiện tối
+đa $K - 1$ tầng SIC. Ở khung (d), RSMA tách thông điệp $W_k$ thành phần chung $W_{c,k}$ và phần riêng
+$W_{p,k}$; mỗi UE giải mã luồng chung $s_c$, thực hiện một tầng SIC rồi giải mã luồng riêng $s_k$. Thanh dưới
+cùng cho thấy RSMA bao trùm hai trường hợp biên: khi tỷ lệ công suất luồng chung $\rho_c$ tiến về $0$ chỉ còn
+các luồng riêng, khi $\rho_c$ tiến về $1$ chỉ còn một luồng chung.
+
+\input{floats/fig-ch1-da-truy-cap}
+\FloatBarrier
+
+
+\section{Bề mặt thông minh RIS và STAR--RIS}
+\label{sec:ris-star}
+
+Song song với những cải tiến về kỹ thuật đa truy cập ở tầng tín hiệu, sự phát triển của công nghệ vật liệu nhân tạo đã mở ra một hướng tiếp cận mới cho các mạng vô tuyến tương lai: kỹ thuật RIS. Nếu như
+trước đây môi trường truyền sóng vô tuyến luôn được xem là một thực thể ngẫu nhiên mà hệ thống thông tin
+chỉ có thể thụ động thích nghi, thì sự ra đời của RIS cho phép con người chủ động can thiệp và tái cấu
+hình lại môi trường truyền sóng theo hướng có lợi cho liên kết truyền thông~\cite{DiRenzo2020SmartRadio}.
+
+\subsection{RIS phản xạ truyền thống}
+\label{ssec:ris}
+
+Nền tảng về môi trường vô tuyến thông minh và mô hình tạo búp sóng thụ động bằng RIS phản xạ được Di Renzo và
+cộng sự~\cite{DiRenzo2020SmartRadio} cùng Wu và Zhang~\cite{Wu2019IRSBeamforming, Wu2021IRSTutorial} xây dựng.
+Về mặt cấu tạo, RIS phản xạ truyền thống là một bề mặt phẳng nhân tạo bao gồm một mảng lớn các phần tử
+siêu vật liệu thụ động có kích thước nhỏ hơn bước sóng. Khác với các trạm phát sóng hay các trạm tiếp sóng chủ động thông thường, các phần tử của RIS hoạt động hoàn toàn thụ động; chúng không cần trang bị
+các bộ khuếch đại công suất hay chuỗi xử lý tín hiệu tần số vô tuyến đắt tiền, nhờ đó tiêu thụ
+mức năng lượng rất thấp và chi phí phần cứng được tối ưu.
+
+Mỗi phần tử RIS được tích hợp các vi mạch điện tử (như đi-ốt PIN) để có thể lập trình và điều chỉnh độc
+lập đáp ứng điện từ, chủ yếu là điều khiển độ dịch pha của sóng tới. Dưới góc nhìn trực giác, vai trò vật
+lý của RIS có thể hình dung như việc điều phối hướng quay của vô số các ``mũi tên pha'' nhỏ từ từng phần
+tử. Khi sóng mang tín hiệu từ trạm gốc chiếu đến bề mặt, bộ điều khiển sẽ tính toán để xoay pha sao cho
+các thành phần phản xạ từ nhiều phần tử khi truyền đến người dùng mong muốn sẽ cùng pha và cộng xây dựng
+(cộng tăng cường), giúp nâng cao đáng kể công suất tín hiệu thu. Ngược lại, RIS cũng có thể căn chỉnh pha
+để triệt tiêu các thành phần can nhiễu không mong muốn.
+
+Tuy nhiên, hạn chế cố hữu của RIS phản xạ truyền thống là chỉ hoạt động ở chế độ phản xạ, sóng điện từ chỉ có thể phản xạ ngược lại vùng không gian phía trước bề mặt trong phạm vi
+nửa không gian ($180^\circ$). Các thiết bị người dùng nằm ở nửa không gian phía sau bề mặt hoặc
+bị vật cản che khuất đường phản xạ sẽ rơi vào vùng mù và không thể hưởng lợi từ sự hỗ trợ của RIS.
+
+\subsection{STAR--RIS và phạm vi phủ sóng toàn không gian 360 độ}
+\label{ssec:star-ris}
+
+Để vượt qua rào cản nửa không gian của RIS truyền thống, Xu, Liu, Mu và Dobre~\cite{Xu2021STARRIS} cùng Mu và
+cộng sự~\cite{Mu2021STARAided} đã đề xuất khái niệm STAR--RIS, mô hình tín hiệu và ba giao thức hoạt động của
+nó. Khác biệt căn bản của STAR--RIS nằm ở khả
+năng phân tách sóng điện từ tới thành hai thành phần riêng biệt: một phần năng lượng phản xạ ngược lại
+vùng không gian phía trước và phần năng lượng còn lại truyền xuyên qua bề mặt ra vùng không gian phía sau.
+Nhờ cơ chế này, STAR--RIS mở rộng phạm vi phủ sóng thành toàn không gian $360^\circ$, cho phép phục vụ đồng thời các người dùng phân bố ở cả hai phía của bề mặt~\cite{Xu2021STARRIS,
+Khalid2022STARDesign}. Người dùng trong mạng STAR--RIS được chia thành hai nhóm tự nhiên:
+\begin{itemize}
+\item \textbf{Nhóm người dùng phản xạ (R-users):} Nằm cùng phía với trạm gốc so với bề mặt, nhận tín hiệu
+  qua đường phản xạ của STAR--RIS.
+\item \textbf{Nhóm người dùng truyền qua (T-users):} Nằm ở phía đối diện, sau bề mặt STAR--RIS, nhận tín
+  hiệu truyền xuyên qua bề mặt.
+\end{itemize}
+
+Trong tài liệu kỹ thuật, STAR--RIS được khảo sát dưới ba giao thức hoạt động: chia theo thời gian (Time Switching, TS), chuyển chế độ (Mode Switching, MS) và ES~\cite{Mu2021STARAided}. Trong đó, giao thức ES mang lại bậc tự do thiết kế cao
+nhất vì mọi phần tử đồng thời phục vụ cả hai phía; luận văn chỉ mô phỏng giao thức
+ES~\cite{Mu2021STARAided, Liu2021STARCoupledPhase, Wang2022STAROptimization}.
+
+Theo mô hình toán học của cơ chế ES, tác động của phần tử thứ $n$ đối với phía truyền (T) và phía phản xạ
+(R) được đặc trưng bởi hệ số phức
+\begin{equation}
+\phi^T_n = \sqrt{\beta^T_n}\, e^{j\theta^T_n}, \qquad \phi^R_n = \sqrt{\beta^R_n}\, e^{j\theta^R_n}.
+\label{eq:ch1-es}
+\end{equation}
+Trong đó:
+\begin{itemize}
+\item $\phi^T_n$: Hệ số phức của phần tử thứ $n$ ở phía truyền, điều khiển tín hiệu truyền xuyên qua bề mặt.
+\item $\phi^R_n$: Hệ số phức của phần tử thứ $n$ ở phía phản xạ, điều khiển tín hiệu phản xạ.
+\item $\beta^T_n$, $\beta^R_n$: Tỷ lệ năng lượng phân cho phía truyền và phía phản xạ của phần tử thứ $n$.
+\item $\sqrt{\beta^T_n}$, $\sqrt{\beta^R_n}$: Biên độ của hệ số tín hiệu; $\beta$ là tỷ lệ năng lượng nên căn
+  bậc hai của nó là biên độ.
+\item $\theta^T_n$, $\theta^R_n$: Pha điều khiển, xoay pha tín hiệu ở phía truyền và phía phản xạ.
+\item $j$: Đơn vị ảo, $j^2 = -1$; $e^{j\theta}$ biểu diễn pha dạng số phức, xoay véc-tơ tín hiệu một góc
+  $\theta$ trên mặt phẳng phức.
+\item $n = 1, 2, \dots, N$: Chỉ số phần tử STAR--RIS.
+\end{itemize}
+Trong điều kiện lý tưởng không suy hao, định luật bảo toàn năng lượng tại mỗi phần tử đòi hỏi
+$\beta^T_n + \beta^R_n = 1$ với mọi $n$. Như vậy $\beta$ quyết định tỷ lệ năng lượng chia cho hai phía, còn
+$\theta$ quyết định pha của tín hiệu sau bề mặt để các thành phần sóng cộng tăng cường tại UE mục tiêu.
+Hình~\ref{fig:ch1-ris-star} so sánh vùng phục vụ của RIS truyền thống và STAR--RIS.
+
+\input{floats/fig-ch1-ris-star}
+\FloatBarrier
+
+
+\section{Học tăng cường sâu cho điều khiển liên tục}
+\label{sec:drl}
+
+Học tăng cường là một nhánh của học máy mô tả quá trình một tác tử học cách ra quyết định thông qua tương tác thử và sai liên tục với môi trường nhằm tối đa hóa phần thưởng
+tích lũy dài hạn. Toàn bộ chuỗi tương tác này được chuẩn hóa về mặt toán học thông qua mô hình quá trình
+quyết định Markov.
+
+\subsection{Từ học tăng cường đến DRL}
+\label{ssec:rl-drl}
+
+Trong các bài toán điều khiển cổ điển với không gian trạng thái và hành động nhỏ, thuật toán có thể rời
+rạc hóa các biến để lưu trữ giá trị trong một bảng tra cứu (chẳng hạn như Q-learning). Tuy nhiên, cách
+tiếp cận dạng bảng này không khả thi đối với bài toán phân bổ tài nguyên mạng STAR--RIS hỗ trợ
+RSMA. Trong hệ thống đang xét, trạng thái của môi trường bao gồm hàng trăm hệ số kênh truyền phức, trong
+khi hành động cần quyết định lại bao gồm hàng chục đến hàng trăm biến liên tục như tỷ lệ công suất luồng
+chung, phân bổ công suất luồng riêng, tỷ lệ chia tốc độ và hệ số pha, năng lượng của từng phần tử
+STAR--RIS. Nếu cố gắng rời rạc hóa không gian hành động này, số lượng tổ hợp hành động sẽ bùng nổ theo cấp số nhân.
+
+Hình~\ref{fig:ch1-bang-vs-drl} so sánh hai cách tiếp cận. Ở khung bên trái, học tăng cường dạng bảng lưu giá
+trị $Q(s, a)$ cho từng cặp trạng thái và hành động rồi chọn hành động rời rạc $a_d$ có giá trị lớn nhất. Cách này
+buộc phải rời rạc hóa mỗi chiều hành động thành $N_{\mathrm{disc}}$ mức, nên số hành động là
+$(N_{\mathrm{disc}})^{d_a}$; với $11$ mức và $d_a = 57$, con số này vào khoảng $2,3 \cdot 10^{59}$. Ở khung bên
+phải, học tăng cường sâu dùng hai mạng nơ-ron: Actor ánh xạ trực tiếp trạng thái $s$ thành véc-tơ hành động liên
+tục $a \in [-1, 1]^{d_a}$, còn Critic nhận cả $s$ và $a$ để ước lượng giá trị $q$ của hành động đó. Chính sách
+của Actor là xác định với DDPG và TD3, và là phân bố Gauss với PPO.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_ch1_bang_vs_drl}}
+\caption{So sánh học tăng cường dạng bảng với rời rạc hóa hành động và học tăng cường sâu dùng mạng nơ-ron xấp xỉ}
+\label{fig:ch1-bang-vs-drl}
+\figuresource{Tác giả xây dựng (2026)}
+\end{figure}
+
+Để giải quyết thách thức trên, DRL ra đời bằng cách kết hợp học tăng cường với mạng nơ-ron sâu đóng vai trò là các hàm xấp xỉ
+vạn năng~\cite{Mnih2015DQN}. Lợi thế lớn nhất của DRL trong bài toán vô tuyến là khả năng huấn luyện ngoại tuyến và suy luận trực tuyến nhanh: sau khi hoàn tất quá trình
+huấn luyện, trạm gốc chỉ cần một lượt lan truyền xuôi qua mạng nơ-ron là có thể đưa ra quyết định phân bổ tài nguyên với độ trễ tính toán thấp, khắc phục nhược điểm chậm trễ của các
+phương pháp tối ưu hóa lặp truyền thống. 
+
+Hình~\ref{fig:ch1-vong-lap-drl} minh họa vòng lặp DRL trong bài toán của luận văn. Môi trường STAR--RIS hỗ trợ
+RSMA cung cấp trạng thái là CSI đã chuẩn hóa; Actor sinh hành động, bộ giải mã chuyển hành động thành các biến
+vật lý và môi trường trả về tốc độ, mức đáp ứng QoS cùng phần thưởng. Phần thưởng là tín hiệu học dùng để cập
+nhật trọng số của Actor.
+
+\input{floats/fig-ch1-vong-lap-drl}
+\FloatBarrier
+
+
+\subsection{Cấu trúc Actor--Critic và phân loại chính sách}
+\label{ssec:actor-critic}
+
+Hầu hết các thuật toán DRL hiện đại dành cho không gian hành động liên tục đều phát triển dựa trên khung
+kiến trúc Actor--Critic. Kiến trúc này phân chia nhiệm vụ cho hai mạng nơ-ron phối hợp với nhau:
+\begin{itemize}
+\item \textbf{Mạng Actor (Người thực hiện):} Đóng vai trò là bộ tạo chính sách, nhận đầu vào là trạng thái
+  môi trường (CSI) để sinh ra hành động điều khiển cụ thể.
+\item \textbf{Mạng Critic (Người đánh giá):} Đóng vai trò là bộ đánh giá, nhận trạng thái hoặc cặp trạng thái và hành động để ước lượng chất lượng (giá trị kỳ vọng của phần thưởng tương lai) mà hành động đó
+  mang lại, cung cấp tín hiệu phản hồi để Actor tự hoàn thiện.
+\end{itemize}
+Dựa vào cách thức thu thập và sử dụng dữ liệu tương tác, các thuật toán Actor--Critic được phân thành hai
+nhóm cơ bản: nhóm học ngoài chính sách (off-policy), gồm Deep Deterministic Policy Gradient (DDPG) và Twin Delayed Deep Deterministic Policy Gradient (TD3), sử dụng bộ nhớ phát lại để học lại các dữ liệu trong quá khứ nhiều lần; và nhóm học theo chính sách hiện hành (on-policy), đại diện là Proximal Policy Optimization (PPO), đòi hỏi dữ liệu dùng để cập nhật mạng phải được thu thập trực tiếp từ chính sách hiện tại.
+
+\subsection{Thuật toán DDPG}
+\label{ssec:ddpg-ly-thuyet}
+
+DDPG được Lillicrap và cộng sự~\cite{Lillicrap2015DDPG} đề xuất nhằm mở rộng học tăng cường sâu sang không gian
+hành động liên tục nhiều chiều. Thuật toán giải bài toán điều khiển liên tục, chẳng hạn điều chỉnh chính xác công suất phát và góc dịch pha của
+từng phần tử STAR--RIS, bằng hai mạng phối hợp. Actor ánh xạ trạng thái kênh thành một hành động xác định,
+còn Critic ước lượng giá trị của cặp trạng thái và hành động đó để cung cấp gradient cập nhật cho Actor. Để
+quá trình học ổn định, DDPG áp dụng hai kỹ thuật:
+\begin{enumerate}
+\item \textbf{Bộ nhớ phát lại (Replay Buffer):} Sau mỗi bước tương tác, bộ bốn gồm trạng thái, hành động,
+  phần thưởng và trạng thái kế tiếp được lưu vào bộ nhớ. Khi cập nhật, thuật toán lấy mẫu ngẫu nhiên một lô
+  nhỏ từ bộ nhớ thay vì chỉ dùng mẫu vừa thu, nhờ đó giảm tương quan giữa các mẫu liên tiếp và tránh thay
+  đổi chính sách quá mạnh theo một điều kiện kênh cục bộ.
+\item \textbf{Mạng đích (Target Networks):} Nếu giá trị mục tiêu thay đổi liên tục theo chính mạng đang học
+  thì quá trình huấn luyện dễ mất ổn định. DDPG vì vậy duy trì bản sao của Actor và Critic và cập nhật chúng
+  chậm, để giá trị mục tiêu của Critic biến thiên trơn.
+\end{enumerate}
+
+Điểm yếu chính của DDPG là hiện tượng ước lượng giá trị quá mức~\cite{Fujimoto2018TD3}: Critic có xu hướng ước lượng giá trị cao hơn thực tế. Sai lệch này tích lũy qua
+các lần cập nhật và khiến Actor ưu tiên những hành động thực chất kém tối ưu.
+
+\subsection{Thuật toán TD3}
+\label{ssec:td3-ly-thuyet}
+
+TD3 được Fujimoto, van Hoof và Meger~\cite{Fujimoto2018TD3} đề xuất nhằm giảm sai lệch ước lượng quá mức
+trong các thuật toán Actor--Critic liên tục. Thuật toán giữ nguyên khung Actor--Critic của DDPG và bổ sung ba
+cơ chế:
+\begin{enumerate}
+\item \textbf{Học Q kép có cắt (Clipped Double Q-learning):} TD3 dùng hai mạng Critic độc lập và lấy giá trị
+  nhỏ hơn trong hai ước lượng khi tạo mục tiêu học, nhờ đó giảm sai lệch ước lượng quá mức.
+\item \textbf{Cập nhật chính sách trễ (Delayed Policy Updates):} Actor chỉ được cập nhật sau mỗi hai lần cập
+  nhật Critic, để gradient của chính sách dựa trên ước lượng giá trị đã ổn định hơn.
+\item \textbf{Làm trơn chính sách đích (Target Policy Smoothing):} Khi tính giá trị mục tiêu, TD3 cộng một
+  nhiễu ngẫu nhiên nhỏ đã cắt biên vào hành động đích. Cách làm này lấy trung bình giá trị trên một lân cận
+  của hành động, nên thuật toán không khai thác các đỉnh giá trị hẹp do sai số của Critic và ưu tiên các cấu
+  hình phân bổ ít nhạy với sai lệch nhỏ, ví dụ sai lệch góc dịch pha của STAR--RIS.
+\end{enumerate}
+
+\subsection{Thuật toán PPO}
+\label{ssec:ppo-ly-thuyet}
+
+PPO được Schulman và cộng sự~\cite{Schulman2017PPO} đề xuất với cơ chế cắt tỷ số xác suất để giới hạn bước cập
+nhật chính sách. Khác với DDPG và TD3 dùng chính sách xác định, PPO dùng chính sách ngẫu nhiên và giới hạn mức thay đổi của
+chính sách sau mỗi lần cập nhật:
+\begin{enumerate}
+\item \textbf{Chính sách Gauss (Gaussian Policy):} Với mỗi trạng thái kênh, Actor của PPO cho ra giá trị
+  trung bình và độ lệch chuẩn của một phân bố chuẩn; hành động thực thi được lấy mẫu từ phân bố này. Việc lấy
+  mẫu chính là cơ chế khám phá của thuật toán.
+\item \textbf{Hàm mục tiêu thay thế có cắt (Clipped Surrogate Objective):} PPO cập nhật nhiều vòng trên cùng
+  một đợt dữ liệu vừa thu thập. Để các vòng cập nhật này không làm chính sách thay đổi quá xa, tỷ số xác suất
+  giữa chính sách mới và chính sách cũ được cắt trong khoảng $[1 - \epsilon, 1 + \epsilon]$, thường với
+  $\epsilon = 0,2$. Phần cải thiện vượt ra ngoài khoảng này không được tính vào hàm mục tiêu, nên một vài mẫu
+  có kết quả đột biến không thể kéo chính sách lệch mạnh.
+\end{enumerate}
+Nhờ giới hạn bước cập nhật, PPO huấn luyện ổn định và ít gặp hiện tượng chính sách suy giảm đột ngột. Đây là
+ưu điểm quan trọng đối với các bài toán tối ưu mạng nhiều biến như STAR--RIS hỗ trợ RSMA.
+
+\section{Các phương pháp tối ưu truyền thống}
+\label{sec:toi-uu-truyen-thong}
+
+Trong mạng SISO STAR--RIS hỗ trợ RSMA, bài toán tối ưu tổng tốc độ là bài toán phi lồi: các biến công suất nằm
+ở cả tử số và mẫu số của tỷ số tín hiệu trên nhiễu cộng tạp âm (Signal-to-Interference-plus-Noise Ratio, SINR),
+các góc pha của STAR--RIS nằm trong phép lấy mô-đun bình phương, còn tốc độ luồng chung chứa phép lấy giá trị nhỏ
+nhất trên các người dùng. Vì không có nghiệm đóng cho bài toán này, luận văn xây dựng ba phương pháp truyền thống
+gồm AO--Grid, AO--SCA và AnalyticalRIS để đối chiếu với các thuật toán DRL.
+
+\subsection{Tối ưu luân phiên AO}
+\label{ssec:ao}
+
+AO là khung phương pháp chia khối biến để giải tuần tự các bài toán con, được Bezdek và Hathaway phân tích
+tính hội tụ~\cite{Bezdek2003AOConvergence} và dùng phổ biến trong tối ưu truyền thông không dây. Ý tưởng của AO
+là chia các biến thành từng khối và tối ưu lần lượt từng khối trong khi giữ cố định các khối còn lại, thay vì tối ưu đồng thời tất cả các biến. Trong mô hình nghiên cứu, toàn bộ các tham số cần điều khiển được chia thành ba khối
+biến vật lý tự nhiên: khối công suất phát ($\mathbf{p}$), khối phân bổ tốc độ chung
+($\boldsymbol{\eta}$), và khối tham số STAR--RIS ($\boldsymbol{\beta}, \boldsymbol{\theta}^T,
+\boldsymbol{\theta}^R$).
+
+Quy trình giải của AO diễn ra theo chu trình khép kín: bước 1 cố định các thông số của STAR--RIS và tỷ lệ
+tốc độ chung để tối ưu công suất; bước 2 cố định công suất và STAR--RIS để tối ưu phân bổ tốc độ chung;
+bước 3 cố định công suất và tốc độ chung để xoay pha và chỉnh năng lượng STAR--RIS; bước 4 lặp lại chu
+trình cho đến khi mức độ cải thiện của hàm mục tiêu trở nên không đáng kể.
+
+\subsection{Tối ưu luân phiên với cập nhật lân cận theo gradient sai phân (AO--SCA)}
+\label{ssec:sca}
+
+Sau khi cố định các khối còn lại, bài toán con của từng khối trong vòng lặp AO vẫn là bài toán phi lồi, tức
+hàm mục tiêu có thể có nhiều cực trị địa phương nên không giải trực tiếp được bằng các công cụ tối ưu lồi. Khung
+SCA do Scutari, Facchinei và Lampariello~\cite{Scutari2017SCA} đề xuất xử lý khó khăn này bằng cách thay bài toán
+phi lồi bằng một chuỗi bài toán xấp xỉ lồi đơn giản hơn: tại nghiệm hiện tại, thuật toán dựng một bài toán lồi
+xấp xỉ, giải nó để được nghiệm mới, rồi lặp lại cho đến khi nghiệm không còn cải thiện. Trong thiết kế
+thực nghiệm của luận văn, biến thể AO--SCA được cấu hình với hai cơ chế:
+\begin{enumerate}
+\item \textbf{Cơ chế chuyển khối khả thi:} Đối với công suất và tỷ lệ tốc độ chung (ràng buộc đơn hình),
+  các thành phần có tổng cố định nên muốn tăng một thành phần thì phải giảm thành phần khác. Thuật toán vì vậy
+  rút thử một lượng $\delta$ từ thành phần này để bù sang thành phần khác và giữ lại phép chuyển nếu hàm mục
+  tiêu tăng. Cách làm này giúp tìm cách phân bổ tốt hơn trong khi tổng tài nguyên luôn được giữ nguyên.
+\item \textbf{Cơ chế dò dốc sai phân và quay lui:} Với các góc pha và tỷ lệ năng lượng của bề mặt, thuật
+  toán sử dụng sai phân hữu hạn trung tâm (thử nghiệm lân cận $\pm\epsilon$) để ước lượng độ dốc cục bộ cho
+  toàn bộ $3N$ biến. Sau đó, thuật toán thực hiện một bước đi ngắn trong vùng an toàn kèm cơ chế quay lui tự động thu nhỏ bước đi nếu hiệu năng bị sụt giảm.
+\end{enumerate}
+Vì hàm mục tiêu của luận văn chứa phép lấy nhỏ nhất và phép lấy lớn nhất nên không trơn, luận văn không dựng
+bài toán lồi xấp xỉ ở mỗi bước như SCA kinh điển~\cite{Scutari2017SCA}, mà thay bằng hướng gradient sai phân
+hữu hạn có chiếu kèm quay lui. Tên gọi AO--SCA được giữ theo mã nguồn; về bản chất đây là một bộ giải bậc nhất
+theo khối, và các định lý hội tụ của khung SCA không áp dụng trực tiếp cho biến thể này.
+
+\subsection{Tìm kiếm theo lưới và căn pha giải tích (AO--Grid và AnalyticalRIS)}
+\label{ssec:grid-analytical}
+
+\textbf{a) Phương pháp tìm kiếm theo lưới (AO--Grid):} Khác với AO--SCA vốn chỉ nhích từng bước nhỏ dọc
+theo độ dốc cục bộ, AO--Grid áp dụng chiến thuật thử nghiệm trên một tập hợp các mốc giá trị rời rạc
+(lưới). Với khối công suất, việc lưới chứa mức $0$ tuyệt đối cho phép AO--Grid tắt hẳn các luồng riêng gây nhiễu mạnh trong hệ SISO. Với STAR--RIS, thuật toán quét qua từng tọa độ, thử hết các mốc năng lượng và
+góc pha cách đều trong vòng tròn $[-\pi, \pi)$, rồi chọn mốc có hiệu năng cao nhất. Thuật toán quét hai lượt xuôi và ngược độc lập rồi giữ nghiệm tốt hơn.
+
+\textbf{b) Phương pháp căn pha giải tích (AnalyticalRIS):} Đây là giải pháp đối chứng có độ phức tạp thấp
+nhất, tính toán toàn bộ nghiệm chỉ qua đúng một bước bằng công thức đóng mà không cần vòng lặp tối ưu: chia
+đều công suất phát, chia đều năng lượng cho phía phản xạ và phía truyền qua ($0,5 / 0,5$) và cài đặt góc dịch pha ngược
+chiều với góc pha của kênh ghép tầng tổng gộp để các tín hiệu cộng tăng cường. Tuy nhiên, vì chia đều công suất theo quy tắc cố định, AnalyticalRIS không
+khai thác được sự khác biệt giữa các người dùng và không thích ứng với can nhiễu; hiệu năng định lượng của
+phương pháp này được đánh giá ở Chương~\ref{chap:ket-qua}.
+
+\subsection{Đánh đổi giữa chất lượng nghiệm và độ trễ tính toán}
+\label{ssec:danh-doi-ly-thuyet}
+
+Sự đối lập giữa các phương pháp trên cho thấy một đánh đổi căn bản trong điều khiển vô tuyến:
+\begin{itemize}
+\item \textbf{Nhóm tối ưu lặp (AO--Grid và AO--SCA):} Tìm kiếm trực tiếp trên miền biến vật lý nên có thể
+  cho nghiệm chất lượng cao. Tuy nhiên, mỗi kịch bản kênh đòi hỏi đánh giá lại hàm mục tiêu rất nhiều lần,
+  nên chi phí tính toán lớn và nghiệm có thể lỗi thời khi kênh biến thiên nhanh.
+\item \textbf{Phương pháp giải tích (AnalyticalRIS):} Ra quyết định chỉ qua một bước tính nên rất nhanh,
+  nhưng không tối ưu công suất và không xét đến QoS nên chất lượng nghiệm thấp.
+\end{itemize}
+Đánh đổi này là động lực để nghiên cứu DRL: chi phí tính toán lặp được chuyển sang giai đoạn huấn luyện ngoại
+tuyến. Khi triển khai trực tuyến, mạng nơ-ron chỉ cần một lượt lan truyền xuôi để đưa ra quyết định, hướng tới
+chất lượng nghiệm gần nhóm tối ưu lặp với độ trễ gần phương pháp giải tích. Cơ chế chi tiết của ba phương pháp đối chiếu được trình bày ở
+Mục~\ref{sec:doi-chieu-ao}.
+
+\section{Các nghiên cứu liên quan}
+\label{sec:nghien-cuu-lien-quan}
+
+Để giải quyết bài toán gia tăng hiệu quả phổ tần, mở rộng vùng phủ sóng và tối ưu hóa tài nguyên vô tuyến
+trong các mạng thế hệ mới, các công trình khoa học liên quan trực tiếp đến luận văn có thể được tổng hợp và
+phân loại thành bốn nhóm nghiên cứu chính. Bảng~\ref{tab:ch1-nghien-cuu} tổng hợp các công trình tiêu biểu, làm rõ sự kế thừa cũng như giới hạn so với định hướng tiếp cận của luận văn. Bốn nhóm nghiên cứu gồm:
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp các công trình nghiên cứu tiêu biểu liên quan}
+\label{tab:ch1-nghien-cuu}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.8cm} Y Y@{}}
+\toprule
+\textbf{Công trình} & \textbf{Hệ thống và phương pháp} & \textbf{Điểm liên quan và giới hạn so với luận văn} \\
+\midrule
+Mao và cộng sự (2018, 2022)~\cite{Mao2018RSMABridging, Mao2022RSMAFundamentals} & RSMA đa người dùng; phân tích bậc tự do và tối ưu hóa bộ tiền mã hóa. & Cung cấp nền tảng lý thuyết phân chia luồng chung và
+luồng riêng; nghiên cứu chưa xét đến sự hiện diện của STAR--RIS và bài toán biểu diễn hành động cho DRL. \\
+\addlinespace
+Xu, Mu và cộng sự (2021)~\cite{Xu2021STARRIS, Mu2021STARAided} & Đề xuất mô hình phần cứng STAR--RIS; thiết
+lập ba giao thức ES, MS và TS. & Cung cấp mô hình truyền và phản xạ đồng thời và cơ chế bảo toàn năng lượng;
+chưa giải quyết bài toán tối ưu phân bổ tài nguyên bằng DRL. \\
+\addlinespace
+Li và cộng sự (2022)~\cite{Li2022RSMARISInterplay} & Mạng RIS kết hợp RSMA; phân tích tương tác và so sánh
+miền tốc độ. & Làm rõ tiềm năng kết hợp của hai công nghệ; nghiên cứu chưa tập trung vào cấu trúc đặc thù của
+hệ SISO và thiết kế bộ giải mã hành động cho học máy. \\
+\addlinespace
+Meng và cộng sự (2024)~\cite{Meng2024PPOSTARRSMA} & STAR--RIS hỗ trợ RSMA cho hệ MISO đa người dùng; sử dụng thuật
+toán PPO. & Cho thấy PPO có thể áp dụng tốt cho bài toán liên tục; luận văn mở rộng việc khảo sát và đối
+chiếu sang nhóm off-policy (DDPG, TD3) cùng các phương pháp tối ưu lặp AO trên cùng một hệ thống. \\
+\addlinespace
+Zhong và cộng sự (2022)~\cite{Zhong2022HybridRLSTAR} & STAR--RIS với mô hình pha ghép; sử dụng học tăng
+cường lai (Hybrid DDPG, DDPG kết hợp Deep Q-Network). & Khai thác cơ chế điều khiển phần tử STAR--RIS; tuy nhiên mục tiêu tối
+ưu (tiết kiệm công suất) và mô hình mạng không sử dụng kỹ thuật RSMA trong hệ SISO như luận văn. \\
+\addlinespace
+Ge và cộng sự (2024)~\cite{Ge2024RSMAMassiveMIMO} & STAR--RIS hỗ trợ RSMA trong hệ thống Massive MIMO;
+phương pháp leo dốc gradient có chiếu. & Hệ thống sử dụng số lượng lớn anten tại trạm gốc và mục tiêu tối ưu khác
+biệt; không phản ánh được hiện tượng nhiễu liên luồng mạnh do thiếu véc-tơ tạo búp sóng không gian của
+hệ SISO. \\
+\bottomrule
+\end{tabularx}
+\tablesource{Tác giả tự tổng hợp từ các công trình trích dẫn khoa học (2026)}
+\end{table}
+\begin{enumerate}
+\item \textbf{Nhóm nghiên cứu về nền tảng và nguyên lý của kỹ thuật RSMA:} Các công trình tiên phong của
+  Mao, Clerckx và cộng sự (2018, 2022)~\cite{Mao2018RSMABridging, Mao2022RSMAFundamentals} cùng Joudeh và
+  Clerckx (2016)~\cite{Joudeh2016RSMASumRate} đã chỉ ra ưu điểm của RSMA như một cầu nối mềm dẻo giữa SDMA
+  và NOMA, mang lại hiệu năng truyền dẫn cao và bền vững ngay cả trong điều kiện CSI không hoàn hảo hay mạng
+  bị quá tải.
+\item \textbf{Nhóm nghiên cứu về bề mặt thông minh RIS và STAR--RIS:} Bắt đầu từ các công trình đặt nền
+  móng của Di Renzo và cộng sự (2020)~\cite{DiRenzo2020SmartRadio}, Wu và Zhang (2019,
+  2021)~\cite{Wu2019IRSBeamforming, Wu2021IRSTutorial} cho RIS phản xạ, các nghiên cứu của Xu, Liu, Mu và
+  cộng sự (2021)~\cite{Xu2021STARRIS, Mu2021STARAided} cùng Khalid và cộng sự
+  (2022)~\cite{Khalid2022STARDesign} đã đề xuất mô hình STAR--RIS với vùng phủ sóng toàn không gian
+  $360^\circ$ và các giao thức vận hành ES, MS, TS.
+\item \textbf{Nhóm nghiên cứu về sự kết hợp giữa RSMA và RIS/STAR--RIS:} Các công trình của Li và cộng sự
+  (2022)~\cite{Li2022RSMARISInterplay}, Ge và cộng sự (2024)~\cite{Ge2024RSMAMassiveMIMO}, Hashempour và
+  cộng sự (2024)~\cite{Hashempour2024SecureSTARRS} cùng các nghiên cứu khác~\cite{Aboumahmoud2024RISRSMASurvey,
+  Liu2024DiscretePhaseRSMARate, Maghrebi2024CooperativeActiveSTAR} đã cho thấy lợi ích của việc kết hợp
+  công cụ quản lý nhiễu mềm dẻo RSMA với khả năng định hình môi trường truyền sóng của RIS và STAR--RIS, dù
+  hầu hết vẫn tiếp cận bằng tối ưu hóa lặp truyền thống trên hệ đa anten MISO/MIMO.
+\item \textbf{Nhóm nghiên cứu ứng dụng DRL:} Zhong và cộng sự
+  (2022)~\cite{Zhong2022HybridRLSTAR} áp dụng DRL lai để điều khiển STAR--RIS tiết kiệm công suất phát; đặc
+  biệt Meng và cộng sự (2024)~\cite{Meng2024PPOSTARRSMA} đã ứng dụng thành công thuật toán PPO kết hợp phương pháp xử lý thỏa mãn ràng buộc để tối đa hóa tổng tốc độ trong mạng MISO STAR--RIS hỗ trợ RSMA.
+\end{enumerate}
+
+
+\FloatBarrier
+
+
+\section{Khoảng trống nghiên cứu và định vị của luận văn}
+\label{sec:khoang-trong}
+
+Qua việc tổng hợp và phân tích các công trình nghiên cứu liên quan, có thể nhận thấy sự kết hợp giữa RSMA, STAR--RIS và DRL đang là một chủ đề thu hút sự quan tâm lớn của cộng đồng học thuật.
+Tuy nhiên, bài toán tối ưu phân bổ tài nguyên mà luận văn này hướng tới tồn tại một giao điểm đặc thù và
+một khoảng trống nghiên cứu rõ rệt:
+\begin{itemize}
+\item \textbf{Đặc thù của hệ thống SISO và tính chất nhiễu phức tạp:} Phần lớn các công trình hiện nay về
+  RSMA kết hợp STAR--RIS đều khảo sát trên hệ thống đa anten (MISO hoặc Massive MIMO), nơi trạm gốc có thể
+  tận dụng các véc-tơ tiền mã hóa không gian nhiều chiều để hỗ trợ phân tách các luồng tín hiệu. Ngược lại,
+  trong hệ thống SISO mà luận văn nghiên cứu, trạm gốc chỉ có một anten phát, không có khả năng tạo búp sóng không gian để phân tách các luồng riêng, dẫn đến mức can nhiễu nội bộ rất lớn.
+\item \textbf{Thách thức khi để DRL tự học trên không gian hành động nguyên bản:} Nếu áp dụng DRL theo cách tiếp cận thông thường, tức là xem mạng nơ-ron như một hộp đen và yêu cầu mạng học từ đầu trên toàn bộ không gian hành động vật lý, tác tử sẽ phải vừa học được rằng nhiều luồng riêng gây nhiễu lẫn nhau, vừa học cách chọn người dùng ưu tiên, vừa phải thỏa mãn các ràng buộc bảo toàn năng lượng và phân chia tốc độ, khiến quá trình huấn luyện dễ bị mất ổn
+  định.
+\item \textbf{Hạn chế về chi phí tính toán của các phương pháp tối ưu lặp:} Các phương pháp tối ưu hóa toán
+  học truyền thống (như nhóm AO) có thể tìm được nghiệm có chất lượng tổng tốc độ tốt nhưng đòi hỏi đánh giá lại hàm mục tiêu rất nhiều lần, làm tăng đáng kể độ trễ tính toán, khó đáp ứng yêu cầu phân bổ trực tuyến trong môi trường truyền sóng biến
+  thiên nhanh.
+\end{itemize}
+
+Xuất phát từ những phân tích trên, khoảng trống nghiên cứu mà luận văn tập trung giải quyết không phải là đề xuất một thuật toán DRL mới, mà là bài toán thiết kế cách biểu diễn hành động
+có cấu trúc vật lý.
+
+\section{Kết luận chương}
+\label{sec:ket-luan-ch1}
+
+Chương~\ref{chap:co-so-ly-thuyet} đã trình bày bài toán phân bổ tài nguyên dưới ảnh hưởng của nhiễu liên người
+dùng, sự phát triển của các kỹ thuật đa truy cập từ OMA, SDMA, NOMA đến RSMA, nguyên lý của STAR--RIS ở chế độ
+ES, ba thuật toán DDPG, TD3, PPO và các phương pháp tối ưu truyền thống dùng để đối chiếu. Từ tổng quan các
+nghiên cứu liên quan, chương xác định khoảng trống nghiên cứu là bài toán phân bổ tài nguyên trong hệ SISO
+STAR--RIS hỗ trợ RSMA bằng DRL với bộ giải mã hành động có cấu trúc vật lý.
+Chương~\ref{chap:mo-hinh-he-thong} xây dựng mô hình toán học của hệ thống này.

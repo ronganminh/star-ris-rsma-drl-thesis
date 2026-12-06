@@ -1,0 +1,40 @@
+{
+  "purpose": "re-select the reported checkpoint under a different validation_violation_tolerance without retraining",
+  "retained_set": "pareto front over high mean_qos_fraction, high mean_all_qos, low mean_violation, high mean_sum_rate",
+  "covers": [
+    "validation_qos_fraction_target",
+    "validation_all_qos_target",
+    "validation_violation_tolerance"
+  ],
+  "state_scope": "policy",
+  "count": 3,
+  "candidates": [
+    {
+      "eval_step": 40000,
+      "checkpoint": "candidate_step40000.pt",
+      "mean_sum_rate": 12.483571647212527,
+      "mean_violation": 0.0010773857712942992,
+      "mean_qos_fraction": 0.991,
+      "mean_all_qos": 0.988,
+      "mean_reward": 12.474200565116055
+    },
+    {
+      "eval_step": 45000,
+      "checkpoint": "candidate_step45000.pt",
+      "mean_sum_rate": 12.454456543395215,
+      "mean_violation": 0.0007596503589697583,
+      "mean_qos_fraction": 0.99625,
+      "mean_all_qos": 0.995,
+      "mean_reward": 12.447876539915347
+    },
+    {
+      "eval_step": 100000,
+      "checkpoint": "candidate_step100000.pt",
+      "mean_sum_rate": 12.442977606774377,
+      "mean_violation": 1.1654478708608195e-05,
+      "mean_qos_fraction": 0.99925,
+      "mean_all_qos": 0.999,
+      "mean_reward": 12.44288400873971
+    }
+  ]
+}

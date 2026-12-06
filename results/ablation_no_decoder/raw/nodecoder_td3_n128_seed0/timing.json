@@ -1,0 +1,26 @@
+{
+  "started_at_utc": "2026-12-04T16:05:50.872240+00:00",
+  "finished_at_utc": "2026-12-04T16:20:32.336973+00:00",
+  "training_call_seconds": 878.7566733279999,
+  "training": {
+    "training_seconds": 871.0893440189999,
+    "environment_interactions": 100000,
+    "interactions_per_second": 114.79878692881684,
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "peak_gpu_memory_mb": 56.009765625,
+    "python_version": "3.13.16",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "numpy_version": "2.1.3",
+    "pandas_version": "2.3.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+  },
+  "test_evaluation_seconds": {
+    "initial": 0.8709173229999578,
+    "best": 0.8620120479999969,
+    "latest": 0.8919172139999318
+  },
+  "test_evaluation_total_seconds": 2.6248465849998865,
+  "total_wall_seconds": 881.4647787749999
+}

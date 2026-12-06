@@ -1,0 +1,8 @@
+method,n_ris,device,seeds,no_decoder_mean,no_decoder_sd,no_decoder_all_qos,v6_mean,v6_sd,v6_all_qos,drop_percent
+td3,32,Apple M2 CPU,5,10.894,0.648,0.9848,16.326,0.293,0.9898,33.3
+td3,32,Kaggle Tesla T4,5,11.631,0.789,0.9736,16.326,0.293,0.9898,28.8
+ddpg,32,Apple M2 CPU,5,10.659,0.951,0.9808,16.852,0.117,0.993,36.7
+ddpg,32,Kaggle Tesla T4,5,11.077,1.109,0.9656,16.852,0.117,0.993,34.3
+ppo,32,Apple M2 CPU,5,3.318,1.576,0.1614,15.466,2.304,0.9916,78.5
+ppo,32,Kaggle Tesla T4,5,3.504,0.904,0.208,15.466,2.304,0.9916,77.3
+td3,128,Kaggle Tesla T4,5,12.951,0.563,0.986,20.92,0.076,0.9996,38.1

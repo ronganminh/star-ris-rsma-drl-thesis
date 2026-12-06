@@ -1,0 +1,148 @@
+% Phần đầu luận văn. Trang bìa giữ nguyên tên đề tài đã được trường duyệt.
+\begin{titlepage}
+\centering
+{\bfseries\fontsize{14}{17}\selectfont \UniversityName\par}
+\vspace{1.5cm}
+\IfFileExists{figures/logo_uth.png}{%
+  \includegraphics[width=8.0cm]{figures/logo_uth.png}\par
+}{%
+  \fbox{\parbox[c][2.4cm][c]{8.0cm}{\centering\bfseries LOGO UTH}}\par
+}
+\vspace{1.4cm}
+{\bfseries\fontsize{16}{20}\selectfont \AuthorName\par}
+\vfill
+{\bfseries\fontsize{20}{25}\selectfont \ThesisTitle\par}
+\vfill
+{\bfseries\fontsize{16}{20}\selectfont LUẬN VĂN THẠC SĨ\par}
+\vspace{0.4cm}
+{\fontsize{16}{20}\selectfont Ngành: \MajorName\par}
+{\fontsize{16}{20}\selectfont Mã số: \MajorCode\par}
+\vfill
+{\fontsize{13}{16}\selectfont \CompletionPlace, năm \CompletionYear\par}
+\end{titlepage}
+
+\begin{titlepage}
+\centering
+{\bfseries\fontsize{14}{17}\selectfont \UniversityName\par}
+\vspace{1.5cm}
+\IfFileExists{figures/logo_uth.png}{%
+  \includegraphics[width=8.0cm]{figures/logo_uth.png}\par
+}{%
+  \fbox{\parbox[c][2.4cm][c]{8.0cm}{\centering\bfseries LOGO UTH}}\par
+}
+\vspace{1.2cm}
+{\bfseries\fontsize{16}{20}\selectfont \AuthorName\par}
+\vfill
+{\bfseries\fontsize{20}{25}\selectfont \ThesisTitle\par}
+\vfill
+{\bfseries\fontsize{16}{20}\selectfont LUẬN VĂN THẠC SĨ\par}
+\vspace{0.35cm}
+{\fontsize{16}{20}\selectfont Ngành: \MajorName\par}
+{\fontsize{16}{20}\selectfont Mã số: \MajorCode\par}
+\vspace{1.2cm}
+\begin{flushleft}
+\hspace{2.5cm}{\bfseries\fontsize{14}{18}\selectfont NGƯỜI HƯỚNG DẪN KHOA HỌC:}\par
+\hspace{4.3cm}{\fontsize{14}{18}\selectfont 1. \SupervisorOne}\par
+\hspace{4.3cm}{\fontsize{14}{18}\selectfont 2. \SupervisorTwo}\par
+\end{flushleft}
+\vfill
+{\fontsize{13}{16}\selectfont \CompletionPlace, năm \CompletionYear\par}
+\end{titlepage}
+
+\clearpage
+\chapter*{LỜI CAM ĐOAN}
+Tôi xin cam đoan đây là công trình nghiên cứu của riêng tôi. Các số liệu, kết quả nêu trong luận văn là trung thực và chưa từng được công bố trong bất kỳ công trình nào khác. Mọi sự giúp đỡ cho việc thực hiện luận văn này đã được cảm ơn và các thông tin trích dẫn trong luận văn đã được chỉ rõ nguồn gốc.
+
+Tôi xin chịu trách nhiệm về đề tài nghiên cứu của mình.
+
+\vspace{1.2cm}
+\begin{flushright}
+TP. Hồ Chí Minh, tháng 4 năm 2026\\
+Tác giả luận văn\\[2.2cm]
+Nguyễn Duy Thanh
+\end{flushright}
+
+\clearpage
+\chapter*{LỜI CẢM ƠN}
+Để hoàn thành luận văn này, tôi đã nhận được sự giúp đỡ và hỗ trợ quý báu từ nhiều cá nhân và tổ chức. Tôi xin bày tỏ lòng biết ơn sâu sắc tới:
+
+TS. Trần Thiên Thanh và TS. Ngô Hoàng Tú, những người hướng dẫn khoa học đã tận tình chỉ bảo, định hướng và hỗ trợ tôi trong suốt quá trình thực hiện luận văn. Sự chỉ dẫn sâu sắc và tinh thần nghiêm túc trong nghiên cứu của các Thầy, cô là nguồn động lực to lớn giúp tôi hoàn thành công trình này.
+
+Ban lãnh đạo và các thầy cô giảng viên Viện Đào tạo Sau đại học, Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh đã trang bị cho tôi nền tảng kiến thức vững chắc và tạo môi trường học thuật thuận lợi để thực hiện nghiên cứu này.
+
+Gia đình, bạn bè và đồng nghiệp đã luôn động viên, khích lệ và tạo điều kiện tốt nhất cho tôi trong suốt quá trình học tập và nghiên cứu.
+
+Mặc dù đã có nhiều cố gắng, song luận văn không tránh khỏi những thiếu sót. Tôi rất mong nhận được ý kiến đóng góp của quý thầy cô và các bạn đọc để công trình được hoàn thiện hơn.
+
+Xin trân trọng cảm ơn!
+
+\vspace{1.2cm}
+\begin{flushright}
+TP. Hồ Chí Minh, tháng 4 năm 2026\\
+Tác giả luận văn\\[2.2cm]
+Nguyễn Duy Thanh
+\end{flushright}
+
+% Trường không yêu cầu Tóm tắt và Abstract. Sau lời cảm ơn đi thẳng vào các danh mục.
+\clearpage
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage
+
+\chapter*{DANH MỤC TỪ VIẾT TẮT}
+\begin{longtable}{p{2.3cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{5.7cm}}
+\toprule
+\textbf{Từ viết tắt} & \textbf{Tiếng Anh} & \textbf{Tiếng Việt}\tabularnewline
+\midrule
+\endfirsthead
+\toprule
+\textbf{Từ viết tắt} & \textbf{Tiếng Anh} & \textbf{Tiếng Việt}\tabularnewline
+\midrule
+\endhead
+AO & Alternating Optimization & Tối ưu luân phiên\\
+AWGN & Additive White Gaussian Noise & Tạp âm Gaussian trắng cộng tính\\
+BS & Base Station & Trạm gốc\\
+CDMA & Code Division Multiple Access & Đa truy cập phân chia theo mã\\
+CPU & Central Processing Unit & Bộ xử lý trung tâm\\
+CSI & Channel State Information & Thông tin trạng thái kênh\\
+DDPG & Deep Deterministic Policy Gradient & \\
+DRL & Deep Reinforcement Learning & Học tăng cường sâu\\
+EMA & Exponential Moving Average & Trung bình trượt hàm mũ\\
+ES & Energy Splitting & Phân chia năng lượng\\
+FC & Fully Connected & Lớp kết nối đầy đủ\\
+FDMA & Frequency Division Multiple Access & Đa truy cập phân chia theo tần số\\
+FPGA & Field-Programmable Gate Array & Mảng cổng lập trình được\\
+GAE & Generalized Advantage Estimation & Ước lượng ưu thế tổng quát\\
+IUI & Inter-User Interference & Nhiễu liên người dùng\\
+KKT & Karush--Kuhn--Tucker & \\
+LayerNorm & Layer Normalization & Chuẩn hóa theo lớp\\
+MIMO & Multiple-Input Multiple-Output & Nhiều đầu vào, nhiều đầu ra\\
+MISO & Multiple-Input Single-Output & Nhiều đầu vào, một đầu ra\\
+MLP & Multilayer Perceptron & Mạng perceptron đa lớp\\
+MS & Mode Switching & Chuyển chế độ\\
+NOMA & Non-Orthogonal Multiple Access & Đa truy cập phi trực giao\\
+OFDMA & Orthogonal Frequency Division Multiple Access & Đa truy cập phân chia theo tần số trực giao\\
+OMA & Orthogonal Multiple Access & Đa truy cập trực giao\\
+PPO & Proximal Policy Optimization & \\
+QoS & Quality of Service & Chất lượng dịch vụ\\
+ReLU & Rectified Linear Unit & Hàm kích hoạt tuyến tính chỉnh lưu\\
+RIS & Reconfigurable Intelligent Surface & Bề mặt thông minh tái cấu hình\\
+RSMA & Rate-Splitting Multiple Access & Đa truy cập phân chia tốc độ\\
+SCA & Successive Convex Approximation & Xấp xỉ lồi liên tiếp\\
+SDMA & Space-Division Multiple Access & Đa truy cập phân chia theo không gian\\
+SDR & Software-Defined Radio & Vô tuyến định nghĩa bằng phần mềm\\
+SIC & Successive Interference Cancellation & Khử nhiễu liên tiếp\\
+SINR & Signal-to-Interference-plus-Noise Ratio & Tỷ số tín hiệu trên nhiễu cộng tạp âm\\
+SISO & Single-Input Single-Output & Một đầu vào, một đầu ra\\
+SNR & Signal-to-Noise Ratio & Tỷ số tín hiệu trên tạp âm\\
+STAR--RIS & Simultaneously Transmitting and Reflecting Reconfigurable Intelligent Surface & Bề mặt thông minh tái cấu hình đồng thời truyền và phản xạ\\
+TD3 & Twin Delayed Deep Deterministic Policy Gradient & \\
+TDMA & Time Division Multiple Access & Đa truy cập phân chia theo thời gian\\
+TS & Time Switching & Chia theo thời gian\\
+UE & User Equipment & Thiết bị người dùng\\
+\bottomrule
+\end{longtable}
+\clearpage

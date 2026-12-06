@@ -1,0 +1,56 @@
+{
+  "tag": "nodecoder_ppo_n32",
+  "method": "ppo",
+  "seed": 1,
+  "parameterization": "physical_v3",
+  "train_steps": 100000,
+  "test_bank_checksum": "6ec54735c1c2c35cd253d9d3d23295783293b6d64c65204dfcab16b2d59ebbef",
+  "train_seconds": 227.70802233600003,
+  "timing": {
+    "started_at_utc": "2026-12-05T07:37:09.597397+00:00",
+    "finished_at_utc": "2026-12-05T07:41:01.921617+00:00",
+    "training_call_seconds": 227.70802233600003,
+    "training": {
+      "training_seconds": 219.712718291,
+      "environment_interactions": 100000,
+      "interactions_per_second": 455.1397878913606,
+      "device": "cuda",
+      "device_name": "Tesla T4",
+      "peak_gpu_memory_mb": 30.01171875,
+      "python_version": "3.13.16",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "numpy_version": "2.1.3",
+      "pandas_version": "2.3.3",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+    },
+    "test_evaluation_seconds": {
+      "initial": 1.478303545000017,
+      "best": 1.590466412000012,
+      "latest": 1.5085465980000095
+    },
+    "test_evaluation_total_seconds": 4.5773165550000385,
+    "total_wall_seconds": 232.32423311700003
+  },
+  "checkpoints": {
+    "initial": {
+      "sum_rate_mean": 2.100257477061623,
+      "qos_fraction_mean": 0.47525,
+      "all_qos_mean": 0.002,
+      "violation_mean": 0.47116864046509704
+    },
+    "best": {
+      "sum_rate_mean": 4.129933337870549,
+      "qos_fraction_mean": 0.831,
+      "all_qos_mean": 0.424,
+      "violation_mean": 0.11058704480424598
+    },
+    "latest": {
+      "sum_rate_mean": 4.129933337870549,
+      "qos_fraction_mean": 0.831,
+      "all_qos_mean": 0.424,
+      "violation_mean": 0.11058704480424598
+    }
+  },
+  "learning_gain_vs_initial": 2.0296758608089256
+}

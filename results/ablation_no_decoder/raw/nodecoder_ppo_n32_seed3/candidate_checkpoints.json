@@ -1,0 +1,67 @@
+{
+  "purpose": "re-select the reported checkpoint under a different validation_violation_tolerance without retraining",
+  "retained_set": "pareto front over high mean_qos_fraction, high mean_all_qos, low mean_violation, high mean_sum_rate",
+  "covers": [
+    "validation_qos_fraction_target",
+    "validation_all_qos_target",
+    "validation_violation_tolerance"
+  ],
+  "state_scope": "policy",
+  "count": 6,
+  "candidates": [
+    {
+      "eval_step": 45056,
+      "checkpoint": "candidate_step45056.pt",
+      "mean_sum_rate": 2.2971893087843003,
+      "mean_violation": 0.3467779641354585,
+      "mean_qos_fraction": 0.56825,
+      "mean_all_qos": 0.012,
+      "mean_reward": -1.2848090317288128
+    },
+    {
+      "eval_step": 65536,
+      "checkpoint": "candidate_step65536.pt",
+      "mean_sum_rate": 2.3190089393109656,
+      "mean_violation": 0.29891593725724147,
+      "mean_qos_fraction": 0.5825,
+      "mean_all_qos": 0.007,
+      "mean_reward": -0.7061697821478131
+    },
+    {
+      "eval_step": 81920,
+      "checkpoint": "candidate_step81920.pt",
+      "mean_sum_rate": 2.268253696539464,
+      "mean_violation": 0.28935538609348577,
+      "mean_qos_fraction": 0.5765,
+      "mean_all_qos": 0.004,
+      "mean_reward": -0.6347375532951751
+    },
+    {
+      "eval_step": 90112,
+      "checkpoint": "candidate_step90112.pt",
+      "mean_sum_rate": 2.2510135112827543,
+      "mean_violation": 0.27994739830617477,
+      "mean_qos_fraction": 0.59275,
+      "mean_all_qos": 0.004,
+      "mean_reward": -0.5778462506997539
+    },
+    {
+      "eval_step": 96256,
+      "checkpoint": "candidate_step96256.pt",
+      "mean_sum_rate": 2.2413671285774437,
+      "mean_violation": 0.26431473709200737,
+      "mean_qos_fraction": 0.597,
+      "mean_all_qos": 0.008,
+      "mean_reward": -0.40433726413453314
+    },
+    {
+      "eval_step": 100000,
+      "checkpoint": "candidate_step100000.pt",
+      "mean_sum_rate": 2.2124122710175516,
+      "mean_violation": 0.2561795334083057,
+      "mean_qos_fraction": 0.5935,
+      "mean_all_qos": 0.008,
+      "mean_reward": -0.3388058780547359
+    }
+  ]
+}

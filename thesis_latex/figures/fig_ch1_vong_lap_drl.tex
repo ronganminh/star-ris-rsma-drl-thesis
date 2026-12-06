@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,line width=0.5pt]
+\node[box,text width=2.6cm,minimum height=1.0cm] (env) at (0,0)
+     {Môi trường\\ STAR--RIS--RSMA};
+\node[box,text width=2.4cm,minimum height=1.0cm] (st)  at (3.9,0)
+     {Trạng thái\\ CSI chuẩn hóa};
+\node[box,text width=2.4cm,minimum height=1.0cm] (ac)  at (7.6,0)
+     {Actor\\ (chính sách)};
+\node[box,fill=cChung!10,text width=2.6cm,minimum height=1.0cm] (dec) at (7.6,-2.2)
+     {Bộ giải mã\\ hành động vật lý};
+\node[box,text width=2.6cm,minimum height=1.0cm] (rw)  at (1.9,-2.2)
+     {Tốc độ, QoS\\ và phần thưởng};
+
+\draw[->] (env) -- (st);
+\draw[->] (st)  -- (ac);
+\draw[->] (ac)  -- (dec);
+\draw[->] (dec) -- (rw);
+\draw[->] (rw.north) -- (1.9,-1.05) -- (0,-1.05) -- (env.south);
+% tin hieu hoc: vong phia duoi roi len canh phai, khong cat o nao
+\draw[->] (rw.south) -- (1.9,-3.45) -- (9.55,-3.45) -- (9.55,0.95) -- (7.6,0.95) -- (ac.north);
+\node[font=\tiny,anchor=north,fill=white,inner sep=1.5pt] at (5.7,-3.42)
+     {tín hiệu học (cập nhật trọng số)};
+\end{tikzpicture}

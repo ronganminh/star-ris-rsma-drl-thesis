@@ -1,0 +1,25 @@
+{
+  "eval_step": 25000,
+  "mean_reward": 11.926225678025924,
+  "mean_sum_rate": 11.927283861158834,
+  "mean_qos_fraction": 0.999,
+  "mean_all_qos": 0.999,
+  "mean_violation": 0.00012759886357561117,
+  "qos_fraction_gap": 0.0,
+  "all_qos_gap": 0.0,
+  "violation_gap": 0.0,
+  "normalized_qos_fraction_gap": 0.0,
+  "normalized_all_qos_gap": 0.0,
+  "normalized_violation_gap": 0.0,
+  "constraint_gap": 0.0,
+  "feasible": true,
+  "selection_key": [
+    1,
+    11.927283861158834,
+    -0.00012759886357561117,
+    0.999,
+    0.999,
+    11.926225678025924
+  ],
+  "validation_seconds": 0.7538066249999815
+}

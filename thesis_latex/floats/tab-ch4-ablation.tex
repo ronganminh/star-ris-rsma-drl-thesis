@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption[Thử nghiệm loại bỏ bộ giải mã hành động]{Thử nghiệm loại bỏ bộ giải mã hành động: tổng tốc độ (trung bình $\pm$ độ lệch chuẩn giữa năm hạt giống, bit/s/Hz) và xác suất tất cả UE đạt QoS trên $1.000$ kịch bản kiểm thử}
+\label{tab:ch4-ablation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccrcc@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Tổng tốc độ (bit/s/Hz)}} & & \multicolumn{2}{c@{}}{\textbf{Xác suất đạt QoS}} \\
+\cmidrule(lr){3-5}\cmidrule(l){7-8}
+\textbf{Thuật toán} & $N$ & Có bộ giải mã & Không bộ giải mã & Chênh lệch & \textbf{Giảm} & Có & Không \\
+\midrule
+TD3  & $32$  & 16,326 $\pm$ 0,293 & 11,631 $\pm$ 0,789 & 4,70 & $28,8\%$ & 0,9898 & 0,9736 \\
+DDPG & $32$  & 16,852 $\pm$ 0,117 & 11,077 $\pm$ 1,109 & 5,78 & $34,3\%$ & 0,9930 & 0,9656 \\
+PPO  & $32$  & 15,466 $\pm$ 2,304 & 3,504 $\pm$ 0,904  & 11,96 & $77,3\%$ & 0,9916 & 0,2080 \\
+TD3  & $128$ & 20,920 $\pm$ 0,076 & 12,951 $\pm$ 0,563 & 7,97 & $38,1\%$ & 0,9996 & 0,9860 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\linewidth}{\scriptsize Ghi chú: cột "Có bộ giải mã" là bản V6 đã công bố ở Bảng~\ref{tab:ch4-tong-toc-do} và Bảng~\ref{tab:ch4-qos}. Cột "Không bộ giải mã" huấn luyện lại năm hạt giống trên GPU Tesla T4 (Kaggle) với cùng cấu hình, cùng ba ngân hàng kịch bản đã khóa và cùng quy tắc chọn điểm lưu, chỉ thay bộ giải mã bằng phép chiếu thẳng lên miền vật lý. Mức giảm tính trên trung bình. Nguồn gốc dữ liệu ghi ở Phụ lục~\ref{sec:nguon-goc-ablation}.}
+\tablesource{Tác giả tổng hợp từ kết quả kiểm thử đã khóa (2026)}
+\end{table}
