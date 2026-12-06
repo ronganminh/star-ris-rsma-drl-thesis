@@ -5,74 +5,66 @@ Thư mục `references/pdfs/` chứa PDF của các tài liệu trong `thesis_la
 đánh số theo thứ tự trích lần đầu). Bảng dưới đây đối chiếu hai hệ số theo bản **v8**. Danh mục nguồn tải:
 `open_access_pdfs.tsv`.
 
-## Tài liệu đang được trích trong luận văn v8
+## Ánh xạ số trích dẫn [n] ↔ khóa BibTeX ↔ file (sinh tự động từ `thesis_latex/main.bbl` ngày 06/12/2026)
 
-| [n] v8 | Khóa BibTeX | Tài liệu | File trong `references/pdfs/` |
+Số [n] là thứ tự trong Danh mục tài liệu tham khảo của bản PDF hiện tại (biblatex IEEE đánh số theo lần trích đầu). Mọi bảng ánh xạ cũ (theo bản v8) không còn đúng và đã được thay bằng bảng này; sinh lại bằng `python scripts/make_reference_mapping.py` sau mỗi lần đổi danh mục.
+
+| [n] | Khóa BibTeX | Tác giả đầu, năm | File trong `references/pdfs/` |
 |---|---|---|---|
-| [1] | Mao2018RSMABridging | Mao, Clerckx, Li 2018 – RSMA bridging SDMA/NOMA | `02_mao_2018_rsma_bridging.pdf` |
-| [2] | Ding2017NOMASurvey | Ding et al. 2017 – NOMA survey (IEEE JSAC) | `33_ding_2017_noma_survey.pdf` |
-| [3] | Islam2017PowerDomainNOMA | Islam, Avazov, Dobre, Kwak 2017 – power-domain NOMA (IEEE COMST) | `42_islam_2017_power_domain_noma.pdf` |
-| [4] | Clerckx2021NOMACritical | Clerckx et al. 2021 – Is NOMA efficient? | `05_clerckx_2021_noma_critical.pdf` |
-| [5] | Mao2022RSMAFundamentals | Mao et al. 2022 – RSMA fundamentals & survey | `01_mao_2022_rsma_fundamentals.pdf` |
-| [6] | Wu2019IRSBeamforming | Wu & Zhang 2019 – IRS beamforming | `08_wu_2019_irs_beamforming.pdf` |
-| [7] | DiRenzo2020SmartRadio | Di Renzo et al. 2020 – smart radio environments | `11_di_renzo_2020_smart_radio_environments.pdf` |
-| [8] | Xu2021STARRIS | Xu, Liu, Mu, Dobre 2021 – STAR-RISs | `14_xu_2021_star_ris.pdf` |
-| [9] | Mu2021STARAided | Mu et al. 2021 – STAR-RIS aided wireless | `15_mu_2021_star_ris_aided_wireless.pdf` |
-| [10] | Mnih2015DQN | Mnih et al. 2015 – DQN (Nature) | **không đưa vào repo** (bản Nature) |
-| [11] | Joudeh2016RSMASumRate | Joudeh & Clerckx 2016 – RS sum-rate | `03_joudeh_2016_rsma_sum_rate.pdf` |
-| [12] | Wu2021IRSTutorial | Wu et al. 2021 – IRS tutorial | `13_wu_2021_irs_tutorial.pdf` |
-| [13] | Khalid2022STARDesign | Khalid et al. 2022 – STAR-RIS design | `18_khalid_2022_star_design_guidelines.pdf` |
-| [14] | Liu2021STARCoupledPhase | Liu et al. 2021 – coupled phase-shift | `16_liu_2021_star_coupled_phase.pdf` |
-| [15] | Wang2022STAROptimization | Wang et al. 2022 – coupled phase-shift framework | `17_wang_2022_star_optimization_framework.pdf` |
-| [16] | Lillicrap2015DDPG | Lillicrap et al. – DDPG | `28_lillicrap_2015_ddpg.pdf` |
-| [17] | Fujimoto2018TD3 | Fujimoto et al. 2018 – TD3 | `27_fujimoto_2018_td3.pdf` |
-| [18] | Schulman2017PPO | Schulman et al. 2017 – PPO | `31_schulman_2017_ppo.pdf` |
-| [19] | Bezdek2003AOConvergence | Bezdek & Hathaway 2003 – convergence of AO | **không đưa vào repo** (bản quét mượn liên thư viện) |
-| [20] | Scutari2017SCA | Scutari, Facchinei, Lampariello 2017 – SCA | `30_scutari_2017_sca_theory.pdf` |
-| [21] | Li2022RSMARISInterplay | Li et al. 2022 – RSMA meets RIS | `06_li_2022_rsma_ris_interplay.pdf` |
-| [22] | Ge2024RSMAMassiveMIMO | Ge et al. 2024 – RS STAR-RIS massive MIMO | `21_ge_2024_star_rsma_massive_mimo.pdf` |
-| [23] | Hashempour2024SecureSTARRS | Hashempour et al. 2024 – secure RS STAR-RIS | `25_hashempour_2024_secure_star_rsma.pdf` |
-| [24] | Aboumahmoud2024RISRSMASurvey | Aboumahmoud et al. 2024 – RIS–RSMA survey | `07_aboumahmoud_2024_ris_rsma_survey.pdf` |
-| [25] | Liu2024DiscretePhaseRSMARate | Liu & Zhou 2024 (Sensors) | **chưa có** (bản mở: https://doi.org/10.3390/s24175480) |
-| [26] | Maghrebi2024CooperativeActiveSTAR | Maghrebi et al. 2024 (IEEE WCL) | **chưa có** (khóa phí) |
-| [27] | Zhong2022HybridRLSTAR | Zhong et al. 2022 – hybrid RL STAR-RIS | `19_zhong_2022_hybrid_rl_star.pdf` |
-| [28] | Meng2024PPOSTARRSMA | C. Meng et al. 2024 (IEEE IoT J.) | **không đưa vào repo** (bản IEEE; đã đối chiếu) |
-| [29] | Ma2024STARRISKeyGen | Ma et al. 2024 – bố cục Hình 2.1 | `32_ma_2024_star_ris_key_generation.pdf` |
-| [30] | Cao2024PhyDRL | Cao et al. – Phy-DRL, bố cục Hình 3.2 | **chưa có**; thông tin xuất bản cần kiểm tra lại |
-| [31] | Duchi2008Projection | Duchi et al. 2008 – projection onto simplex | `39_duchi_2008_simplex_projection.pdf` |
-| [32] | Ba2016LayerNorm | Ba, Kiros, Hinton 2016 – Layer Normalization | `40_ba_2016_layer_normalization.pdf` |
-| [33] | Schulman2016GAE | Schulman et al. 2016 – GAE | `41_schulman_2016_gae.pdf` |
-| [34] | Holm1979 | Holm 1979 – Holm correction | **không đưa vào repo** (bản JSTOR) |
-| [35] | Wilson1927 | Wilson 1927 – Wilson interval | **chưa có PDF** |
-| [36] | Martins2016Sparsemax | Martins & Astudillo 2016 – Sparsemax | `38_martins_2016_sparsemax.pdf` |
+| [1] | Ding2017NOMASurvey | Ding 2017 | `33_ding_2017_noma_survey.pdf` |
+| [2] | Islam2017PowerDomainNOMA | Islam 2017 | `42_islam_2017_power_domain_noma.pdf` |
+| [3] | Mao2018RSMABridging | Mao 2018 | `02_mao_2018_rsma_bridging.pdf` |
+| [4] | Clerckx2021NOMACritical | Clerckx 2021 | `05_clerckx_2021_noma_critical.pdf` |
+| [5] | Mao2022RSMAFundamentals | Mao 2022 | `01_mao_2022_rsma_fundamentals.pdf` |
+| [6] | Wu2019IRSBeamforming | Wu 2019 | `08_wu_2019_irs_beamforming.pdf` |
+| [7] | DiRenzo2020SmartRadio | Di Renzo 2020 | `11_di_renzo_2020_smart_radio_environments.pdf` |
+| [8] | Wu2021IRSTutorial | Wu 2021 | `13_wu_2021_irs_tutorial.pdf` |
+| [9] | Xu2021STARRIS | Xu 2021 | `14_xu_2021_star_ris.pdf` |
+| [10] | Mu2021STARAided | Mu 2021 | `15_mu_2021_star_ris_aided_wireless.pdf` |
+| [11] | Mnih2015DQN | Mnih 2015 | **chưa có bản mở** |
+| [12] | Joudeh2016RSMASumRate | Joudeh 2016 | `03_joudeh_2016_rsma_sum_rate.pdf` |
+| [13] | Khalid2022STARDesign | Khalid 2022 | `18_khalid_2022_star_design_guidelines.pdf` |
+| [14] | Liu2021STARCoupledPhase | Liu 2021 | `16_liu_2021_star_coupled_phase.pdf` |
+| [15] | Wang2022STAROptimization | Wang 2022 | `17_wang_2022_star_optimization_framework.pdf` |
+| [16] | Lillicrap2015DDPG | Lillicrap 2015 | `28_lillicrap_2015_ddpg.pdf` |
+| [17] | Fujimoto2018TD3 | Fujimoto 2018 | `27_fujimoto_2018_td3.pdf` |
+| [18] | Schulman2017PPO | Schulman 2017 | `31_schulman_2017_ppo.pdf` |
+| [19] | Bezdek2003AOConvergence | Bezdek 2003 | **chưa có bản mở** |
+| [20] | Scutari2017SCA | Scutari 2017 | `30_scutari_2017_sca_theory.pdf` |
+| [21] | Li2020RSPractical | Li 2020 | `04_li_2020_rate_splitting_practical.pdf` |
+| [22] | Bjornson2020RISMyths | Bjornson 2020 | `12_bjornson_2020_ris_myths.pdf` |
+| [23] | Li2022RSMARISInterplay | Li 2022 | `06_li_2022_rsma_ris_interplay.pdf` |
+| [24] | Aboumahmoud2024RISRSMASurvey | Aboumahmoud 2024 | `07_aboumahmoud_2024_ris_rsma_survey.pdf` |
+| [25] | Ge2024RSMAMassiveMIMO | Ge 2024 | `21_ge_2024_star_rsma_massive_mimo.pdf` |
+| [26] | Hashempour2024SecureSTARRS | Hashempour 2024 | `25_hashempour_2024_secure_star_rsma.pdf` |
+| [27] | Chang2024CovertSTARRSMA | Chang 2024 | `23_chang_2024_covert_star_rsma.pdf` |
+| [28] | Maghrebi2024CooperativeActiveSTAR | Maghrebi 2024 | **chưa có bản mở** |
+| [29] | Liu2025STARRSMAISAC | Liu 2024 | `26_liu_2025_star_rsma_isac.pdf` |
+| [30] | Huang2020RISDRL | Huang 2020 | `44_huang_2020_ris_drl_jsac.pdf` |
+| [31] | Feng2020IRSDRL | Feng 2020 | **chưa có bản mở** |
+| [32] | Zhong2022HybridRLSTAR | Zhong 2022 | `19_zhong_2022_hybrid_rl_star.pdf` |
+| [33] | Guo2023STARNOMADRL | Guo 2023 | `46_guo_2023_star_noma_drl.pdf` |
+| [34] | Hieu2023RSMADRL | Hieu 2023 | `47_hieu_2023_rsma_drl.pdf` |
+| [35] | Meng2024PPOSTARRSMA | Meng 2024 | **chưa có bản mở** |
+| [36] | Kanervisto2020ActionShaping | Kanervisto 2020 | `50_kanervisto_2020_action_shaping.pdf` |
+| [37] | Achiam2017CPO | Achiam 2017 | `43_achiam_2017_cpo.pdf` |
+| [38] | Dalal2018SafetyLayer | Dalal 2018 | `48_dalal_2018_safety_layer.pdf` |
+| [39] | Donti2021DC3 | Donti 2021 | `49_donti_2021_dc3.pdf` |
+| [40] | Cao2024PhyDRL | Cao 2024 | **chưa có bản mở** |
+| [41] | Basar2019RISOverview | Basar 2019 | `10_basar_2019_ris_overview.pdf` |
+| [42] | Huang2019RISEnergyEfficiency | Huang 2019 | `09_huang_2019_ris_energy_efficiency.pdf` |
+| [43] | Liu2024DiscretePhaseRSMARate | Liu 2024 | **chưa có bản mở** |
+| [44] | Ma2024STARRISKeyGen | Ma 2024 | `32_ma_2024_star_ris_key_generation.pdf` |
+| [45] | Duchi2008Projection | Duchi 2008 | `39_duchi_2008_simplex_projection.pdf` |
+| [46] | Ba2016LayerNorm | Ba 2016 | `40_ba_2016_layer_normalization.pdf` |
+| [47] | Schulman2016GAE | Schulman 2016 | `41_schulman_2016_gae.pdf` |
+| [48] | Holm1979 | Holm 1979 | **chưa có bản mở** |
+| [49] | Wilson1927 | Wilson 1927 | **chưa có bản mở** |
+| [50] | Martins2016Sparsemax | Martins 2016 | `38_martins_2016_sparsemax.pdf` |
 
-## Tài liệu bổ sung tháng 12/2026 (mục 1.6 và 1.7 viết lại)
-
-Số [n] của các tài liệu này do biblatex đánh lại khi biên dịch; bảng chỉ đối chiếu khóa BibTeX với file.
-
-| Khóa BibTeX | Tài liệu | File trong `references/pdfs/` |
-|---|---|---|
-| Achiam2017CPO | Achiam, Held, Tamar, Abbeel 2017 – Constrained Policy Optimization (ICML, PMLR 70) | `43_achiam_2017_cpo.pdf` (bản PMLR) |
-| Huang2020RISDRL | Huang, Mo, Yuen 2020 – RIS-assisted multiuser MISO with DRL (IEEE JSAC) | `44_huang_2020_ris_drl_jsac.pdf` (arXiv 2002.10072) |
-| Feng2020IRSDRL | Feng, Wang, Li, Wen 2020 – DRL-based IRS optimization for MISO (IEEE WCL) | **không có bản mở** (DOI 10.1109/LWC.2020.2969167) |
-| Guo2023STARNOMADRL | Guo, Fang, Cai, Ding 2023 – NOMA-assisted STAR-RIS with DRL (IEEE TVT) | `46_guo_2023_star_noma_drl.pdf` (arXiv 2111.15464) |
-| Hieu2023RSMADRL | Hieu, Hoang, Niyato, Nguyen, Kim, Jamalipour 2023 – RSMA power/rate control with DRL (IEEE TCOM) | `47_hieu_2023_rsma_drl.pdf` (arXiv 2203.16807) |
-| Dalal2018SafetyLayer | Dalal et al. 2018 – Safe exploration in continuous action spaces (arXiv) | `48_dalal_2018_safety_layer.pdf` |
-| Donti2021DC3 | Donti, Rolnick, Kolter 2021 – DC3 (ICLR) | `49_donti_2021_dc3.pdf` (arXiv 2104.12225) |
-| Kanervisto2020ActionShaping | Kanervisto, Scheller, Hautamäki 2020 – Action space shaping in DRL (IEEE CoG) | `50_kanervisto_2020_action_shaping.pdf` (arXiv 2004.00980) |
-
-Cùng đợt này, các tài liệu đã có PDF nhưng trước đây chưa trích (`04_`, `09_`, `10_`, `12_`, `23_`, `26_`) được đưa vào mục 1.6; chỉ còn `29_lowe_2017_maddpg.pdf` và `34_tabassum_2016_noma_uplink_downlink.pdf` chưa trích.
-
-## Tài liệu có trong `.bib` nhưng không được trích
-
-| Khóa BibTeX | Tài liệu | File |
-|---|---|---|
-| Tabassum2016NOMAULDL | Tabassum et al. 2016 – NOMA uplink/downlink | `34_tabassum_2016_noma_uplink_downlink.pdf` |
-
-File `29_lowe_2017_maddpg.pdf` cũng không được trích trong luận văn.
-Phần lớn PDF là bản arXiv hoặc bản tác giả; số trang, số hình và số công thức có thể khác bản chính thức.
-
+Các file `29_lowe_2017_maddpg.pdf` và `34_tabassum_2016_noma_uplink_downlink.pdf` có trong thư mục nhưng không được trích trong luận văn.
 
 ## Rà soát trích dẫn 12/2026
+
 
 137 câu có trích dẫn được đối chiếu với toàn văn 43 PDF (xem `../../CITATION_AUDIT.md` ở thư mục luận văn): không có tài liệu bịa; 22 câu nói quá hoặc gán sai bài trong cụm đồng trích đã sửa; .bib sửa tác giả Guo 2023 (Yi Guo), bổ sung Peiran Song cho Scutari 2017, thống nhất Liu 2024 theo bản arXiv có PDF, thêm volume/pages cho Wu 2019 và Başar 2019.

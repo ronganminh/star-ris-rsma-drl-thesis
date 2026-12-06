@@ -44,6 +44,9 @@ python scripts/verify_v6_release_evidence.py --assets artifacts/v6_evidence
 
 Kết quả kiểm tra gần nhất: [`results/physical_v6_full_r2/evidence/RELEASE_VERIFICATION.md`](results/physical_v6_full_r2/evidence/RELEASE_VERIFICATION.md) (PASS, 75/75 lưu trữ).
 
+> **Lưu ý về các cột `*_ci95_low/high` trong `TABLE_V6_SIX_METHOD_PERFORMANCE.csv`:** đây là khoảng Student-t tính trên năm trung bình theo hạt giống (DRL) hoặc trên 1.000 kịch bản (bộ giải không học), cùng một công thức cho mọi đại lượng. Với các tỷ lệ `qos_fraction` và `all_qos`, khoảng này có thể vượt [0, 1] (12 và 13 ô) và không phải khoảng tin cậy của tỷ lệ bị chặn; luận văn không dùng các cột này. Khoảng tin cậy của tỷ lệ theo từng chính sách (Wilson 95%, điều kiện theo chính sách, 1.000 kịch bản) nằm ở `results/physical_v6_full_r2/tables/TABLE_V6_QOS_WILSON_PER_POLICY.csv`; bất định giữa hạt giống chỉ nên mô tả bằng 5 trung bình và độ lệch chuẩn.
+
+
 ### Thử nghiệm loại bỏ bộ giải mã (ablation)
 
 Hai cấu hình `configs/v3/ablation_v6_no_decoder_n{32,128}.yaml` là bản sao từng byte của cấu hình V6, chỉ đổi `action_parameterization: physical_v3` (chiếu thẳng lên miền vật lý, không cận công suất chung, không Softmax độ sắc cao, không pha tham chiếu). 20 lần chạy (TD3/DDPG/PPO ở N = 32 và TD3 ở N = 128, 5 hạt giống, 100.000 bước) thực hiện trên Kaggle Tesla T4 với mã nguồn tại commit `af6ab66` của kho gốc.

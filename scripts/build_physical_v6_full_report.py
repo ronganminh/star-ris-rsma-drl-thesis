@@ -252,6 +252,9 @@ def load_method(
     )
 
 
+# NOTE (12/2026): t_interval is a Student-t interval on seed means (DRL) or scenarios (baselines).
+# For proportions (qos_fraction, all_qos) it can exceed [0, 1]; those columns are descriptive only and are
+# not used in the thesis. Per-policy Wilson intervals are produced by scripts/make_qos_wilson_table.py.
 def t_interval(values: np.ndarray) -> tuple[float, float, float, float]:
     values = np.asarray(values, dtype=float)
     mean = float(values.mean())

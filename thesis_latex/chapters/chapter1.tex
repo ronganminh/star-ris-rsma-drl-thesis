@@ -476,17 +476,18 @@ rất nhiều anten; không phản ánh nhiễu liên luồng mạnh của hệ 
 \addlinespace
 Hashempour (2024)~\cite{Hashempour2024SecureSTARRS}; Chang (2024)~\cite{Chang2024CovertSTARRSMA};
 Maghrebi (2024)~\cite{Maghrebi2024CooperativeActiveSTAR}; Liu (2024)~\cite{Liu2025STARRSMAISAC} và cộng sự
-& STAR--RIS hỗ trợ RSMA MISO với bảo mật, truyền ẩn, STAR--RIS tích cực, ISAC; tối ưu luân phiên và SCA. &
-Cùng khung hệ thống với luận văn nhưng mục tiêu khác; đều dùng bộ giải lặp, không báo cáo độ trễ ra quyết định
-và không dùng DRL. \\
+& STAR--RIS hỗ trợ RSMA với bảo mật, truyền ẩn, STAR--RIS tích cực, ISAC. Hashempour, Maghrebi và Liu (2024) xét
+hệ MISO giải bằng tối ưu luân phiên và SCA; Chang (2024) xét các nút đơn anten với SCA có phạt. & Cùng khung hệ
+thống với luận văn nhưng mục tiêu khác; đều dùng bộ giải lặp, không báo cáo độ trễ ra quyết định và không dùng
+DRL; Chang (2024) là tiền lệ đơn anten cho STAR--RIS hỗ trợ RSMA. \\
 \addlinespace
 \multicolumn{3}{@{}l}{\textit{DRL cho RIS, STAR--RIS và RSMA}} \\
-Huang và cộng sự (2020)~\cite{Huang2020RISDRL}; Feng và cộng sự (2020)~\cite{Feng2020IRSDRL} & RIS phản xạ, MISO; DDPG tối ưu đồng thời tiền mã hóa và pha (Huang) hoặc riêng pha RIS (Feng). & Mở đầu hướng DRL
-cho RIS; hành động là biến vật lý nguyên bản được chuẩn hóa đơn giản; không có RSMA. \\
+Huang và cộng sự (2020)~\cite{Huang2020RISDRL}; Feng và cộng sự (2020)~\cite{Feng2020IRSDRL} & RIS phản xạ, MISO; DDPG tối ưu đồng thời tiền mã hóa và pha (Huang); DRL tối ưu pha RIS (Feng, theo tóm tắt). &
+Mở đầu hướng DRL cho RIS; hành động là biến vật lý nguyên bản được chuẩn hóa đơn giản; không có RSMA. \\
 \addlinespace
-Zhong và cộng sự (2022)~\cite{Zhong2022HybridRLSTAR}; Guo và cộng sự (2023)~\cite{Guo2023STARNOMADRL} &
-STAR--RIS với pha ghép, DDPG lai DQN; STAR--RIS NOMA, DDPG tối ưu hiệu quả năng lượng. & Khai thác cấu trúc
-điều khiển STAR--RIS bằng DRL; không dùng RSMA, không đối chiếu với bộ giải lặp trên cùng tập kiểm thử. \\
+Zhong và cộng sự (2022)~\cite{Zhong2022HybridRLSTAR}; Guo và cộng sự (2023)~\cite{Guo2023STARNOMADRL} & STAR--RIS với pha ghép, DDPG lai và DDPG kết hợp DQN, ánh xạ hành động nhúng ràng buộc pha ghép; STAR--RIS NOMA,
+DDPG tối ưu hiệu quả năng lượng. & Tiền lệ đưa điều kiện vật lý vào biểu diễn hành động cho STAR--RIS; không dùng
+RSMA, không đối chiếu với bộ giải lặp trên cùng tập kiểm thử. \\
 \addlinespace
 Hieu và cộng sự (2023)~\cite{Hieu2023RSMADRL} & RSMA với truyền ẩn; DRL phân bổ công suất và tốc độ. & Cho
 thấy DRL điều khiển được biến RSMA; không có RIS, hành động liên tục không có cấu trúc vật lý. \\
@@ -540,15 +541,18 @@ công trình gần đây trên STAR--RIS hỗ trợ RSMA mở rộng sang nhiề
 2024)~\cite{Chang2024CovertSTARRSMA}, STAR--RIS tích cực với RS hợp tác (Maghrebi và cộng sự,
 2024)~\cite{Maghrebi2024CooperativeActiveSTAR}, tích hợp cảm biến và truyền thông (Liu và cộng sự,
 2024)~\cite{Liu2025STARRSMAISAC}, và phân tích tốc độ ergodic với pha rời rạc (Liu và Zhou,
-2024)~\cite{Liu2024DiscretePhaseRSMARate}. Điểm chung của nhóm này là hệ MISO có tạo búp sóng và lời giải
-bằng tối ưu lặp (AO, SCA); chưa công trình nào báo cáo độ trễ ra quyết định hay đối chiếu với phương pháp
-học trên cùng một tập kênh kiểm thử.
+2024)~\cite{Liu2024DiscretePhaseRSMARate}. Phần lớn nhóm này xét hệ MISO có tạo búp sóng và giải bằng tối ưu lặp (AO, SCA); riêng Chang và cộng sự
+(2024) xét các nút đơn anten với SCA có phạt, còn Liu và Zhou (2024) phân tích giải tích hệ đơn anten không có
+đường trực tiếp ở chế độ ES, tức đã có tiền lệ STAR--RIS hỗ trợ RSMA đơn anten dù không dùng DRL. Chưa công trình
+nào trong nhóm báo cáo độ trễ ra quyết định hay đối chiếu với phương pháp học trên cùng một tập kênh kiểm thử.
 
 \textbf{Nhóm thứ tư, DRL cho RIS, STAR--RIS và RSMA.} Huang và cộng sự (2020)~\cite{Huang2020RISDRL} mở đầu
 hướng DRL cho RIS với DDPG tối ưu đồng thời tiền mã hóa và pha, ràng buộc công suất và mô-đun pha được xử lý bằng
-lớp chuẩn hóa ở đầu ra mạng; Feng và cộng sự (2020)~\cite{Feng2020IRSDRL} dùng DDPG tối ưu riêng pha RIS với tiền
-mã hóa dạng đóng tại trạm gốc. Trong cả hai, hành động là các biến vật lý nguyên bản. Với STAR--RIS, Zhong và cộng sự (2022)~\cite{Zhong2022HybridRLSTAR} đề
-xuất DDPG lai DQN cho mô hình pha ghép, còn Guo và cộng sự (2023)~\cite{Guo2023STARNOMADRL} dùng DDPG tối ưu
+lớp chuẩn hóa ở đầu ra mạng; Feng và cộng sự (2020)~\cite{Feng2020IRSDRL} dùng DRL tối ưu pha RIS trong hệ MISO một người dùng (theo tóm
+tắt, chưa đối chiếu toàn văn). Trong các công trình này, hành động là các biến vật lý nguyên bản. Với STAR--RIS,
+Zhong và cộng sự (2022)~\cite{Zhong2022HybridRLSTAR} đề xuất DDPG lai và DDPG kết hợp DQN cho mô hình pha ghép,
+trong đó ánh xạ hành động đã nhúng ràng buộc pha ghép giữa phía truyền và phía phản xạ (một tiền lệ của việc đưa
+điều kiện vật lý vào biểu diễn hành động, dù không xét RSMA), còn Guo và cộng sự (2023)~\cite{Guo2023STARNOMADRL} dùng DDPG tối ưu
 hiệu quả năng lượng cho STAR--RIS NOMA. Về phía RSMA, Hieu và cộng sự (2023)~\cite{Hieu2023RSMADRL} dùng DRL
 để phân bổ công suất và tốc độ chung trong mạng RSMA có truyền ẩn, và Meng và cộng sự
 (2024)~\cite{Meng2024PPOSTARRSMA} là công trình gần luận văn nhất khi áp dụng PPO kèm cơ chế xử lý ràng buộc
@@ -578,15 +582,18 @@ cùng ánh xạ đó.
 Từ tổng hợp trên, sự kết hợp giữa RSMA, STAR--RIS và DRL là chủ đề đang được quan tâm, nhưng bài toán của luận
 văn nằm ở một giao điểm còn bỏ ngỏ với bốn khoảng trống:
 \begin{itemize}
-\item \textbf{Hệ SISO và nhiễu liên luồng:} các công trình về RSMA kết hợp STAR--RIS (nhóm ba và bốn) đều
-  khảo sát hệ MISO hoặc massive MIMO, nơi véc-tơ tiền mã hóa không gian giúp tách luồng. Trong hệ SISO của
-  luận văn, trạm gốc không có khả năng tạo búp sóng, nhiễu giữa các luồng riêng rất lớn và vai trò của luồng
-  chung cùng STAR--RIS trở thành quyết định; trong phạm vi các công trình được khảo sát, luận văn chưa ghi nhận
-  nghiên cứu nào áp dụng DRL cho cấu hình này.
-\item \textbf{Biểu diễn hành động cho DRL:} nhóm bốn dùng hành động nguyên bản với chuẩn hóa đơn giản, nhóm
-  năm thỏa ràng buộc bằng lớp chiếu học được hoặc bài toán phụ mỗi bước. Các công trình thuộc nhóm được khảo sát
-  chưa thiết kế một bộ giải mã cố định từ cấu trúc vật lý của RSMA và STAR--RIS, dùng chung cho nhiều thuật toán DRL, và đo đóng
-  góp của nó bằng thử nghiệm loại bỏ.
+\item \textbf{Hệ SISO và nhiễu liên luồng:} phần lớn các công trình về RSMA kết hợp STAR--RIS (nhóm ba và bốn) khảo sát
+  hệ MISO hoặc massive MIMO, nơi véc-tơ tiền mã hóa không gian giúp tách luồng; hai công trình đơn anten trong
+  nhóm ba (Chang và cộng sự, 2024; Liu và Zhou, 2024) giải bằng SCA có phạt hoặc chỉ phân tích giải tích. Trong
+  hệ SISO của luận văn, trạm gốc không có khả năng tạo búp sóng, nhiễu giữa các luồng riêng rất lớn và vai trò
+  của luồng chung cùng STAR--RIS trở thành quyết định; trong phạm vi các công trình được khảo sát, luận văn chưa
+  ghi nhận nghiên cứu nào áp dụng DRL cho cấu hình đơn anten này.
+\item \textbf{Biểu diễn hành động cho DRL:} phần lớn nhóm bốn dùng hành động nguyên bản với chuẩn hóa đơn giản; Zhong và cộng sự
+  (2022) đã nhúng ràng buộc pha ghép của STAR--RIS vào ánh xạ hành động, và nhóm năm thỏa ràng buộc bằng lớp chiếu
+  học được hoặc bài toán phụ mỗi bước. Đưa điều kiện vật lý vào biểu diễn hành động vì vậy không phải ý tưởng mới; điểm chưa có trong
+  các công trình được khảo sát là một bộ giải mã cố định gộp cận công suất chung, Softmax độ sắc cao, chiếu đơn
+  hình cho tỷ lệ tốc độ chung và pha tham chiếu giải tích, dùng chung cho nhiều thuật toán DRL trong hệ SISO và
+  được đo bằng thử nghiệm loại bỏ.
 \item \textbf{Bảo đảm QoS khi học:} các công trình DRL trong nhóm bốn xử lý QoS bằng phạt cố định hoặc bỏ
   qua; các công trình được khảo sát chưa kết hợp cơ chế phạt thích nghi với quy tắc chọn điểm lưu ưu tiên QoS.
 \item \textbf{Đối chiếu với bộ giải lặp về độ trễ:} nhóm ba cho nghiệm chất lượng cao nhưng không báo cáo chi
@@ -600,13 +607,10 @@ giải mã được đánh giá bằng thử nghiệm loại bỏ các thành ph
 giải không học trên cùng một giao thức đánh giá.
 
 % Kéo dòng cuối chương lên cùng trang (tránh trang 1 dòng)
-\enlargethispage{2\baselineskip}
 \section{Kết luận chương}
 \label{sec:ket-luan-ch1}
 
 Chương~\ref{chap:co-so-ly-thuyet} đã trình bày bài toán phân bổ tài nguyên dưới ảnh hưởng của nhiễu liên người
-dùng, sự phát triển của các kỹ thuật đa truy cập từ OMA, SDMA, NOMA đến RSMA, nguyên lý của STAR--RIS ở chế độ
-ES, ba thuật toán DDPG, TD3, PPO và các phương pháp tối ưu truyền thống dùng để đối chiếu. Từ tổng quan các
-nghiên cứu liên quan, chương xác định khoảng trống nghiên cứu là bài toán phân bổ tài nguyên trong hệ SISO
-STAR--RIS hỗ trợ RSMA bằng DRL với bộ giải mã hành động có cấu trúc vật lý.
-Chương~\ref{chap:mo-hinh-he-thong} xây dựng mô hình toán học của hệ thống này.
+dùng, các kỹ thuật đa truy cập từ OMA đến RSMA, nguyên lý STAR--RIS ở chế độ ES, ba thuật toán DRL và các phương
+pháp tối ưu đối chiếu, rồi xác định khoảng trống là phân bổ tài nguyên trong hệ SISO STAR--RIS hỗ trợ RSMA bằng DRL
+với bộ giải mã hành động có cấu trúc vật lý. Chương~\ref{chap:mo-hinh-he-thong} xây dựng mô hình toán học của hệ này.

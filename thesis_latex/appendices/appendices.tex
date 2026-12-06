@@ -233,8 +233,9 @@ Luận văn chỉ mô tả phương pháp cuối cùng tương ứng với cấu
 Thứ nhất, bộ điều phối huấn luyện trên Kaggle loại những lần chạy mà quy tắc chọn điểm lưu chưa bao giờ rời
 khỏi bước $0$ và nộp lại tối đa một lần với cùng hạt giống; kiểm tra này chỉ đọc \texttt{best\_validation.json}
 của tập xác thực (mã nguồn: \texttt{scripts/orchestrate\_kaggle\_v6\_full.py}). Số lần nộp lại của đợt r2 không
-được ghi trong tệp kê khai, nên chỉ có thể khẳng định rằng $75$ điểm lưu công bố đều được chọn ở bước $60.000$ trở
-lên (Bảng \texttt{TABLE\_V6\_CHECKPOINT\_AUDIT.csv}).
+được ghi trong tệp kê khai, nên chỉ có thể khẳng định từ bảng
+\texttt{TABLE\_V6\_}\allowbreak\texttt{CHECKPOINT\_AUDIT.csv} rằng không điểm lưu công bố nào ở bước $0$: $69/75$ điểm được chọn ở bước $60.000$ trở lên, sáu điểm sớm hơn (DDPG $N = 16$ hạt giống 2 và 3 ở bước
+$35.000$ và $15.000$; TD3 $N = 16$ hạt giống 0 ở $45.000$; PPO $N = 16$, $64$, $96$ ở $45.056$, $51.200$ và $55.296$).
 
 Thứ hai, ba bộ giải không học được chạy bằng các tệp cấu hình
 \texttt{configs/v3/}\allowbreak\texttt{constrained\_}\allowbreak\texttt{action\_n*.yaml} ở commit \texttt{c779fa5}, khác commit

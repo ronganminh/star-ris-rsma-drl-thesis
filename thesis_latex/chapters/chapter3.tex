@@ -624,15 +624,14 @@ trên cùng $1.000$ kịch bản kiểm thử.
 \FloatBarrier
 
 Ở mỗi bước, môi trường rút một kịch bản kênh mới độc lập từ ngân hàng huấn luyện, nên trạng thái kế tiếp không
-phụ thuộc hành động vừa thực hiện và bài toán tương đương bandit theo ngữ cảnh. Luận văn dùng giai đoạn $32$ bước
-và $\gamma = 0{,}99$ làm cấu hình khảo sát chung cho cả ba phương pháp; $\gamma = 0$ phù hợp hơn với mục tiêu tức
-thời và được ghi nhận ở Mục~\ref{sec:han-che} cùng hướng phát triển.
+phụ thuộc hành động vừa thực hiện và bài toán tương đương bandit theo ngữ cảnh; luận văn dùng giai đoạn $32$ bước và
+$\gamma = 0{,}99$ làm cấu hình khảo sát chung, còn $\gamma = 0$ phù hợp hơn với mục tiêu tức thời (Mục~\ref{sec:han-che}).
 
 \textbf{Ý nghĩa thực tiễn:} Bộ giải mã đưa sẵn tri thức vật lý vào tác tử, giúp hành động sinh ra luôn khả thi
-miền. Cơ chế lọc điểm lưu theo QoS hạn chế việc chọn mô hình đạt tổng tốc độ cao bằng cách hy sinh người dùng kênh
-yếu, dù QoS vẫn là ràng buộc mềm. Quy tắc dự phòng chỉ được dùng cho ba hạt giống của PPO tại $N = 16$; lần chạy
-chọn điểm lưu ở bước $0$ bị loại và nộp lại tối đa một lần cùng hạt giống, chỉ dựa trên tập xác thực
-(Phụ lục~\ref{sec:khai-bao}); mọi điểm lưu công bố đều ở bước $60.000$ trở lên.
+miền; cơ chế lọc điểm lưu theo QoS hạn chế việc chọn mô hình đạt tổng tốc độ cao bằng cách hy sinh người dùng kênh
+yếu, dù QoS vẫn là ràng buộc mềm. Quy tắc dự phòng chỉ dùng cho ba hạt giống PPO tại $N = 16$; lần chạy chọn điểm
+lưu ở bước $0$ bị loại và nộp lại tối đa một lần cùng hạt giống, chỉ dựa trên tập xác thực (Phụ lục~\ref{sec:khai-bao});
+không điểm lưu công bố nào ở bước $0$, $69/75$ ở bước $60.000$ trở lên, sáu điểm sớm hơn (thấp nhất $15.000$).
 
 
 \subsection{Nguyên tắc đánh giá kiểm thử ghép cặp}
@@ -640,12 +639,12 @@ chọn điểm lưu ở bước $0$ bị loại và nộp lại tối đa một 
 
 Để so sánh công bằng, toàn bộ $1.000$ kịch bản trong Ngân hàng kiểm thử được khóa cố định; cả sáu phương pháp
 (TD3, DDPG, PPO, AO--Grid, AO--SCA, AnalyticalRIS) đều giải trên cùng một kịch bản kênh ($i = 1, \dots, 1.000$).
-Cơ chế ghép cặp này loại bỏ biến thiên giữa kênh dễ và kênh khó khỏi phép so sánh, cho phép áp dụng kiểm định
-$t$ ghép cặp và kiểm định dấu hạng Wilcoxon với hiệu chỉnh Holm~\cite{Holm1979} cho chênh lệch giữa các giải thuật.
+Cơ chế ghép cặp loại bỏ biến thiên giữa kênh dễ và kênh khó khỏi phép so sánh, cho phép dùng kiểm định $t$ ghép cặp
+và Wilcoxon với hiệu chỉnh Holm~\cite{Holm1979} cho chênh lệch giữa các giải thuật.
 
 \section{Kết luận chương}
 \label{sec:ket-luan-ch3}
 
 Chương~\ref{chap:phuong-phap} đã xây dựng giải pháp DRL cho mạng SISO STAR--RIS hỗ trợ RSMA: bộ giải mã hành
-động có cấu trúc vật lý dùng chung cho DDPG, TD3 và PPO, phần thưởng có phạt QoS thích nghi, ba phương pháp đối
-chiếu và giao thức đánh giá ghép cặp trên ngân hàng kịch bản đã khóa. Chương~\ref{chap:ket-qua} trình bày kết quả.
+động có cấu trúc vật lý dùng chung cho DDPG, TD3 và PPO, phần thưởng có phạt QoS thích nghi, ba phương pháp đối chiếu và giao thức đánh giá ghép cặp trên ngân hàng kịch bản đã khóa; Chương~\ref{chap:ket-qua} trình bày kết
+quả.

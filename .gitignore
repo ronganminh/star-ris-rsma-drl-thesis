@@ -26,3 +26,6 @@ kaggle_jobs.json
 *.fdb_latexmk
 *.synctex.gz
 biber.out
+
+# macOS
+.DS_Store
